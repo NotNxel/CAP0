@@ -1,132 +1,112 @@
-12-04 18:22:27.410 I/Filament( 3053): FEngine (64 bits) created at 0x7e11af4d6170 (threading is enabled)
-12-04 18:22:27.423 I/Filament( 3053): FEngine resolved backend: OpenGL
-12-04 18:22:27.440 I/Filament( 3053): [Google (Google Inc. (Google))], [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))], [OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))], [OpenGL ES GLSL ES 3.10]
-12-04 18:22:27.441 I/Filament( 3053): Feature level: 1
-12-04 18:22:27.441 I/Filament( 3053): Active workarounds: 
-12-04 18:22:27.445 I/Filament( 3053): Backend feature level: 1
-12-04 18:22:27.445 I/Filament( 3053): FEngine feature level: 1
-12-04 18:22:27.636 I/CAP0.Renderer( 3053): renderer created opaque=false
-12-04 18:22:28.280 I/CAP0.Renderer( 3053): swapchain created flags=1 target=TextureView
-12-04 18:22:28.762 I/CAP0.Renderer( 3053): avatar loaded: 51 nodes
-12-04 18:22:30.612 I/CAP0.Renderer( 3053): applySpec #1: 24 entities in scene, 6 equipped
-12-04 18:22:30.616 I/CAP0.Renderer( 3053): first frame presented
-12-04 18:22:30.654 I/CAP0.Renderer( 3053): applySpec #2: 24 entities in scene, 6 equipped
-12-04 18:22:30.712 I/CAP0.Renderer( 3053): applySpec #3: 24 entities in scene, 6 equipped
-12-04 18:22:31.549 I/CAP0.Renderer( 3053): stats fps=3 rendered=2 skipped=2 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:22:38.002 I/CAP0.Renderer( 3053): stats fps=3 rendered=2 skipped=28 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:22:39.482 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:22:39.482 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:22:42.806 W/libc    ( 1580): Access denied finding property "ro.hardware.chipname"
-12-04 18:22:43.885 I/CAP0.Renderer( 3053): stats fps=4 rendered=2 skipped=56 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:22:49.418 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:22:49.418 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:22:49.585 I/CAP0.Renderer( 3053): stats fps=4 rendered=2 skipped=83 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:22:50.999 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:22:52.213 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:22:52.672 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:22:53.001 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:22:53.035 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:22:53.040 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:22:53.167 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:22:53.167 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:22:53.365 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:22:55.223 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:22:55.239 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:22:55.586 I/CAP0.Renderer( 3053): stats fps=4 rendered=2 skipped=111 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:22:55.932 I/CAP0.Diag( 3053): snapshot#1 1080x2220 config=ARGB_8888 visible=0.0% avg=n/a
-12-04 18:22:56.068 I/MediaProvider( 1773): Open with lower FS for /storage/emulated/0/Pictures/CAP0/cap0_snap_1.png. Uid: 10192
-12-04 18:22:56.259 I/CAP0.Diag( 3053): snapshot saved to Pictures/CAP0
-12-04 18:22:58.442 W/libc    ( 1580): Access denied finding property "ro.hardware.chipname"
-12-04 18:22:59.453 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:22:59.453 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:23:00.547 I/CAP0.Renderer( 3053): post-processing -> false
-12-04 18:23:01.042 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:23:01.042 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:23:01.226 I/CAP0.Renderer( 3053): stats fps=4 rendered=2 skipped=135 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:23:02.543 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:23:02.582 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:23:06.637 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:23:06.637 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:23:06.907 I/CAP0.Renderer( 3053): stats fps=4 rendered=2 skipped=162 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:23:07.731 I/CAP0.Diag( 3053): snapshot#2 1080x2220 config=ARGB_8888 visible=0.0% avg=n/a
-12-04 18:23:07.938 I/MediaProvider( 1773): Open with lower FS for /storage/emulated/0/Pictures/CAP0/cap0_snap_2.png. Uid: 10192
-12-04 18:23:08.099 I/CAP0.Diag( 3053): snapshot saved to Pictures/CAP0
-12-04 18:23:09.085 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:23:09.331 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:23:09.353 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:23:12.412 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:23:12.412 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:23:12.873 I/CAP0.Renderer( 3053): stats fps=4 rendered=2 skipped=189 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:23:13.785 I/Filament( 3053): FEngine (64 bits) created at 0x7e11af4fb1c0 (threading is enabled)
-12-04 18:23:13.785 I/Filament( 3053): FEngine resolved backend: OpenGL
-12-04 18:23:13.881 I/Filament( 3053): [Google (Google Inc. (Google))], [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))], [OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))], [OpenGL ES GLSL ES 3.10]
-12-04 18:23:13.886 I/Filament( 3053): Feature level: 1
-12-04 18:23:13.886 I/Filament( 3053): Active workarounds: 
-12-04 18:23:13.890 I/Filament( 3053): Backend feature level: 1
-12-04 18:23:13.890 I/Filament( 3053): FEngine feature level: 1
-12-04 18:23:13.947 I/CAP0.Renderer( 3053): renderer created opaque=true
-12-04 18:23:13.993 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:23:13.993 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:23:14.216 W/libc    ( 1580): Access denied finding property "ro.hardware.chipname"
-12-04 18:23:14.450 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:23:14.457 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:23:14.820 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:23:14.828 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:23:16.116 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:23:16.116 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:23:21.338 I/CAP0.Renderer( 3053): swapchain created flags=0 target=TextureView
-12-04 18:23:21.348 I/CAP0.Renderer( 3053): post-processing -> false
-12-04 18:23:21.354 I/CAP0.Renderer( 3053): first frame presented
-12-04 18:23:21.575 I/CAP0.Renderer( 3053): avatar loaded: 51 nodes
-12-04 18:23:21.622 I/CAP0.Renderer( 3053): applySpec #1: 24 entities in scene, 6 equipped
-12-04 18:23:21.770 I/CAP0.Renderer( 3053): applySpec #2: 24 entities in scene, 6 equipped
-12-04 18:23:21.823 I/CAP0.Renderer( 3053): applySpec #3: 24 entities in scene, 6 equipped
-12-04 18:23:22.527 I/CAP0.Renderer( 3053): stats fps=6 rendered=2 skipped=5 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:23:26.289 I/CAP0.Diag( 3053): snapshot#3 1080x2220 config=ARGB_8888 visible=0.0% avg=n/a
-12-04 18:23:26.314 I/MediaProvider( 1773): Open with lower FS for /storage/emulated/0/Pictures/CAP0/cap0_snap_3.png. Uid: 10192
-12-04 18:23:26.502 I/CAP0.Diag( 3053): snapshot saved to Pictures/CAP0
-12-04 18:23:28.620 I/CAP0.Renderer( 3053): stats fps=4 rendered=2 skipped=36 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:23:32.398 I/Filament( 3053): FEngine (64 bits) created at 0x7e11af4f8430 (threading is enabled)
-12-04 18:23:32.521 I/Filament( 3053): FEngine resolved backend: OpenGL
-12-04 18:23:32.595 I/Filament( 3053): [Google (Google Inc. (Google))], [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))], [OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))], [OpenGL ES GLSL ES 3.10]
-12-04 18:23:32.603 I/Filament( 3053): Feature level: 1
-12-04 18:23:32.603 I/Filament( 3053): Active workarounds: 
-12-04 18:23:32.606 I/Filament( 3053): Backend feature level: 1
-12-04 18:23:32.606 I/Filament( 3053): FEngine feature level: 1
-12-04 18:23:32.636 I/CAP0.Renderer( 3053): renderer created opaque=true
-12-04 18:23:33.459 W/libc    ( 5542): Access denied finding property "ro.hardware.chipname"
-12-04 18:23:34.650 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:23:34.650 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:23:36.657 I/CAP0.Renderer( 3053): post-processing -> false
-12-04 18:23:36.662 I/CAP0.Renderer( 3053): swapchain created flags=0 target=SurfaceView
-12-04 18:23:36.822 I/CAP0.Renderer( 3053): avatar loaded: 51 nodes
-12-04 18:23:36.827 I/CAP0.Renderer( 3053): applySpec #1: 24 entities in scene, 6 equipped
-12-04 18:23:36.886 I/CAP0.Renderer( 3053): first frame presented
-12-04 18:23:37.196 I/CAP0.Renderer( 3053): applySpec #2: 24 entities in scene, 6 equipped
-12-04 18:23:37.728 I/CAP0.Renderer( 3053): stats fps=5 rendered=2 skipped=3 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:23:43.362 I/CAP0.Renderer( 3053): stats fps=5 rendered=2 skipped=32 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:23:45.579 I/CAP0.Diag( 3053): snapshot: null bitmap
-12-04 18:23:49.057 I/CAP0.Renderer( 3053): stats fps=5 rendered=2 skipped=63 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:23:54.736 I/CAP0.Renderer( 3053): stats fps=3 rendered=2 skipped=86 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:24:00.435 I/CAP0.Renderer( 3053): stats fps=4 rendered=2 skipped=108 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:24:06.034 I/CAP0.Renderer( 3053): stats fps=3 rendered=2 skipped=133 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:24:52.191 I/CAP0.Renderer( 3053): stats fps=0 rendered=7 skipped=144 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.60, 1.82, 5.34
-12-04 18:25:09.849 I/CAP0.Renderer( 3053): stats fps=0 rendered=13 skipped=149 q=0 scene=24 size=1080x2220 swap=true ready=true eye=3.73, 1.82, 5.25
-12-04 18:25:16.766 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:25:16.766 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:25:22.355 I/CAP0.Renderer( 3053): stats fps=0 rendered=19 skipped=153 q=0 scene=24 size=1080x2220 swap=true ready=true eye=4.82, 1.82, 4.27
-12-04 18:25:28.693 W/libc    ( 3295): Access denied finding property "persist.adb.tls_server.enable"
-12-04 18:25:28.711 W/libc    ( 3295): Access denied finding property "service.adb.tls.port"
-12-04 18:25:32.914 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:25:32.941 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:25:32.994 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:25:33.003 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:25:33.019 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:25:33.020 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:25:33.035 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:25:33.644 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:25:33.756 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:25:33.836 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:25:33.852 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:25:33.853 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
-12-04 18:25:33.871 W/libc    ( 1139): Access denied finding property "ro.vendor.aware_available"
+12-04 18:31:09.230 I/Filament( 3450): FEngine (64 bits) created at 0x7c3be352a170 (threading is enabled)
+12-04 18:31:09.258 I/Filament( 3450): FEngine resolved backend: OpenGL
+12-04 18:31:09.304 I/Filament( 3450): [Google (Google Inc. (Google))], [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))], [OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))], [OpenGL ES GLSL ES 3.10]
+12-04 18:31:09.305 I/Filament( 3450): Feature level: 1
+12-04 18:31:09.305 I/Filament( 3450): Active workarounds: 
+12-04 18:31:09.314 I/Filament( 3450): Backend feature level: 1
+12-04 18:31:09.314 I/Filament( 3450): FEngine feature level: 1
+12-04 18:31:09.419 I/CAP0.Renderer( 3450): renderer created opaque=false
+12-04 18:31:10.050 I/CAP0.Renderer( 3450): swapchain created flags=1 target=TextureView
+12-04 18:31:10.870 I/CAP0.Renderer( 3450): avatar loaded: 51 nodes
+12-04 18:31:11.571 I/Filament( 3450): FEngine (64 bits) created at 0x7c3be352a170 (threading is enabled)
+12-04 18:31:11.578 I/Filament( 3450): FEngine resolved backend: OpenGL
+12-04 18:31:11.634 I/Filament( 3450): [Google (Google Inc. (Google))], [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))], [OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))], [OpenGL ES GLSL ES 3.10]
+12-04 18:31:11.646 I/Filament( 3450): Feature level: 1
+12-04 18:31:11.646 I/Filament( 3450): Active workarounds: 
+12-04 18:31:11.655 I/Filament( 3450): Backend feature level: 1
+12-04 18:31:11.655 I/Filament( 3450): FEngine feature level: 1
+12-04 18:31:11.677 I/CAP0.Renderer( 3450): renderer created opaque=false
+12-04 18:31:12.016 I/CAP0.Renderer( 3450): swapchain created flags=1 target=TextureView
+12-04 18:31:12.620 I/CAP0.Renderer( 3450): avatar loaded: 51 nodes
+12-04 18:31:12.765 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:31:12.771 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:31:14.094 I/CAP0.Renderer( 3450): applySpec #1: 24 entities in scene, 6 equipped
+12-04 18:31:14.180 I/CAP0.Renderer( 3450): first frame presented
+12-04 18:31:14.387 I/CAP0.Renderer( 3450): applySpec #2: 24 entities in scene, 6 equipped
+12-04 18:31:14.681 W/libc    ( 1581): Access denied finding property "ro.hardware.chipname"
+12-04 18:31:16.112 I/CAP0.Renderer( 3450): applySpec #3: 24 entities in scene, 6 equipped
+12-04 18:31:16.134 I/CAP0.Renderer( 3450): stats fps=1 rendered=2 skipped=2 recycles=0 q=0 scene=24 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
+12-04 18:31:22.130 I/CAP0.Renderer( 3450): stats fps=3 rendered=2 skipped=20 recycles=0 q=0 scene=24 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
+12-04 18:31:22.580 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:31:22.581 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:31:24.025 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:31:24.373 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:31:24.497 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:31:24.645 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:31:24.645 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:31:25.408 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:31:25.504 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:31:25.860 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:31:25.860 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:31:26.358 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:31:26.571 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:31:27.163 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:31:27.163 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:31:28.506 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:31:28.506 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:31:29.422 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:31:29.427 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:31:30.196 W/libc    ( 1581): Access denied finding property "ro.hardware.chipname"
+12-04 18:31:33.998 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:31:33.998 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:31:37.575 W/CAP0.Renderer( 3450): frame pacing stalled -> renderer recycled (1)
+12-04 18:31:40.235 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:31:40.479 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:31:40.630 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:31:46.570 I/CAP0.Diag( 3450): snapshot#1 1080x2220 config=ARGB_8888 visible=16.8% avg=#1C1B1E
+12-04 18:31:46.619 I/MediaProvider( 1825): Open with lower FS for /storage/emulated/0/Pictures/CAP0/cap0_snap_1.png. Uid: 10192
+12-04 18:31:46.651 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:31:46.662 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:31:47.307 I/CAP0.Diag( 3450): snapshot saved to Pictures/CAP0
+12-04 18:31:47.787 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:31:47.790 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:31:49.865 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:31:49.870 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:31:56.659 I/CAP0.Renderer( 3450): stats fps=0 rendered=8 skipped=29 recycles=1 q=0 scene=24 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
+12-04 18:32:05.537 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:32:05.537 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:32:24.830 I/CAP0.Renderer( 3450): stats fps=0 rendered=14 skipped=30 recycles=1 q=0 scene=24 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
+12-04 18:32:25.559 W/libc    ( 1581): Access denied finding property "ro.hardware.chipname"
+12-04 18:32:55.054 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:32:55.060 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:32:55.061 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:32:55.140 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:32:55.140 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:32:55.329 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:32:56.089 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:32:56.109 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:32:56.117 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:32:57.750 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:32:57.961 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:32:57.962 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:32:58.192 W/libc    ( 1124): Access denied finding property "ro.vendor.aware_available"
+12-04 18:32:58.369 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:32:58.369 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:33:04.781 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:33:04.782 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:33:08.607 W/libc    ( 3334): Access denied finding property "persist.adb.tls_server.enable"
+12-04 18:33:08.702 W/libc    ( 3334): Access denied finding property "service.adb.tls.port"
+12-04 18:33:27.825 I/CAP0.Renderer( 3450): stats fps=0 rendered=20 skipped=32 recycles=1 q=0 scene=24 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
+12-04 18:33:50.719 I/CAP0.Renderer( 3450): stats fps=0 rendered=25 skipped=33 recycles=1 q=0 scene=24 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
+12-04 18:34:04.889 I/libc    (  169): Requested dump for pid 169 (binder:169_2)
+12-04 18:34:05.044 I/libc    (  177): Requested dump for pid 177 (binder:177_2)
+12-04 18:34:05.122 I/Filament( 6900): FEngine (64 bits) created at 0x7c3be352a170 (threading is enabled)
+12-04 18:34:05.126 I/Filament( 6900): FEngine resolved backend: OpenGL
+12-04 18:34:05.234 I/libc    (  357): Requested dump for pid 357 (binder:357_2)
+12-04 18:34:05.516 I/libc    (  358): Requested dump for pid 358 (binder:358_3)
+12-04 18:34:05.719 I/Filament( 6900): [Google (Google Inc. (Google))], [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))], [OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))], [OpenGL ES GLSL ES 3.10]
+12-04 18:34:05.775 I/libc    (  412): Requested dump for pid 412 (audioserver)
+12-04 18:34:05.792 I/Filament( 6900): Feature level: 1
+12-04 18:34:05.792 I/Filament( 6900): Active workarounds: 
+12-04 18:34:05.797 I/Filament( 6900): Backend feature level: 1
+12-04 18:34:05.797 I/Filament( 6900): FEngine feature level: 1
+12-04 18:34:05.902 I/CAP0.Renderer( 6900): renderer created opaque=false
+12-04 18:34:05.931 I/libc    (  421): Requested dump for pid 421 (surfaceflinger)
+12-04 18:34:06.028 I/libc    (  438): Requested dump for pid 438 (drmserver)
+12-04 18:34:06.059 I/libc    (  464): Requested dump for pid 464 (binder:464_2)
+12-04 18:34:06.140 I/libc    (  479): Requested dump for pid 479 (mediametrics)
+12-04 18:34:06.225 I/libc    (  480): Requested dump for pid 480 (mediaserver)
+12-04 18:34:06.452 I/CAP0.Renderer( 6900): swapchain created flags=1 target=TextureView
+12-04 18:34:07.118 I/CAP0.Renderer( 6900): avatar loaded: 51 nodes
+12-04 18:34:22.041 I/libc    ( 1251): Requested dump for pid 1251 (droid.bluetooth)
+12-04 18:34:22.137 E/libc    ( 7417): failed to read response to DumpRequest packet: No message of desired type

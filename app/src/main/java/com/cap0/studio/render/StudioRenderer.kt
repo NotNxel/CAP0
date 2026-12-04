@@ -80,7 +80,8 @@ class StudioRenderer(
     private val surfaceView: SurfaceView? = target as? SurfaceView
 
     private val engine: Engine = Engine.create()
-    private val renderer: Renderer = engine.createRenderer()
+    private var renderer: Renderer = engine.createRenderer()
+    private lateinit var clearOptions: Renderer.ClearOptions
     private val scene: Scene = engine.createScene()
     private val view: View = engine.createView()
     private val cameraEntity = EntityManager.get().create()
@@ -186,10 +187,11 @@ class StudioRenderer(
         view.setScene(scene)
         view.setCamera(camera)
         view.setBlendMode(if (opaque) View.BlendMode.OPAQUE else View.BlendMode.TRANSLUCENT)
-        renderer.setClearOptions(Renderer.ClearOptions().apply {
+        clearOptions = Renderer.ClearOptions().apply {
             clear = true
             clearColor = if (opaque) controller.clearColor else floatArrayOf(0f, 0f, 0f, 0f)
-        })
+        }
+        renderer.setClearOptions(clearOptions)
         Log.i(TAG, "renderer created opaque=$opaque")
         view.setRenderQuality(View.RenderQuality().apply { hdrColorBuffer = View.QualityLevel.HIGH })
         view.setSoftShadowOptions(View.SoftShadowOptions().apply { penumbraScale = 2.2f; penumbraRatioScale = 1.4f })
@@ -327,8 +329,17 @@ class StudioRenderer(
                 renderer.render(view)
                 renderer.endFrame()
                 rendered++
+                skippedInRow = 0
                 if (rendered == 1L) Log.i(TAG, "first frame presented")
-            } else skipped++
+            } else {
+                skipped++
+                // Frame-pacing watchdog: a GPU/driver whose fences never signal would otherwise
+                // freeze the studio forever (seen on emulator GL translators). Recycle the renderer.
+                if (++skippedInRow >= 24) {
+                    skippedInRow = 0
+                    recycleRenderer()
+                }
+            }
         }
 
         fpsFrames++
@@ -338,7 +349,7 @@ class StudioRenderer(
             controller.fps.value = fps
             if (++statSeconds % 5 == 1) {
                 val e = cam.eye()
-                Log.i(TAG, "stats fps=$fps rendered=$rendered skipped=$skipped q=$quality scene=${inScene.size} size=${width}x$height swap=${swapChain != null} ready=${uiHelper.isReadyToRender} eye=${e.joinToString { "%.2f".format(it) }}")
+                Log.i(TAG, "stats fps=$fps rendered=$rendered skipped=$skipped recycles=$recycles q=$quality scene=${inScene.size} size=${width}x$height swap=${swapChain != null} ready=${uiHelper.isReadyToRender} eye=${e.joinToString { "%.2f".format(it) }}")
             }
             fpsFrames = 0
             fpsWindow = frameTimeNanos
@@ -501,6 +512,18 @@ class StudioRenderer(
     private var specApplications = 0
     private var rendered = 0L
     private var skipped = 0L
+    private var skippedInRow = 0
+    private var recycles = 0
+
+    private fun recycleRenderer() {
+        displayHelper.detach()
+        engine.destroyRenderer(renderer)
+        renderer = engine.createRenderer()
+        renderer.setClearOptions(clearOptions)
+        target.display?.let { displayHelper.attach(renderer, it) }
+        recycles++
+        if (recycles <= 2 || recycles % 100 == 0) Log.w(TAG, "frame pacing stalled -> renderer recycled ($recycles)")
+    }
     private var lastPost = true
     private var statSeconds = 0
 

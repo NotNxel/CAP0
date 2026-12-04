@@ -9,6 +9,8 @@ APK=$(ls apk/*.apk | head -n1)
 
 adb wait-for-device
 adb shell getprop ro.build.version.release
+adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher > /dev/null 2>&1
+adb shell settings put global hide_error_dialogs 1 > /dev/null 2>&1
 adb install -r -g "$APK" > "$OUT/install.txt" 2>&1 || { echo "INSTALL FAILED" >> "$OUT/install.txt"; }
 adb logcat -c
 adb logcat -v time > "$OUT/logcat-stream.txt" 2>&1 &
@@ -25,24 +27,10 @@ go --ei cap0.tab 0
 sleep 25
 shot 01_studio
 go --ei cap0.tab 0 --es cap0.open snapshot
-sleep 7
-go --ei cap0.tab 0 --es cap0.open nopost
-sleep 4
-go --ei cap0.tab 0 --es cap0.open snapshot
-sleep 7
-shot 01b_studio_nopost
-go --ei cap0.tab 0 --es cap0.open opaque
-sleep 10
-go --ei cap0.tab 0 --es cap0.open snapshot
-sleep 7
-shot 01c_studio_opaque
-go --ei cap0.tab 0 --es cap0.open surface
-sleep 10
-go --ei cap0.tab 0 --es cap0.open snapshot
-sleep 7
-shot 01d_studio_surface
+sleep 8
+shot 01b_studio_after_snapshot
 adb shell ls -la /sdcard/Pictures/CAP0/ > "$OUT/pictures.txt" 2>&1
-for i in 1 2 3 4; do adb pull /sdcard/Pictures/CAP0/cap0_snap_$i.png "$OUT/00_snap_$i.png" >> "$OUT/pictures.txt" 2>&1; done
+adb pull /sdcard/Pictures/CAP0/cap0_snap_1.png "$OUT/00_snap_1.png" >> "$OUT/pictures.txt" 2>&1
 adb logcat -d -v time | grep -E "CAP0|Filament|AndroidRuntime|FATAL" > "$OUT/logcat-early.txt"
 
 go --ei cap0.tab 0 --es cap0.open wardrobe

@@ -30,7 +30,7 @@ class StudioController {
     @Volatile
     var themeDark: Float = 1f
 
-    var shiftY: Float = 0.19f
+    var shiftY: Float = 0.097f
         set(v) {
             field = v
             shiftDirty = true

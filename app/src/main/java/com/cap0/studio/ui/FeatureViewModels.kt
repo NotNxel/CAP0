@@ -214,7 +214,7 @@ class WishlistViewModel(private val c: AppContainer, private val app: AppViewMod
                 val g = GarmentEntity(
                     name = p.title, brand = p.brand, category = p.category, source = ItemSource.WISHLIST,
                     frontPath = fp, backPath = bp,
-                    primaryHex = sw?.primary ?: "#2A2A2E", secondaryHex = sw?.secondary, accentHex = sw?.accent,
+                    primaryHex = sw?.primary ?: ProductScraper.colorFromTitle(p.title) ?: "#2A2A2E", secondaryHex = sw?.secondary, accentHex = sw?.accent,
                     pattern = if (fp != null) FabricPattern.PHOTO else FabricPattern.SOLID,
                     silhouette = silhouetteFromTitle(p.title), priceInr = p.priceInr, productUrl = p.url, store = p.store,
                 )

@@ -51,9 +51,13 @@ class ProductScraper(private val http: OkHttpClient) {
         val store = storeOf(url)
         log("FETCH  // $store")
         val slug = fromSlug(url, store)
-        val html = runCatching { fetch(url) }.onFailure { log("FETCH  // BLOCKED (${it.message?.take(40)})") }.getOrNull()
-        if (html.isNullOrBlank()) {
-            log("PARSE  // URL SLUG FALLBACK")
+        var html = runCatching { fetch(url, MOBILE_UA) }.getOrNull()
+        if (html.isNullOrBlank() || looksBlocked(html)) {
+            log("FETCH  // RETRY DESKTOP PROFILE")
+            html = runCatching { fetch(url, DESKTOP_UA) }.onFailure { log("FETCH  // BLOCKED (${it.message?.take(40)})") }.getOrNull()
+        }
+        if (html.isNullOrBlank() || looksBlocked(html)) {
+            log("PARSE  // STORE BLOCKED BOTS → URL SLUG")
             return@withContext slug
         }
         val doc = Jsoup.parse(html, url)
@@ -115,7 +119,11 @@ class ProductScraper(private val http: OkHttpClient) {
         if (price == null) {
             price = Regex("""(?:₹|Rs\.?|INR)\s?([0-9][0-9,]{2,})""").find(html)?.groupValues?.get(1)?.let { parsePrice(it) }
         }
-        val cleanTitle = cleanTitle(title ?: slug.title, brand)
+        if (method == "OPENGRAPH" && price == null && images.isEmpty()) {
+            log("PARSE  // NO PRODUCT SIGNALS → URL SLUG")
+            return@withContext slug
+        }
+        val cleanTitle = cleanTitle(title ?: slug.title, brand).let { if (BLOCK_TITLE.containsMatchIn(it)) slug.title else it }
         val category = inferCategory("$catHint $cleanTitle ${url.lowercase()}") ?: slug.category
         log("PARSE  // $method")
         ScrapedProduct(
@@ -130,9 +138,15 @@ class ProductScraper(private val http: OkHttpClient) {
         )
     }
 
-    private fun fetch(url: String): String {
+    private fun looksBlocked(html: String): Boolean {
+        val head = html.take(6000)
+        val t = Regex("<title[^>]*>(.*?)</title>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)).find(head)?.groupValues?.get(1).orEmpty()
+        return BLOCK_TITLE.containsMatchIn(t) || head.contains("captcha", ignoreCase = true) && !html.contains("ld+json")
+    }
+
+    private fun fetch(url: String, ua: String): String {
         val req = Request.Builder().url(url)
-            .header("User-Agent", "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36")
+            .header("User-Agent", ua)
             .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
             .header("Accept-Language", "en-IN,en;q=0.9")
             .build()
@@ -231,6 +245,24 @@ class ProductScraper(private val http: OkHttpClient) {
         .replace("http://", "https://")
 
     companion object {
+        private const val MOBILE_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36"
+        private const val DESKTOP_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+        val BLOCK_TITLE = Regex("site maintenance|access denied|attention required|just a moment|are you a robot|captcha|forbidden|page not found|404", RegexOption.IGNORE_CASE)
+
+        /** Best-effort colour from a product name when no image is available ("Men Black Solid Tee"). */
+        fun colorFromTitle(t: String): String? {
+            val s = t.lowercase(Locale.ROOT)
+            val table = listOf(
+                "off white" to "#EDE8DD", "off-white" to "#EDE8DD", "cream" to "#EFE6D2", "beige" to "#D9C7A7", "khaki" to "#B4A27A",
+                "olive" to "#5E6447", "navy" to "#1F2A44", "black" to "#141416", "charcoal" to "#36373B", "grey" to "#8E9096",
+                "gray" to "#8E9096", "white" to "#F2F2EF", "blue" to "#3B5A8C", "green" to "#3E6B4E", "red" to "#B3261E",
+                "maroon" to "#5E1A22", "brown" to "#6B4A33", "tan" to "#B08A60", "mustard" to "#C99A2E", "yellow" to "#E3C33B",
+                "pink" to "#E3A0B0", "purple" to "#5D3F7A", "lavender" to "#B7A6D6", "orange" to "#E2692B", "teal" to "#2C7A7B",
+                "rust" to "#A4472B", "gold" to "#C9A55A", "silver" to "#C8CBD0", "indigo" to "#26345A", "denim" to "#4A6587",
+            )
+            return table.firstOrNull { (k, _) -> Regex("\\b${Regex.escape(k)}\\b").containsMatchIn(s) }?.second
+        }
+
         private val urlRegex = Regex("""https?://[^\s"'<>]+""")
 
         fun extractUrl(text: String?): String? =

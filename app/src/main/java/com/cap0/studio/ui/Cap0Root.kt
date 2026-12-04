@@ -79,12 +79,15 @@ fun Cap0Root(vm: AppViewModel) {
     LaunchedEffect(Unit) { delay(5000); bootTimeout = true }
 
     val panelReq by vm.panelRequest.collectAsStateWithLifecycle()
-    var noHaze by remember { mutableStateOf(false) }
+    var noHaze by remember { mutableStateOf(Diagnostics.isEmulator()) }
+    val opaque by controller.opaqueMode.collectAsState()
     val diagScope = androidx.compose.runtime.rememberCoroutineScope()
     val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
     LaunchedEffect(panelReq) {
         when (panelReq) {
             "nohaze" -> { noHaze = true; vm.panelRequest.value = null }
+            "nopost" -> { controller.postProcessing = false; vm.panelRequest.value = null }
+            "opaque" -> { controller.opaqueMode.value = true; vm.panelRequest.value = null }
             "snapshot" -> {
                 vm.panelRequest.value = null
                 diagScope.launch {
@@ -119,7 +122,9 @@ fun Cap0Root(vm: AppViewModel) {
             Box(Modifier.fillMaxSize().background(c.canvas)) {
                 Box(Modifier.fillMaxSize().then(if (noHaze) Modifier else Modifier.hazeSource(haze))) {
                     StudioBackdrop()
-                    StudioViewport(controller, active = tab == Tab.STUDIO && booted, modifier = Modifier.fillMaxSize(), onDetent = { h.tick() })
+                    androidx.compose.runtime.key(opaque) {
+                        StudioViewport(controller, active = tab == Tab.STUDIO && booted, modifier = Modifier.fillMaxSize(), onDetent = { h.tick() })
+                    }
                 }
                 AnimatedContent(
                     targetState = tab,

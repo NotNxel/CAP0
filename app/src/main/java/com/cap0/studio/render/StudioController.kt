@@ -41,6 +41,10 @@ class StudioController {
     val telemetry = MutableStateFlow(CameraTelemetry(34f, 9f, 3.75f))
     val loaded = MutableStateFlow(false)
     val qualityTier = MutableStateFlow(3)
+    /** diagnostics: render into an opaque swapchain (studio backdrop drawn by Filament instead of Compose) */
+    val opaqueMode = MutableStateFlow(false)
+    @Volatile var postProcessing: Boolean = true
+    @Volatile var clearColor: FloatArray = floatArrayOf(0.027f, 0.027f, 0.031f, 1f)
     var renderer: StudioRenderer? = null
 
     private val commands = ConcurrentLinkedQueue<(Long, AvatarRig.Pose) -> Unit>()

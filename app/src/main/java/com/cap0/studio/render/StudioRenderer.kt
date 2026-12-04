@@ -171,16 +171,18 @@ class StudioRenderer(
                 updateProjection()
             }
         }
-        uiHelper.isOpaque = false
+        val opaque = controller.opaqueMode.value
+        uiHelper.isOpaque = opaque
         uiHelper.attachTo(textureView)
 
         view.setScene(scene)
         view.setCamera(camera)
-        view.setBlendMode(View.BlendMode.TRANSLUCENT)
+        view.setBlendMode(if (opaque) View.BlendMode.OPAQUE else View.BlendMode.TRANSLUCENT)
         renderer.setClearOptions(Renderer.ClearOptions().apply {
             clear = true
-            clearColor = floatArrayOf(0f, 0f, 0f, 0f)
+            clearColor = if (opaque) controller.clearColor else floatArrayOf(0f, 0f, 0f, 0f)
         })
+        Log.i(TAG, "renderer created opaque=$opaque")
         view.setRenderQuality(View.RenderQuality().apply { hdrColorBuffer = View.QualityLevel.HIGH })
         view.setSoftShadowOptions(View.SoftShadowOptions().apply { penumbraScale = 2.2f; penumbraRatioScale = 1.4f })
         quality = if (isEmulator()) 0 else 3
@@ -298,6 +300,11 @@ class StudioRenderer(
 
         val theme = controller.themeDark
         if (theme != lastTheme) applyTheme(theme)
+        if (controller.postProcessing != lastPost) {
+            lastPost = controller.postProcessing
+            view.setPostProcessingEnabled(lastPost)
+            Log.i(TAG, "post-processing -> $lastPost")
+        }
 
         if (asset != null && controller.specVersion != appliedVersion) {
             appliedVersion = controller.specVersion
@@ -480,6 +487,7 @@ class StudioRenderer(
     }
 
     private var specApplications = 0
+    private var lastPost = true
     private var statSeconds = 0
 
     private fun isAtlasNode(name: String): Boolean =

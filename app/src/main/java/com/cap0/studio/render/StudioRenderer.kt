@@ -122,6 +122,7 @@ class StudioRenderer(
     /** 3 = MSAA4 + SSAO + bloom + soft shadows ... 0 = lite (emulator / struggling GPU). */
     private var quality = 3
     private var slowSeconds = 0
+    private val emulator = isEmulator()
 
     private fun isEmulator(): Boolean {
         val f = android.os.Build.FINGERPRINT.lowercase()
@@ -138,9 +139,10 @@ class StudioRenderer(
         })
         view.setBloomOptions(View.BloomOptions().apply { enabled = q >= 2; strength = 0.035f; threshold = true })
         view.setShadowType(if (q >= 2) View.ShadowType.DPCF else View.ShadowType.PCF)
+        // dynamic resolution only as a last resort on real GPUs (emulator GL translators can't cope)
         view.setDynamicResolutionOptions(View.DynamicResolutionOptions().apply {
-            enabled = q <= 1
-            minScale = if (q == 0) 0.5f else 0.7f
+            enabled = q == 0 && !emulator
+            minScale = 0.6f
             maxScale = 1.0f
         })
         controller.qualityTier.value = q
@@ -185,7 +187,7 @@ class StudioRenderer(
         Log.i(TAG, "renderer created opaque=$opaque")
         view.setRenderQuality(View.RenderQuality().apply { hdrColorBuffer = View.QualityLevel.HIGH })
         view.setSoftShadowOptions(View.SoftShadowOptions().apply { penumbraScale = 2.2f; penumbraRatioScale = 1.4f })
-        quality = if (isEmulator()) 0 else 3
+        quality = if (emulator) 0 else 3
         applyQuality(quality)
         colorGrading = ColorGrading.Builder().toneMapper(ToneMapper.PBRNeutralToneMapper()).build(engine)
         view.setColorGrading(colorGrading)

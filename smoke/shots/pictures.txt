@@ -1,3 +1,4 @@
-total 16
--rwxrwx--- 1 u0_a170 media_rw 10195 2026-12-04 17:37 cap0_renderer_snapshot.png
-/sdcard/Pictures/CAP0/cap0_renderer_snapshot.png: 1 file pulled, 0 skipped. 0.7 MB/s (10195 bytes in 0.013s)
+adb: device 'emulator-5554' not found
+adb: error: failed to get feature set: device 'emulator-5554' not found
+adb: error: failed to get feature set: device 'emulator-5554' not found
+adb: error: failed to get feature set: device 'emulator-5554' not found

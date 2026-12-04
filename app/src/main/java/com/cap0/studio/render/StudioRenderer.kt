@@ -152,6 +152,7 @@ class StudioRenderer(
                 swapChain?.let { engine.destroySwapChain(it) }
                 swapChain = engine.createSwapChain(surface, uiHelper.swapChainFlags)
                 textureView.display?.let { displayHelper.attach(renderer, it) }
+                Log.i(TAG, "swapchain created flags=${uiHelper.swapChainFlags} opaque=${textureView.isOpaque}")
             }
 
             override fun onDetachedFromSurface() {
@@ -316,6 +317,10 @@ class StudioRenderer(
         if (frameTimeNanos - fpsWindow >= 1_000_000_000L) {
             val fps = (fpsFrames * 1e9 / (frameTimeNanos - fpsWindow)).toInt()
             controller.fps.value = fps
+            if (++statSeconds % 5 == 1) {
+                val e = cam.eye()
+                Log.i(TAG, "stats fps=$fps q=$quality scene=${inScene.size} size=${width}x$height swap=${swapChain != null} ready=${uiHelper.isReadyToRender} eye=${e.joinToString { "%.2f".format(it) }}")
+            }
             fpsFrames = 0
             fpsWindow = frameTimeNanos
             // adaptive quality: step down after 3 consecutive slow seconds (never oscillates back up)
@@ -418,6 +423,7 @@ class StudioRenderer(
 
     private fun applySpec(spec: SceneSpec, now: Long) {
         pose = AvatarRig.pose(spec.body)
+        specApplications++
         val visible = HashSet<String>()
         visible += listOf("body_pelvis", "body_torso", "body_head", "body_armL", "body_armR", "body_legL", "body_legR")
         if (spec.equipped[Slot.FOOTWEAR] == null) { visible += "body_footL"; visible += "body_footR" }
@@ -470,7 +476,11 @@ class StudioRenderer(
             for (k in drop) textures.remove(k)?.let { engine.destroyTexture(it) }
         }
         applyTransforms(spec, now)
+        if (specApplications <= 3) Log.i(TAG, "applySpec #$specApplications: ${inScene.size} entities in scene, ${spec.equipped.size} equipped")
     }
+
+    private var specApplications = 0
+    private var statSeconds = 0
 
     private fun isAtlasNode(name: String): Boolean =
         name.startsWith("top_") || name.startsWith("outer_") || name.startsWith("bottom_") ||

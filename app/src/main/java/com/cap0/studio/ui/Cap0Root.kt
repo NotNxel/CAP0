@@ -52,6 +52,7 @@ import com.cap0.studio.ui.wishlist.WishlistScreen
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @Composable
 fun Cap0Root(vm: AppViewModel) {
@@ -77,6 +78,23 @@ fun Cap0Root(vm: AppViewModel) {
     var bootTimeout by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { delay(5000); bootTimeout = true }
 
+    val panelReq by vm.panelRequest.collectAsStateWithLifecycle()
+    var noHaze by remember { mutableStateOf(false) }
+    val diagScope = androidx.compose.runtime.rememberCoroutineScope()
+    val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    LaunchedEffect(panelReq) {
+        when (panelReq) {
+            "nohaze" -> { noHaze = true; vm.panelRequest.value = null }
+            "snapshot" -> {
+                vm.panelRequest.value = null
+                diagScope.launch {
+                    delay(2500)
+                    Diagnostics.snapshot(appContext, controller.snapshot())
+                }
+            }
+        }
+    }
+
     LaunchedEffect(equipped, fit, body) { controller.update(SceneSpec(body = body, equipped = equipped, fit = fit)) }
     LaunchedEffect(auto) { controller.setAutoRotate(auto) }
     LaunchedEffect(Unit) { vm.equipEvents.collect { controller.pulse(it) } }
@@ -99,7 +117,7 @@ fun Cap0Root(vm: AppViewModel) {
         val haze = rememberHazeState()
         CompositionLocalProvider(LocalHazeState provides haze) {
             Box(Modifier.fillMaxSize().background(c.canvas)) {
-                Box(Modifier.fillMaxSize().hazeSource(haze)) {
+                Box(Modifier.fillMaxSize().then(if (noHaze) Modifier else Modifier.hazeSource(haze))) {
                     StudioBackdrop()
                     StudioViewport(controller, active = tab == Tab.STUDIO && booted, modifier = Modifier.fillMaxSize(), onDetent = { h.tick() })
                 }

@@ -18,8 +18,14 @@ go() { timeout 45 adb shell am start -n "$ACT" "$@" > /dev/null 2>&1; }
 go --ei cap0.tab 0
 sleep 25
 shot 01_studio
-sleep 4
-shot 01b_studio_later
+go --ei cap0.tab 0 --es cap0.open snapshot
+sleep 8
+adb shell ls -la /sdcard/Pictures/CAP0/ > "$OUT/pictures.txt" 2>&1
+adb pull /sdcard/Pictures/CAP0/cap0_renderer_snapshot.png "$OUT/00_renderer_snapshot.png" >> "$OUT/pictures.txt" 2>&1
+adb logcat -d -v time | grep -E "CAP0|Filament|AndroidRuntime|FATAL" > "$OUT/logcat-early.txt"
+go --ei cap0.tab 0 --es cap0.open nohaze
+sleep 6
+shot 01b_studio_nohaze
 
 go --ei cap0.tab 0 --es cap0.open wardrobe
 sleep 5

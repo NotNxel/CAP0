@@ -1,0 +1,574 @@
+package com.cap0.studio.render
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.util.Log
+import android.view.Choreographer
+import android.view.Surface
+import android.view.TextureView
+import com.cap0.studio.data.db.GarmentEntity
+import com.cap0.studio.data.model.BodyProfile
+import com.cap0.studio.data.model.Category
+import com.cap0.studio.data.model.CategoryGroup
+import com.cap0.studio.data.model.FitState
+import com.cap0.studio.data.model.FitType
+import com.cap0.studio.data.model.Slot
+import com.cap0.studio.domain.ColorMath
+import com.cap0.studio.vision.ImageIO
+import com.cap0.studio.vision.UvCompositor
+import com.google.android.filament.Camera
+import com.google.android.filament.Colors
+import com.google.android.filament.ColorGrading
+import com.google.android.filament.Engine
+import com.google.android.filament.EntityManager
+import com.google.android.filament.IndirectLight
+import com.google.android.filament.LightManager
+import com.google.android.filament.Renderer
+import com.google.android.filament.Scene
+import com.google.android.filament.SwapChain
+import com.google.android.filament.Texture
+import com.google.android.filament.TextureSampler
+import com.google.android.filament.ToneMapper
+import com.google.android.filament.View
+import com.google.android.filament.Viewport
+import com.google.android.filament.android.DisplayHelper
+import com.google.android.filament.android.TextureHelper
+import com.google.android.filament.android.UiHelper
+import com.google.android.filament.gltfio.AssetLoader
+import com.google.android.filament.gltfio.FilamentAsset
+import com.google.android.filament.gltfio.Gltfio
+import com.google.android.filament.gltfio.ResourceLoader
+import com.google.android.filament.gltfio.UbershaderProvider
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlin.math.exp
+import kotlin.math.sin
+
+/** What the avatar should wear right now. */
+data class SceneSpec(
+    val body: BodyProfile = BodyProfile(),
+    val equipped: Map<Slot, GarmentEntity> = emptyMap(),
+    val fit: FitState = FitState(),
+    /** live texture override (scanner UV alignment preview) */
+    val overrideAtlas: Bitmap? = null,
+    val overrideSlot: Slot? = null,
+)
+
+/**
+ * Filament PBR renderer for the CAP0 fitting room: transparent TextureView over the Compose studio
+ * gradient, procedural studio IBL, key/rim lighting with soft shadows, gltfio ubershader
+ * materials and runtime albedo texture swapping on the garment shells.
+ */
+class StudioRenderer(
+    private val context: Context,
+    private val textureView: TextureView,
+    private val controller: StudioController,
+    private val showPlatform: Boolean = true,
+) : Choreographer.FrameCallback {
+
+    private val engine: Engine = Engine.create()
+    private val renderer: Renderer = engine.createRenderer()
+    private val scene: Scene = engine.createScene()
+    private val view: View = engine.createView()
+    private val cameraEntity = EntityManager.get().create()
+    private val camera: Camera = engine.createCamera(cameraEntity)
+    private val uiHelper = UiHelper(UiHelper.ContextErrorPolicy.DONT_CHECK)
+    private val displayHelper = DisplayHelper(context)
+    private var swapChain: SwapChain? = null
+    private val choreographer = Choreographer.getInstance()
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    private val materialProvider = UbershaderProvider(engine)
+    private val assetLoader = AssetLoader(engine, materialProvider, EntityManager.get())
+    private val resourceLoader = ResourceLoader(engine)
+    private var asset: FilamentAsset? = null
+    private val nodes = HashMap<String, Int>()
+    private val inScene = HashSet<String>()
+
+    private val sun = EntityManager.get().create()
+    private val rim = EntityManager.get().create()
+    private val reflections: Texture
+    private var ibl: IndirectLight
+    private val colorGrading: ColorGrading
+
+    private val sampler = TextureSampler(TextureSampler.MinFilter.LINEAR_MIPMAP_LINEAR, TextureSampler.MagFilter.LINEAR, TextureSampler.WrapMode.CLAMP_TO_EDGE)
+        .apply { setAnisotropy(8f) }
+    private val textures = HashMap<String, Texture>()
+    private val pendingTextures = HashMap<String, Job>()
+    private var overrideTexture: Texture? = null
+    private var overrideBitmapRef: Bitmap? = null
+
+    private var running = false
+    private var destroyed = false
+    private var lastFrame = 0L
+    private var fpsFrames = 0
+    private var fpsWindow = 0L
+    private var lastTheme = -1f
+    private var appliedVersion = -1L
+    private var lastTelemetry = 0L
+    private var width = 1
+    private var height = 1
+
+    var pose: AvatarRig.Pose = AvatarRig.pose(BodyProfile())
+        private set
+
+    init {
+        uiHelper.renderCallback = object : UiHelper.RendererCallback {
+            override fun onNativeWindowChanged(surface: Surface) {
+                swapChain?.let { engine.destroySwapChain(it) }
+                swapChain = engine.createSwapChain(surface, uiHelper.swapChainFlags)
+                textureView.display?.let { displayHelper.attach(renderer, it) }
+            }
+
+            override fun onDetachedFromSurface() {
+                displayHelper.detach()
+                swapChain?.let {
+                    engine.destroySwapChain(it)
+                    engine.flushAndWait()
+                    swapChain = null
+                }
+            }
+
+            override fun onResized(width: Int, height: Int) {
+                this@StudioRenderer.width = width.coerceAtLeast(1)
+                this@StudioRenderer.height = height.coerceAtLeast(1)
+                view.setViewport(Viewport(0, 0, width, height))
+                updateProjection()
+            }
+        }
+        uiHelper.isOpaque = false
+        uiHelper.attachTo(textureView)
+
+        view.setScene(scene)
+        view.setCamera(camera)
+        view.setBlendMode(View.BlendMode.TRANSLUCENT)
+        renderer.setClearOptions(Renderer.ClearOptions().apply {
+            clear = true
+            clearColor = floatArrayOf(0f, 0f, 0f, 0f)
+        })
+        view.setMultiSampleAntiAliasingOptions(View.MultiSampleAntiAliasingOptions().apply { enabled = true; sampleCount = 4 })
+        view.setAntiAliasing(View.AntiAliasing.NONE)
+        view.setAmbientOcclusionOptions(View.AmbientOcclusionOptions().apply {
+            enabled = true; radius = 0.18f; intensity = 0.85f; power = 1.2f
+            quality = View.QualityLevel.MEDIUM; upsampling = View.QualityLevel.MEDIUM
+        })
+        view.setBloomOptions(View.BloomOptions().apply { enabled = true; strength = 0.035f; threshold = true })
+        view.setRenderQuality(View.RenderQuality().apply { hdrColorBuffer = View.QualityLevel.HIGH })
+        view.setShadowType(View.ShadowType.DPCF)
+        view.setSoftShadowOptions(View.SoftShadowOptions().apply { penumbraScale = 2.2f; penumbraRatioScale = 1.4f })
+        colorGrading = ColorGrading.Builder().toneMapper(ToneMapper.PBRNeutralToneMapper()).build(engine)
+        view.setColorGrading(colorGrading)
+        camera.setExposure(16f, 1f / 125f, 100f)
+
+        reflections = StudioEnvironment.buildReflections(engine, 64)
+        ibl = StudioEnvironment.build(engine, reflections, 0.5f, 26_000f)
+        scene.setIndirectLight(ibl)
+
+        LightManager.Builder(LightManager.Type.DIRECTIONAL)
+            .color(1.0f, 0.97f, 0.93f)
+            .intensity(56_000f)
+            .direction(0.5f, -1.0f, -0.62f)
+            .castShadows(true)
+            .shadowOptions(LightManager.ShadowOptions().apply {
+                mapSize = 2048
+                shadowFar = 9f
+                constantBias = 0.0012f
+                normalBias = 1.2f
+                stable = true
+            })
+            .build(engine, sun)
+        scene.addEntity(sun)
+
+        LightManager.Builder(LightManager.Type.FOCUSED_SPOT)
+            .color(1.0f, 0.82f, 0.72f)
+            .intensity(90_000f)
+            .position(-1.4f, 2.5f, -2.2f)
+            .direction(1.4f, -1.4f, 2.2f)
+            .spotLightCone(0.25f, 0.55f)
+            .falloff(9f)
+            .castShadows(false)
+            .build(engine, rim)
+        scene.addEntity(rim)
+
+        loadAvatar()
+    }
+
+    private fun updateProjection() {
+        val aspect = width.toDouble() / height
+        val fov = if (aspect < 1.0) 27.0 else 22.0
+        camera.setProjection(fov, aspect, 0.05, 40.0, Camera.Fov.VERTICAL)
+        camera.setShift(0.0, controller.shiftY.toDouble())
+    }
+
+    private fun loadAvatar() {
+        scope.launch {
+            val bytes = withContext(Dispatchers.IO) {
+                context.assets.open(AvatarSpec.ASSET).use { it.readBytes() }
+            }
+            if (destroyed) return@launch
+            val buffer = ByteBuffer.allocateDirect(bytes.size).order(ByteOrder.nativeOrder())
+            buffer.put(bytes)
+            buffer.rewind()
+            val a = assetLoader.createAsset(buffer)
+            if (a == null) {
+                Log.e(TAG, "createAsset failed")
+                return@launch
+            }
+            resourceLoader.loadResources(a)
+            a.releaseSourceData()
+            asset = a
+            val rm = engine.renderableManager
+            for (name in AvatarSpec.NODE_PART.keys) {
+                val e = a.getFirstEntityByName(name)
+                if (e != 0) {
+                    nodes[name] = e
+                    if (rm.hasComponent(e)) {
+                        val ri = rm.getInstance(e)
+                        val isPlatform = name.startsWith("platform")
+                        rm.setCastShadows(ri, !isPlatform)
+                        rm.setReceiveShadows(ri, true)
+                        rm.setScreenSpaceContactShadows(ri, !isPlatform)
+                    }
+                }
+            }
+            appliedVersion = -1
+            controller.loaded.value = true
+            Log.i(TAG, "avatar loaded: ${nodes.size} nodes")
+        }
+    }
+
+    fun setActive(active: Boolean) {
+        if (destroyed) return
+        if (active && !running) {
+            running = true
+            lastFrame = 0L
+            choreographer.postFrameCallback(this)
+        } else if (!active && running) {
+            running = false
+            choreographer.removeFrameCallback(this)
+        }
+    }
+
+    override fun doFrame(frameTimeNanos: Long) {
+        if (!running || destroyed) return
+        choreographer.postFrameCallback(this)
+        val dt = if (lastFrame == 0L) 0.016f else ((frameTimeNanos - lastFrame) / 1e9f).coerceIn(0f, 0.1f)
+        lastFrame = frameTimeNanos
+
+        val cam = controller.camera
+        cam.bodyScale = pose.scale
+        controller.consumeCommands(frameTimeNanos, pose)
+        cam.update(frameTimeNanos, dt)
+        val eye = cam.eye()
+        val p = cam.current
+        camera.lookAt(eye[0].toDouble(), eye[1].toDouble(), eye[2].toDouble(), p.tx.toDouble(), p.ty.toDouble(), p.tz.toDouble(), 0.0, 1.0, 0.0)
+        if (controller.shiftDirty) {
+            controller.shiftDirty = false
+            updateProjection()
+        }
+
+        val theme = controller.themeDark
+        if (theme != lastTheme) applyTheme(theme)
+
+        if (asset != null && controller.specVersion != appliedVersion) {
+            appliedVersion = controller.specVersion
+            applySpec(controller.spec, frameTimeNanos)
+        } else if (asset != null && controller.hasActivePulse(frameTimeNanos)) {
+            applyTransforms(controller.spec, frameTimeNanos)
+        }
+
+        val sc = swapChain
+        if (sc != null && uiHelper.isReadyToRender && renderer.beginFrame(sc, frameTimeNanos)) {
+            renderer.render(view)
+            renderer.endFrame()
+        }
+
+        fpsFrames++
+        if (fpsWindow == 0L) fpsWindow = frameTimeNanos
+        if (frameTimeNanos - fpsWindow >= 1_000_000_000L) {
+            controller.fps.value = (fpsFrames * 1e9 / (frameTimeNanos - fpsWindow)).toInt()
+            fpsFrames = 0
+            fpsWindow = frameTimeNanos
+        }
+        if (frameTimeNanos - lastTelemetry > 60_000_000L) {
+            lastTelemetry = frameTimeNanos
+            controller.telemetry.value = CameraTelemetry(p.azimuth, p.elevation, p.distance)
+        }
+    }
+
+    private fun applyTheme(t: Float) {
+        lastTheme = t
+        val lm = engine.lightManager
+        val si = lm.getInstance(sun)
+        lm.setIntensity(si, lerp(64_000f, 50_000f, t))
+        lm.setColor(si, 1.0f, lerp(0.985f, 0.96f, t), lerp(0.96f, 0.92f, t))
+        val ri = lm.getInstance(rim)
+        lm.setIntensity(ri, lerp(40_000f, 120_000f, t))
+        lm.setColor(ri, 1.0f, lerp(0.92f, 0.74f, t), lerp(0.88f, 0.62f, t))
+        ibl.setIntensity(lerp(34_000f, 21_000f, t))
+        platformColors(t)
+    }
+
+    private fun platformColors(t: Float) {
+        val base = ColorMath.mix(0xFFE6E5E1.toInt(), 0xFF141418.toInt(), t)
+        val ticks = ColorMath.mix(0xFF6A6A73.toInt(), 0xFF8A8A93.toInt(), t)
+        setFactor("platform_base", base)
+        setFactor("platform_ticks", ticks)
+        setFactor("platform_tick_zero", 0xFFFF3B1D.toInt())
+    }
+
+    private fun materialFor(name: String) = nodes[name]?.let { e ->
+        val rm = engine.renderableManager
+        if (!rm.hasComponent(e)) null else rm.getMaterialInstanceAt(rm.getInstance(e), 0)
+    }
+
+    private fun setFactor(name: String, argb: Int, alpha: Float = 1f) {
+        val mi = materialFor(name) ?: return
+        mi.setParameter("baseColorFactor", Colors.RgbaType.SRGB,
+            ColorMath.r(argb) / 255f, ColorMath.g(argb) / 255f, ColorMath.b(argb) / 255f, alpha)
+    }
+
+    private fun setTexture(name: String, tex: Texture) {
+        val mi = materialFor(name) ?: return
+        mi.setParameter("baseColorMap", tex, sampler)
+        mi.setParameter("baseColorFactor", Colors.RgbaType.SRGB, 1f, 1f, 1f, 1f)
+    }
+
+    private fun setRoughness(name: String, r: Float) {
+        materialFor(name)?.setParameter("roughnessFactor", r)
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // scene composition
+    // ---------------------------------------------------------------------------------------
+    private fun nodesFor(slot: Slot, g: GarmentEntity, spec: SceneSpec): List<String> {
+        val outer = spec.equipped[Slot.OUTER]
+        val outerClosed = outer != null && spec.fit.zipped
+        val cat = g.category
+        return when (slot) {
+            Slot.TOP -> buildList {
+                if (!outerClosed) add(if (spec.fit.tucked) "top_torso_tucked" else "top_torso_untucked")
+                if (outer == null) {
+                    if (cat == Category.TEE) { add("top_sleeve_shortL"); add("top_sleeve_shortR") }
+                    else { add("top_sleeve_longL"); add("top_sleeve_longR") }
+                }
+                if (cat == Category.HOODIE) add("top_hood")
+            }
+            Slot.OUTER -> listOf(if (spec.fit.zipped) "outer_torso_closed" else "outer_torso_open", "outer_sleeveL", "outer_sleeveR")
+            Slot.BOTTOM -> buildList {
+                add("bottom_pelvis")
+                when {
+                    cat == Category.SHORTS -> { add("bottom_leg_shortL"); add("bottom_leg_shortR") }
+                    spec.fit.cuffed -> { add("bottom_leg_cuffedL"); add("bottom_leg_cuffedR") }
+                    else -> { add("bottom_leg_fullL"); add("bottom_leg_fullR") }
+                }
+            }
+            Slot.FOOTWEAR -> if (cat == Category.BOOTS) listOf("boot_upperL", "boot_upperR", "shoe_soleL", "shoe_soleR")
+            else listOf("shoe_upperL", "shoe_upperR", "shoe_soleL", "shoe_soleR")
+            Slot.HEAD -> if (cat == Category.BEANIE) listOf("acc_beanie") else listOf("acc_cap_crown", "acc_cap_brim")
+            Slot.EYES -> listOf("acc_sunglasses_lens", "acc_sunglasses_frame")
+            Slot.NECK -> if (outerClosed) emptyList() else listOf(if (cat == Category.PENDANT) "acc_pendant" else "acc_chain")
+            Slot.WRIST -> if (cat == Category.BRACELET) listOf("acc_bracelet") else listOf("acc_watch_band", "acc_watch_face")
+            Slot.WAIST -> if (cat == Category.BAG) listOf("acc_bag_body", if (outer != null) "acc_bag_strap_outer" else "acc_bag_strap_top")
+            else {
+                val top = spec.equipped[Slot.TOP]
+                if (top == null || spec.fit.tucked) listOf("acc_belt", "acc_belt_buckle") else emptyList()
+            }
+        }
+    }
+
+    private fun applySpec(spec: SceneSpec, now: Long) {
+        pose = AvatarRig.pose(spec.body)
+        val visible = HashSet<String>()
+        visible += listOf("body_pelvis", "body_torso", "body_head", "body_armL", "body_armR", "body_legL", "body_legR")
+        if (spec.equipped[Slot.FOOTWEAR] == null) { visible += "body_footL"; visible += "body_footR" }
+        if (showPlatform) visible += listOf("platform_base", "platform_ticks", "platform_tick_zero")
+        val owners = HashMap<String, Pair<Slot, GarmentEntity>>()
+        for ((slot, g) in spec.equipped) {
+            for (n in nodesFor(slot, g, spec)) { visible += n; owners[n] = slot to g }
+        }
+        // scene membership
+        for ((name, e) in nodes) {
+            val want = name in visible
+            val has = name in inScene
+            if (want && !has) { scene.addEntity(e); inScene += name }
+            if (!want && has) { scene.removeEntity(e); inScene -= name }
+        }
+        // skin
+        val skin = BodyProfile.skinTones.getOrElse(spec.body.skinTone) { BodyProfile.skinTones[2] }.toInt()
+        for (n in listOf("body_pelvis", "body_torso", "body_head", "body_armL", "body_armR", "body_legL", "body_legR", "body_footL", "body_footR")) setFactor(n, skin)
+        // garments
+        val needed = HashSet<String>()
+        for ((name, owner) in owners) {
+            val (slot, g) = owner
+            when {
+                spec.overrideAtlas != null && spec.overrideSlot == slot && isAtlasNode(name) -> {
+                    bindOverride(spec.overrideAtlas)?.let { setTexture(name, it) }
+                }
+                isAtlasNode(name) -> {
+                    val key = g.textureKey
+                    needed += key
+                    val tex = textures[key]
+                    if (tex != null) setTexture(name, tex) else {
+                        setFactor(name, ColorMath.parse(g.primaryHex))
+                        requestTexture(g)
+                    }
+                }
+                name.startsWith("shoe_sole") -> {
+                    val fallback = if (g.category == Category.BOOTS) 0xFF1C1B1A.toInt() else 0xFFF2F1EC.toInt()
+                    val sole = if (g.category == Category.BOOTS) ColorMath.parse(g.secondaryHex, fallback) else ColorMath.parse(g.secondaryHex, fallback)
+                    setFactor(name, sole)
+                }
+                name == "acc_watch_face" -> setFactor(name, ColorMath.parse(g.secondaryHex, 0xFF15181D.toInt()))
+                name == "acc_sunglasses_lens" -> setFactor(name, ColorMath.parse(g.secondaryHex, 0xFF101012.toInt()))
+                name == "acc_belt_buckle" -> setFactor(name, 0xFFC9CCD1.toInt())
+                else -> setFactor(name, ColorMath.parse(g.primaryHex))
+            }
+        }
+        // free textures that are no longer referenced (keep a small warm cache)
+        if (textures.size > 14) {
+            val drop = textures.keys.filter { it !in needed }.take(textures.size - 10)
+            for (k in drop) textures.remove(k)?.let { engine.destroyTexture(it) }
+        }
+        applyTransforms(spec, now)
+    }
+
+    private fun isAtlasNode(name: String): Boolean =
+        name.startsWith("top_") || name.startsWith("outer_") || name.startsWith("bottom_") ||
+            name.startsWith("shoe_upper") || name.startsWith("boot_upper") ||
+            name == "acc_cap_crown" || name == "acc_cap_brim" || name == "acc_beanie" || name == "acc_bag_body"
+
+    private fun bindOverride(bmp: Bitmap): Texture? {
+        if (overrideBitmapRef === bmp && overrideTexture != null) return overrideTexture
+        val tex = overrideTexture?.takeIf { it.getWidth(0) == bmp.width && it.getHeight(0) == bmp.height } ?: run {
+            overrideTexture?.let { engine.destroyTexture(it) }
+            newTexture(bmp.width, bmp.height).also { overrideTexture = it }
+        }
+        TextureHelper.setBitmap(engine, tex, 0, bmp)
+        tex.generateMipmaps(engine)
+        overrideBitmapRef = bmp
+        return tex
+    }
+
+    private fun newTexture(w: Int, h: Int): Texture {
+        var levels = 1
+        while ((maxOf(w, h) shr levels) > 0) levels++
+        return Texture.Builder()
+            .width(w).height(h).levels(levels)
+            .sampler(Texture.Sampler.SAMPLER_2D)
+            .format(Texture.InternalFormat.SRGB8_A8)
+            .usage(Texture.Usage.DEFAULT or Texture.Usage.GEN_MIPMAPPABLE)
+            .build(engine)
+    }
+
+    private fun requestTexture(g: GarmentEntity) {
+        val key = g.textureKey
+        if (textures.containsKey(key) || pendingTextures.containsKey(key)) return
+        pendingTextures[key] = scope.launch {
+            val atlas = withContext(Dispatchers.Default) {
+                runCatching {
+                    val front = ImageIO.decodeFile(g.frontPath, 900)
+                    val back = ImageIO.decodeFile(g.backPath, 900)
+                    UvCompositor.compose(g, front, back)
+                }.onFailure { Log.w(TAG, "atlas failed for ${g.name}", it) }.getOrNull()
+            }
+            pendingTextures.remove(key)
+            if (destroyed || atlas == null) return@launch
+            val tex = newTexture(atlas.width, atlas.height)
+            TextureHelper.setBitmap(engine, tex, 0, atlas)
+            tex.generateMipmaps(engine)
+            textures[key] = tex
+            appliedVersion = -1 // rebind on next frame
+        }
+    }
+
+    private fun fitScale(fit: FitState): Float = fit.fitType.scale
+
+    private fun applyTransforms(spec: SceneSpec, now: Long) {
+        val tm = engine.transformManager
+        val parts = pose.parts
+        val topScale = if (spec.equipped[Slot.TOP] != null) fitScale(spec.fit) else 0.9f
+        for ((name, e) in nodes) {
+            if (name !in inScene) continue
+            val part = AvatarSpec.NODE_PART[name] ?: continue
+            val base = parts[part] ?: continue
+            var sx = 1f
+            var sy = 1f
+            when {
+                name == "top_torso_tucked" -> sx = minOf(fitScale(spec.fit), 1f)
+                name.startsWith("top_") -> sx = fitScale(spec.fit)
+                name.startsWith("outer_") || name == "acc_bag_strap_outer" -> sx = fitScale(spec.fit) * (if (spec.fit.fitType == FitType.SLIM) 1.01f else 1f)
+                name == "acc_chain" || name == "acc_pendant" || name == "acc_bag_strap_top" -> sx = topScale
+            }
+            val slot = slotOfNode(name)
+            val pulse = if (slot != null) controller.pulseAmount(slot, now) else 0f
+            if (pulse != 0f) { sx *= 1f + 0.035f * pulse; sy *= 1f + 0.012f * pulse }
+            val m = if (sx != 1f || sy != 1f) Mat4.mul(base, Mat4.scale(sx, sy, sx)) else base
+            tm.setTransform(tm.getInstance(e), m)
+        }
+    }
+
+    private fun slotOfNode(name: String): Slot? = when {
+        name.startsWith("top_") -> Slot.TOP
+        name.startsWith("outer_") -> Slot.OUTER
+        name.startsWith("bottom_") -> Slot.BOTTOM
+        name.startsWith("shoe_") || name.startsWith("boot_") -> Slot.FOOTWEAR
+        name.startsWith("acc_cap") || name == "acc_beanie" -> Slot.HEAD
+        name.startsWith("acc_sunglasses") -> Slot.EYES
+        name == "acc_chain" || name == "acc_pendant" -> Slot.NECK
+        name.startsWith("acc_watch") || name == "acc_bracelet" -> Slot.WRIST
+        name.startsWith("acc_belt") || name.startsWith("acc_bag") -> Slot.WAIST
+        else -> null
+    }
+
+    fun snapshot(): Bitmap? = runCatching { textureView.bitmap }.getOrNull()
+
+    fun destroy() {
+        if (destroyed) return
+        destroyed = true
+        running = false
+        choreographer.removeFrameCallback(this)
+        scope.cancel()
+        uiHelper.detach()
+        asset?.let { assetLoader.destroyAsset(it) }
+        asset = null
+        textures.values.forEach { engine.destroyTexture(it) }
+        textures.clear()
+        overrideTexture?.let { engine.destroyTexture(it) }
+        resourceLoader.destroy()
+        assetLoader.destroy()
+        materialProvider.destroyMaterials()
+        materialProvider.destroy()
+        engine.destroyIndirectLight(ibl)
+        engine.destroyTexture(reflections)
+        engine.destroyColorGrading(colorGrading)
+        engine.destroyEntity(sun)
+        engine.destroyEntity(rim)
+        EntityManager.get().destroy(sun)
+        EntityManager.get().destroy(rim)
+        engine.destroyCameraComponent(cameraEntity)
+        EntityManager.get().destroy(cameraEntity)
+        swapChain?.let { engine.destroySwapChain(it) }
+        engine.destroyRenderer(renderer)
+        engine.destroyView(view)
+        engine.destroyScene(scene)
+        engine.destroy()
+    }
+
+    companion object {
+        private const val TAG = "CAP0.Renderer"
+        init {
+            Gltfio.init()
+        }
+
+        @Suppress("unused")
+        private fun wobble(t: Float) = sin(t) * exp(-t)
+    }
+}

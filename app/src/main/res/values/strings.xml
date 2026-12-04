@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CAP0</string>
+    <string name="share_link_label">CAP0 · Add to Wishlist</string>
+    <string name="share_image_label">CAP0 · Import screenshot</string>
+</resources>

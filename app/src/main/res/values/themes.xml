@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Cap0" parent="android:Theme.Material.NoActionBar" />
+    <style name="Theme.Cap0" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/cap0_canvas</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.Cap0.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/cap0_canvas</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_wordmark</item>
+        <item name="windowSplashScreenAnimationDuration">300</item>
+        <item name="postSplashScreenTheme">@style/Theme.Cap0</item>
+    </style>
 </resources>

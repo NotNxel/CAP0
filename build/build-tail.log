@@ -7,14 +7,14 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :app:buildKotlinToolingMetadata
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:generateReleaseBuildConfig FROM-CACHE
+> Task :app:checkReleaseAarMetadata
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libfilament-jni.so, libgltfio-jni.so, libimage_processing_util_jni.so, libsurface_util_jni.so. Run with --info option to learn more.
 
+> Task :app:processReleaseNavigationResources FROM-CACHE
 > Task :app:extractReleaseNativeSymbolTables FROM-CACHE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:checkReleaseAarMetadata
-> Task :app:processReleaseNavigationResources FROM-CACHE
 > Task :app:compileReleaseNavigationResources FROM-CACHE
 > Task :app:generateReleaseResValues FROM-CACHE
 > Task :app:mapReleaseSourceSetPaths
@@ -66,7 +66,7 @@ w: file:///home/runner/work/CAP0/CAP0/app/src/main/java/com/cap0/studio/scraper/
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796405590151.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796406753646.json
 
-BUILD SUCCESSFUL in 1m 47s
+BUILD SUCCESSFUL in 1m 44s
 53 actionable tasks: 33 executed, 20 from cache

@@ -32,10 +32,10 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:desugarReleaseFileDependencies FROM-CACHE
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeExtDexRelease FROM-CACHE
+> Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets FROM-CACHE
 > Task :app:extractReleaseVersionControlInfo
@@ -47,12 +47,13 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
 > Task :app:kspReleaseKotlin
+
 > Task :app:compileReleaseKotlin
 w: file:///home/runner/work/CAP0/CAP0/app/src/main/java/com/cap0/studio/MainActivity.kt:29:60 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/CAP0/CAP0/app/src/main/java/com/cap0/studio/render/StudioEnvironment.kt:47:64 Redundant call of conversion method.
 w: file:///home/runner/work/CAP0/CAP0/app/src/main/java/com/cap0/studio/scraper/ProductScraper.kt:118:43 Elvis operator (?:) always returns the left operand of non-nullable type 'String'.
 
-> Task :app:compileReleaseJavaWithJavac FROM-CACHE
+> Task :app:compileReleaseJavaWithJavac
 > Task :app:dexBuilderRelease
 > Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
 > Task :app:generateReleaseLintVitalReportModel
@@ -66,7 +67,7 @@ w: file:///home/runner/work/CAP0/CAP0/app/src/main/java/com/cap0/studio/scraper/
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796404076059.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796405407835.json
 
-BUILD SUCCESSFUL in 1m 49s
-53 actionable tasks: 32 executed, 21 from cache
+BUILD SUCCESSFUL in 1m 28s
+53 actionable tasks: 33 executed, 20 from cache

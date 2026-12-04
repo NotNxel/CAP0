@@ -89,6 +89,8 @@ fun StudioHud(vm: AppViewModel, controller: StudioController, onSaveFit: () -> U
     var railOpen by remember { mutableStateOf(true) }
     var drawerFilter by remember { mutableStateOf<Slot?>(null) }
     var drawerExpandRequest by remember { mutableStateOf(0) }
+    var drawerCollapseRequest by remember { mutableStateOf(0) }
+    LaunchedEffect(panel) { if (panel != null) drawerCollapseRequest++ }
     val locationLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
     ) { vm.refreshWeather() }
@@ -206,6 +208,7 @@ fun StudioHud(vm: AppViewModel, controller: StudioController, onSaveFit: () -> U
                 onSlotFilter = { drawerFilter = it },
                 expandRequest = drawerExpandRequest,
                 onSaveFit = onSaveFit,
+                collapseRequest = drawerCollapseRequest,
             )
         }
     }

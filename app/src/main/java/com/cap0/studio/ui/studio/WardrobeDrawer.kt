@@ -87,6 +87,7 @@ fun WardrobeDrawer(
     onSlotFilter: (Slot?) -> Unit,
     expandRequest: Int,
     onSaveFit: () -> Unit,
+    collapseRequest: Int = 0,
 ) {
     val c = Cap0.colors
     val h = Cap0.haptics
@@ -116,6 +117,7 @@ fun WardrobeDrawer(
             offset.animateTo(target, spring(dampingRatio = Motion.DAMPING, stiffness = Motion.STIFFNESS), initialVelocity = velocity)
         }
         LaunchedEffect(expandRequest) { if (expandRequest > 0) offset.animateTo(0f, spring(dampingRatio = Motion.DAMPING, stiffness = Motion.STIFFNESS)) }
+        LaunchedEffect(collapseRequest) { if (collapseRequest > 0) offset.animateTo(travel, spring(dampingRatio = Motion.DAMPING, stiffness = Motion.STIFFNESS)) }
 
         val dragState = rememberDraggableState { d -> scope.launch { offset.snapTo((offset.value + d).coerceIn(0f, travel)) } }
         val expanded = offset.value < travel * 0.5f

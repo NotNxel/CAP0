@@ -83,8 +83,11 @@ object StudioEnvironment {
                 buf.putShort(Half.toHalf(1f))
             }
             buf.flip()
-            tex.setImage(engine, level, 0, 0, 0, dim, dim, 6,
-                Texture.PixelBufferDescriptor(buf, Texture.Format.RGBA, Texture.Type.HALF))
+            // The cubemap path sizes mips from the texture itself (the 3D path mis-sizes level > 0).
+            val faceBytes = dim * dim * 4 * 2
+            @Suppress("DEPRECATION")
+            tex.setImage(engine, level, Texture.PixelBufferDescriptor(buf, Texture.Format.RGBA, Texture.Type.HALF),
+                IntArray(6) { it * faceBytes })
         }
         return tex
     }

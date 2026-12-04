@@ -110,10 +110,10 @@ class ProductScraper(private val http: OkHttpClient) {
         if (price == null) {
             price = (meta(doc, "product:price:amount") ?: meta(doc, "og:price:amount")
                 ?: doc.selectFirst("[itemprop=price]")?.let { it.attr("content").ifBlank { it.text() } })
-                ?.let(::parsePrice)
+                ?.let { parsePrice(it) }
         }
         if (price == null) {
-            price = Regex("""(?:₹|Rs\.?|INR)\s?([0-9][0-9,]{2,})""").find(html)?.groupValues?.get(1)?.let(::parsePrice)
+            price = Regex("""(?:₹|Rs\.?|INR)\s?([0-9][0-9,]{2,})""").find(html)?.groupValues?.get(1)?.let { parsePrice(it) }
         }
         val cleanTitle = cleanTitle(title ?: slug.title, brand)
         val category = inferCategory("$catHint $cleanTitle ${url.lowercase()}") ?: slug.category
@@ -156,7 +156,7 @@ class ProductScraper(private val http: OkHttpClient) {
 
     // ------------------------------------------------------------------------------------------
     private fun JsonObject.str(k: String): String? = (this[k] as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotBlank() }
-    private fun JsonObject.num(k: String): Int? = (this[k] as? JsonPrimitive)?.contentOrNull?.let(::parsePrice)
+    private fun JsonObject.num(k: String): Int? = (this[k] as? JsonPrimitive)?.contentOrNull?.let { parsePrice(it) }
 
     private fun meta(doc: Document, key: String): String? =
         (doc.selectFirst("meta[property=$key]") ?: doc.selectFirst("meta[name=$key]"))?.attr("content")?.takeIf { it.isNotBlank() }

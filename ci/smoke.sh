@@ -11,9 +11,15 @@ adb wait-for-device
 adb shell getprop ro.build.version.release
 adb install -r -g "$APK" > "$OUT/install.txt" 2>&1 || { echo "INSTALL FAILED" >> "$OUT/install.txt"; }
 adb logcat -c
+adb logcat -v time > "$OUT/logcat-stream.txt" 2>&1 &
+LOGPID=$!
 
-shot() { timeout 40 adb exec-out screencap -p > "$OUT/$1.png"; }
-go() { timeout 45 adb shell am start -n "$ACT" "$@" > /dev/null 2>&1; }
+alive() { timeout 10 adb get-state 2>/dev/null | grep -q device; }
+shot() {
+  if alive; then timeout 40 adb exec-out screencap -p > "$OUT/$1.png"; echo "$(date -u +%T) shot $1" >> "$OUT/timeline.txt"
+  else echo "$(date -u +%T) $1 skipped: device offline" >> "$OUT/timeline.txt"; fi
+}
+go() { alive && timeout 45 adb shell am start -n "$ACT" "$@" > /dev/null 2>&1; }
 
 go --ei cap0.tab 0
 sleep 25
@@ -94,6 +100,8 @@ adb shell "am start -a android.intent.action.SEND -t text/plain --es android.int
 sleep 18
 shot 13_share_import
 
+kill $LOGPID 2>/dev/null
+grep -E "CAP0|Filament|AndroidRuntime|FATAL|ANR" "$OUT/logcat-stream.txt" | tail -400 > "$OUT/logcat-cap0-stream.txt"
 adb shell dumpsys gfxinfo "$PKG" > "$OUT/gfxinfo.txt" 2>&1
 adb logcat -d -v time > "$OUT/logcat.txt"
 adb logcat -d -b crash > "$OUT/crash.txt"

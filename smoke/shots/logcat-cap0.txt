@@ -1,101 +1,264 @@
-12-04 16:22:54.565 W/libc    ( 1423): Access denied finding property "ro.hardware.chipname"
-12-04 16:22:56.956 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:22:56.956 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:22:58.329 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:22:58.511 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:22:58.865 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:22:58.933 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:22:59.772 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:22:59.772 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:22:59.797 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:22:59.918 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:22:59.930 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:01.067 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:23:01.073 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:02.047 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:23:02.052 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:05.163 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:23:05.163 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:08.384 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:23:08.384 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:09.452 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:23:09.452 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:10.713 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:10.772 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:10.775 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:11.059 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:23:11.059 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:11.091 W/libc    ( 1423): Access denied finding property "ro.hardware.chipname"
-12-04 16:23:11.519 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:23:11.519 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:11.949 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:23:11.960 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:13.608 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:13.637 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:13.667 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:13.677 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:13.682 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:13.708 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:13.708 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:13.719 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:13.750 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:13.766 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:14.336 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:14.336 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:14.359 W/libc    ( 1034): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:18.707 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:23:18.707 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:24.347 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:23:24.351 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:28.129 W/libc    ( 5276): Access denied finding property "ro.hardware.chipname"
-12-04 16:23:28.641 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:23:28.645 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:37.534 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:37.557 W/libc    ( 5276): Access denied finding property "ro.hardware.chipname"
-12-04 16:23:37.623 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:37.714 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:37.768 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:37.795 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:37.814 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:37.864 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:23:37.864 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:37.899 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:37.963 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:23:37.967 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:38.012 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:38.034 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:38.061 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:38.183 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:38.193 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:38.208 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:40.318 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:23:40.318 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
-12-04 16:23:41.741 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:41.756 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:41.770 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:41.777 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:41.785 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:41.799 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:42.201 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:42.209 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:42.219 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:42.251 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:42.288 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:42.299 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:42.315 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:43.793 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:43.800 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:43.820 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:43.849 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:43.851 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:43.863 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:44.271 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:44.278 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:44.288 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:44.316 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:44.345 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:44.349 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:23:44.362 W/libc    ( 5624): Access denied finding property "ro.vendor.aware_available"
-12-04 16:24:28.616 W/libc    ( 5276): Access denied finding property "ro.hardware.chipname"
-12-04 16:24:28.790 W/libc    ( 3136): Access denied finding property "persist.adb.tls_server.enable"
-12-04 16:24:28.790 W/libc    ( 3136): Access denied finding property "service.adb.tls.port"
+12-04 17:03:46.176 I/Filament( 3433): FEngine (64 bits) created at 0x76ba1081d3e0 (threading is enabled)
+12-04 17:03:46.196 I/Filament( 3433): FEngine resolved backend: OpenGL
+12-04 17:03:46.228 I/Filament( 3433): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:03:46.230 I/Filament( 3433): Feature level: 1
+12-04 17:03:46.234 I/Filament( 3433): Active workarounds: 
+12-04 17:03:46.274 I/Filament( 3433): Backend feature level: 1
+12-04 17:03:46.274 I/Filament( 3433): FEngine feature level: 1
+12-04 17:03:46.742 E/Filament( 3433): Precondition
+12-04 17:03:46.742 E/Filament( 3433): in setImageCommon:539
+12-04 17:03:46.742 E/Filament( 3433): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:03:46.742 E/Filament( 3433): 
+12-04 17:03:46.743 F/libc    ( 3433): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 3433 (com.cap0.studio), pid 3433 (com.cap0.studio)
+12-04 17:03:51.017 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:03:51.017 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:03:51.885 W/libc    ( 1450): Access denied finding property "ro.hardware.chipname"
+12-04 17:03:55.233 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:03:55.240 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:03:58.421 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:03:58.421 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:03:58.497 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:03:58.498 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:03:58.619 W/libc    ( 1450): Access denied finding property "ro.hardware.chipname"
+12-04 17:03:59.190 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:03:59.190 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:04:00.213 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:04:00.220 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:04:01.097 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:04:01.102 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:04:01.731 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:04:01.752 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:04:02.413 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:04:02.422 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:04:06.201 W/libc    ( 1450): Access denied finding property "ro.hardware.chipname"
+12-04 17:04:06.697 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:04:06.703 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:04:06.721 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:04:06.721 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:04:11.891 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:12.097 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:12.102 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:12.201 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:13.187 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:13.347 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:13.734 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:21.250 W/Filament( 4802): Using 'soft' CircularBuffer (12288 KiB)
+12-04 17:04:21.251 I/Filament( 4802): FEngine (64 bits) created at 0x76ba1081d3e0 (threading is enabled)
+12-04 17:04:21.256 I/Filament( 4802): FEngine resolved backend: OpenGL
+12-04 17:04:21.278 I/Filament( 4802): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:04:21.278 I/Filament( 4802): Feature level: 1
+12-04 17:04:21.278 I/Filament( 4802): Active workarounds: 
+12-04 17:04:21.295 I/Filament( 4802): Backend feature level: 1
+12-04 17:04:21.295 I/Filament( 4802): FEngine feature level: 1
+12-04 17:04:21.428 E/Filament( 4802): Precondition
+12-04 17:04:21.428 E/Filament( 4802): in setImageCommon:539
+12-04 17:04:21.428 E/Filament( 4802): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:04:21.428 E/Filament( 4802): 
+12-04 17:04:21.428 F/libc    ( 4802): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4802 (com.cap0.studio), pid 4802 (com.cap0.studio)
+12-04 17:04:22.943 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:04:22.944 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:04:23.017 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:23.085 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:23.135 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:28.682 I/Filament( 5339): FEngine (64 bits) created at 0x76ba1081d3e0 (threading is enabled)
+12-04 17:04:28.714 I/Filament( 5339): FEngine resolved backend: OpenGL
+12-04 17:04:28.731 I/Filament( 5339): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:04:28.732 I/Filament( 5339): Feature level: 1
+12-04 17:04:28.734 I/Filament( 5339): Active workarounds: 
+12-04 17:04:28.737 I/Filament( 5339): Backend feature level: 1
+12-04 17:04:28.737 I/Filament( 5339): FEngine feature level: 1
+12-04 17:04:28.809 E/Filament( 5339): Precondition
+12-04 17:04:28.809 E/Filament( 5339): in setImageCommon:539
+12-04 17:04:28.809 E/Filament( 5339): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:04:28.809 E/Filament( 5339): 
+12-04 17:04:28.809 F/libc    ( 5339): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 5339 (com.cap0.studio), pid 5339 (com.cap0.studio)
+12-04 17:04:30.245 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:04:30.245 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:04:31.575 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:04:31.575 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:04:35.509 I/Filament( 5528): FEngine (64 bits) created at 0x76ba1082e540 (threading is enabled)
+12-04 17:04:35.509 I/Filament( 5528): FEngine resolved backend: OpenGL
+12-04 17:04:35.534 I/Filament( 5528): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:04:35.535 I/Filament( 5528): Feature level: 1
+12-04 17:04:35.535 I/Filament( 5528): Active workarounds: 
+12-04 17:04:35.544 I/Filament( 5528): Backend feature level: 1
+12-04 17:04:35.544 I/Filament( 5528): FEngine feature level: 1
+12-04 17:04:35.671 E/Filament( 5528): Precondition
+12-04 17:04:35.671 E/Filament( 5528): in setImageCommon:539
+12-04 17:04:35.671 E/Filament( 5528): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:04:35.672 E/Filament( 5528): 
+12-04 17:04:35.673 F/libc    ( 5528): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 5528 (com.cap0.studio), pid 5528 (com.cap0.studio)
+12-04 17:04:41.654 I/Filament( 5621): FEngine (64 bits) created at 0x76ba1081d3e0 (threading is enabled)
+12-04 17:04:41.655 I/Filament( 5621): FEngine resolved backend: OpenGL
+12-04 17:04:41.680 I/Filament( 5621): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:04:41.682 I/Filament( 5621): Feature level: 1
+12-04 17:04:41.682 I/Filament( 5621): Active workarounds: 
+12-04 17:04:41.685 I/Filament( 5621): Backend feature level: 1
+12-04 17:04:41.685 I/Filament( 5621): FEngine feature level: 1
+12-04 17:04:41.812 E/Filament( 5621): Precondition
+12-04 17:04:41.812 E/Filament( 5621): in setImageCommon:539
+12-04 17:04:41.812 E/Filament( 5621): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:04:41.812 E/Filament( 5621): 
+12-04 17:04:41.813 F/libc    ( 5621): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 5621 (com.cap0.studio), pid 5621 (com.cap0.studio)
+12-04 17:04:44.690 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:44.699 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:44.700 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:44.716 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:44.737 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:44.747 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:44.751 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:44.755 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:44.812 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:44.824 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:44.881 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:45.049 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:45.772 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:50.648 I/Filament( 5853): FEngine (64 bits) created at 0x76ba1081d3e0 (threading is enabled)
+12-04 17:04:50.655 I/Filament( 5853): FEngine resolved backend: OpenGL
+12-04 17:04:50.781 I/Filament( 5853): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:04:50.783 I/Filament( 5853): Feature level: 1
+12-04 17:04:50.783 I/Filament( 5853): Active workarounds: 
+12-04 17:04:50.787 I/Filament( 5853): Backend feature level: 1
+12-04 17:04:50.787 I/Filament( 5853): FEngine feature level: 1
+12-04 17:04:50.910 E/Filament( 5853): Precondition
+12-04 17:04:50.910 E/Filament( 5853): in setImageCommon:539
+12-04 17:04:50.910 E/Filament( 5853): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:04:50.911 E/Filament( 5853): 
+12-04 17:04:50.911 F/libc    ( 5853): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 5853 (com.cap0.studio), pid 5853 (com.cap0.studio)
+12-04 17:04:57.900 I/Filament( 5961): FEngine (64 bits) created at 0x76ba1081d3e0 (threading is enabled)
+12-04 17:04:57.909 I/Filament( 5961): FEngine resolved backend: OpenGL
+12-04 17:04:57.945 I/Filament( 5961): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:04:57.948 I/Filament( 5961): Feature level: 1
+12-04 17:04:57.950 I/Filament( 5961): Active workarounds: 
+12-04 17:04:57.953 I/Filament( 5961): Backend feature level: 1
+12-04 17:04:57.954 I/Filament( 5961): FEngine feature level: 1
+12-04 17:04:58.057 E/Filament( 5961): Precondition
+12-04 17:04:58.057 E/Filament( 5961): in setImageCommon:539
+12-04 17:04:58.057 E/Filament( 5961): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:04:58.059 E/Filament( 5961): 
+12-04 17:04:58.060 F/libc    ( 5961): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 5961 (com.cap0.studio), pid 5961 (com.cap0.studio)
+12-04 17:04:59.886 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:04:59.887 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:04:59.940 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:59.965 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:59.980 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:04:59.997 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:05:00.023 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:05:00.030 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:05:00.034 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:05:00.039 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:05:00.118 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:05:00.168 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:05:00.207 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:05:00.234 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:05:00.779 W/libc    ( 1044): Access denied finding property "ro.vendor.aware_available"
+12-04 17:05:04.711 I/Filament( 6303): FEngine (64 bits) created at 0x76ba1082e540 (threading is enabled)
+12-04 17:05:04.713 I/Filament( 6303): FEngine resolved backend: OpenGL
+12-04 17:05:04.741 I/Filament( 6303): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:05:04.742 I/Filament( 6303): Feature level: 1
+12-04 17:05:04.742 I/Filament( 6303): Active workarounds: 
+12-04 17:05:04.751 I/Filament( 6303): Backend feature level: 1
+12-04 17:05:04.751 I/Filament( 6303): FEngine feature level: 1
+12-04 17:05:04.941 E/Filament( 6303): Precondition
+12-04 17:05:04.941 E/Filament( 6303): in setImageCommon:539
+12-04 17:05:04.941 E/Filament( 6303): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:05:04.941 E/Filament( 6303): 
+12-04 17:05:04.941 F/libc    ( 6303): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6303 (com.cap0.studio), pid 6303 (com.cap0.studio)
+12-04 17:05:09.528 W/libc    ( 2992): Access denied finding property "persist.adb.tls_server.enable"
+12-04 17:05:09.530 W/libc    ( 2992): Access denied finding property "service.adb.tls.port"
+12-04 17:05:10.884 I/Filament( 6394): FEngine (64 bits) created at 0x76ba1081d3e0 (threading is enabled)
+12-04 17:05:10.885 I/Filament( 6394): FEngine resolved backend: OpenGL
+12-04 17:05:10.899 I/Filament( 6394): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:05:10.900 I/Filament( 6394): Feature level: 1
+12-04 17:05:10.900 I/Filament( 6394): Active workarounds: 
+12-04 17:05:10.903 I/Filament( 6394): Backend feature level: 1
+12-04 17:05:10.903 I/Filament( 6394): FEngine feature level: 1
+12-04 17:05:11.012 E/Filament( 6394): Precondition
+12-04 17:05:11.012 E/Filament( 6394): in setImageCommon:539
+12-04 17:05:11.012 E/Filament( 6394): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:05:11.012 E/Filament( 6394): 
+12-04 17:05:11.012 F/libc    ( 6394): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6394 (com.cap0.studio), pid 6394 (com.cap0.studio)
+12-04 17:05:20.773 I/Filament( 6472): FEngine (64 bits) created at 0x76ba1081d3e0 (threading is enabled)
+12-04 17:05:20.779 I/Filament( 6472): FEngine resolved backend: OpenGL
+12-04 17:05:20.806 I/Filament( 6472): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:05:20.807 I/Filament( 6472): Feature level: 1
+12-04 17:05:20.807 I/Filament( 6472): Active workarounds: 
+12-04 17:05:20.809 I/Filament( 6472): Backend feature level: 1
+12-04 17:05:20.809 I/Filament( 6472): FEngine feature level: 1
+12-04 17:05:20.876 E/Filament( 6472): Precondition
+12-04 17:05:20.876 E/Filament( 6472): in setImageCommon:539
+12-04 17:05:20.876 E/Filament( 6472): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:05:20.876 E/Filament( 6472): 
+12-04 17:05:20.876 F/libc    ( 6472): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6472 (com.cap0.studio), pid 6472 (com.cap0.studio)
+12-04 17:05:26.553 I/Filament( 6551): FEngine (64 bits) created at 0x76ba1081d3e0 (threading is enabled)
+12-04 17:05:26.554 I/Filament( 6551): FEngine resolved backend: OpenGL
+12-04 17:05:26.567 I/Filament( 6551): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:05:26.568 I/Filament( 6551): Feature level: 1
+12-04 17:05:26.568 I/Filament( 6551): Active workarounds: 
+12-04 17:05:26.571 I/Filament( 6551): Backend feature level: 1
+12-04 17:05:26.571 I/Filament( 6551): FEngine feature level: 1
+12-04 17:05:26.632 E/Filament( 6551): Precondition
+12-04 17:05:26.632 E/Filament( 6551): in setImageCommon:539
+12-04 17:05:26.632 E/Filament( 6551): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:05:26.632 E/Filament( 6551): 
+12-04 17:05:26.632 F/libc    ( 6551): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6551 (com.cap0.studio), pid 6551 (com.cap0.studio)
+12-04 17:05:31.315 I/Filament( 6612): FEngine (64 bits) created at 0x76ba1081d3e0 (threading is enabled)
+12-04 17:05:31.327 I/Filament( 6612): FEngine resolved backend: OpenGL
+12-04 17:05:31.360 I/Filament( 6612): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:05:31.367 I/Filament( 6612): Feature level: 1
+12-04 17:05:31.369 I/Filament( 6612): Active workarounds: 
+12-04 17:05:31.376 I/Filament( 6612): Backend feature level: 1
+12-04 17:05:31.376 I/Filament( 6612): FEngine feature level: 1
+12-04 17:05:31.444 E/Filament( 6612): Precondition
+12-04 17:05:31.444 E/Filament( 6612): in setImageCommon:539
+12-04 17:05:31.444 E/Filament( 6612): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:05:31.444 E/Filament( 6612): 
+12-04 17:05:31.444 F/libc    ( 6612): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6612 (com.cap0.studio), pid 6612 (com.cap0.studio)
+12-04 17:05:39.214 I/Filament( 6673): FEngine (64 bits) created at 0x76ba1081d3e0 (threading is enabled)
+12-04 17:05:39.214 I/Filament( 6673): FEngine resolved backend: OpenGL
+12-04 17:05:39.270 I/Filament( 6673): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:05:39.271 I/Filament( 6673): Feature level: 1
+12-04 17:05:39.271 I/Filament( 6673): Active workarounds: 
+12-04 17:05:39.283 I/Filament( 6673): Backend feature level: 1
+12-04 17:05:39.283 I/Filament( 6673): FEngine feature level: 1
+12-04 17:05:39.351 E/Filament( 6673): Precondition
+12-04 17:05:39.351 E/Filament( 6673): in setImageCommon:539
+12-04 17:05:39.351 E/Filament( 6673): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:05:39.351 E/Filament( 6673): 
+12-04 17:05:39.351 F/libc    ( 6673): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6673 (com.cap0.studio), pid 6673 (com.cap0.studio)
+12-04 17:05:44.085 I/Filament( 6734): FEngine (64 bits) created at 0x76ba1081d3e0 (threading is enabled)
+12-04 17:05:44.086 I/Filament( 6734): FEngine resolved backend: OpenGL
+12-04 17:05:44.099 I/Filament( 6734): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:05:44.100 I/Filament( 6734): Feature level: 1
+12-04 17:05:44.100 I/Filament( 6734): Active workarounds: 
+12-04 17:05:44.103 I/Filament( 6734): Backend feature level: 1
+12-04 17:05:44.103 I/Filament( 6734): FEngine feature level: 1
+12-04 17:05:44.167 E/Filament( 6734): Precondition
+12-04 17:05:44.167 E/Filament( 6734): in setImageCommon:539
+12-04 17:05:44.167 E/Filament( 6734): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:05:44.167 E/Filament( 6734): 
+12-04 17:05:44.167 F/libc    ( 6734): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6734 (com.cap0.studio), pid 6734 (com.cap0.studio)
+12-04 17:05:49.120 I/Filament( 6811): FEngine (64 bits) created at 0x76ba1081d3e0 (threading is enabled)
+12-04 17:05:49.121 I/Filament( 6811): FEngine resolved backend: OpenGL
+12-04 17:05:49.140 I/Filament( 6811): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:05:49.141 I/Filament( 6811): Feature level: 1
+12-04 17:05:49.141 I/Filament( 6811): Active workarounds: 
+12-04 17:05:49.144 I/Filament( 6811): Backend feature level: 1
+12-04 17:05:49.144 I/Filament( 6811): FEngine feature level: 1
+12-04 17:05:49.227 E/Filament( 6811): Precondition
+12-04 17:05:49.227 E/Filament( 6811): in setImageCommon:539
+12-04 17:05:49.227 E/Filament( 6811): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:05:49.227 E/Filament( 6811): 
+12-04 17:05:49.227 F/libc    ( 6811): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6811 (com.cap0.studio), pid 6811 (com.cap0.studio)
+12-04 17:05:56.867 I/Filament( 6909): FEngine (64 bits) created at 0x76ba1081d3e0 (threading is enabled)
+12-04 17:05:56.868 I/Filament( 6909): FEngine resolved backend: OpenGL
+12-04 17:05:56.903 I/Filament( 6909): [Google (Google Inc.)], [Android Emulator OpenGL ES Translator (Google SwiftShader)], [OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)], [OpenGL ES GLSL ES 3.00]
+12-04 17:05:56.904 I/Filament( 6909): Feature level: 1
+12-04 17:05:56.904 I/Filament( 6909): Active workarounds: 
+12-04 17:05:56.911 I/Filament( 6909): Backend feature level: 1
+12-04 17:05:56.911 I/Filament( 6909): FEngine feature level: 1
+12-04 17:05:56.973 E/Filament( 6909): Precondition
+12-04 17:05:56.973 E/Filament( 6909): in setImageCommon:539
+12-04 17:05:56.973 E/Filament( 6909): reason: buffer overflow: (size=24576, stride=0, left=0, top=0) smaller than specified region {{0,0,0},{32,32,6)}}
+12-04 17:05:56.974 E/Filament( 6909): 
+12-04 17:05:56.974 F/libc    ( 6909): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6909 (com.cap0.studio), pid 6909 (com.cap0.studio)

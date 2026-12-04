@@ -1,0 +1,55 @@
+12-04 18:12:41.746 I/Filament( 3825): FEngine (64 bits) created at 0x7ccaf7899650 (threading is enabled)
+12-04 18:12:41.747 I/Filament( 3825): FEngine resolved backend: OpenGL
+12-04 18:12:41.805 I/Filament( 3825): [Google (Google Inc. (Google))], [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))], [OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))], [OpenGL ES GLSL ES 3.10]
+12-04 18:12:41.807 I/Filament( 3825): Feature level: 1
+12-04 18:12:41.809 I/Filament( 3825): Active workarounds: 
+12-04 18:12:41.823 I/Filament( 3825): Backend feature level: 1
+12-04 18:12:41.824 I/Filament( 3825): FEngine feature level: 1
+12-04 18:12:41.915 I/CAP0.Renderer( 3825): renderer created opaque=false
+12-04 18:12:42.560 I/CAP0.Renderer( 3825): swapchain created flags=1 opaque=false
+12-04 18:12:43.528 I/CAP0.Renderer( 3825): avatar loaded: 51 nodes
+12-04 18:12:44.962 I/Filament( 3825): FEngine (64 bits) created at 0x7ccaf7899650 (threading is enabled)
+12-04 18:12:44.963 I/Filament( 3825): FEngine resolved backend: OpenGL
+12-04 18:12:44.984 I/Filament( 3825): [Google (Google Inc. (Google))], [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))], [OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))], [OpenGL ES GLSL ES 3.10]
+12-04 18:12:44.990 I/Filament( 3825): Feature level: 1
+12-04 18:12:44.990 I/Filament( 3825): Active workarounds: 
+12-04 18:12:44.996 I/Filament( 3825): Backend feature level: 1
+12-04 18:12:44.996 I/Filament( 3825): FEngine feature level: 1
+12-04 18:12:45.104 I/CAP0.Renderer( 3825): renderer created opaque=false
+12-04 18:12:45.598 I/CAP0.Renderer( 3825): swapchain created flags=1 opaque=false
+12-04 18:12:45.932 I/CAP0.Renderer( 3825): avatar loaded: 51 nodes
+12-04 18:12:46.776 I/CAP0.Renderer( 3825): applySpec #1: 24 entities in scene, 6 equipped
+12-04 18:12:47.975 I/CAP0.Renderer( 3825): applySpec #2: 24 entities in scene, 6 equipped
+12-04 18:12:47.980 I/CAP0.Renderer( 3825): stats fps=3 q=0 scene=24 size=1080x2400 swap=true ready=true eye=3.60, 1.82, 5.34
+12-04 18:12:53.837 I/CAP0.Renderer( 3825): stats fps=3 q=0 scene=24 size=1080x2400 swap=true ready=true eye=3.60, 1.82, 5.34
+12-04 18:12:59.536 I/CAP0.Renderer( 3825): stats fps=3 q=0 scene=24 size=1080x2400 swap=true ready=true eye=3.60, 1.82, 5.34
+12-04 18:13:05.412 I/CAP0.Renderer( 3825): stats fps=4 q=0 scene=24 size=1080x2400 swap=true ready=true eye=3.60, 1.82, 5.34
+12-04 18:13:10.049 I/CAP0.Diag( 3825): snapshot#1 1080x2400 config=ARGB_8888 visible=0.0% avg=n/a
+12-04 18:13:10.518 I/MediaProvider( 1640): Open with lower FS for /storage/emulated/0/Pictures/CAP0/cap0_snap_1.png. Uid: 10192
+12-04 18:13:10.875 I/CAP0.Diag( 3825): snapshot saved to Pictures/CAP0
+12-04 18:13:12.053 I/CAP0.Renderer( 3825): stats fps=5 q=0 scene=24 size=1080x2400 swap=true ready=true eye=3.60, 1.82, 5.34
+12-04 18:13:14.825 I/CAP0.Renderer( 3825): post-processing -> false
+12-04 18:13:17.857 I/CAP0.Renderer( 3825): stats fps=3 q=0 scene=24 size=1080x2400 swap=true ready=true eye=3.60, 1.82, 5.34
+12-04 18:13:21.355 I/CAP0.Diag( 3825): snapshot#2 1080x2400 config=ARGB_8888 visible=0.0% avg=n/a
+12-04 18:13:21.405 I/MediaProvider( 1640): Open with lower FS for /storage/emulated/0/Pictures/CAP0/cap0_snap_2.png. Uid: 10192
+12-04 18:13:21.931 I/CAP0.Diag( 3825): snapshot saved to Pictures/CAP0
+12-04 18:13:24.395 I/CAP0.Renderer( 3825): stats fps=3 q=0 scene=24 size=1080x2400 swap=true ready=true eye=3.60, 1.82, 5.34
+12-04 18:13:28.958 I/Filament( 3825): FEngine (64 bits) created at 0x7ccaf78cca70 (threading is enabled)
+12-04 18:13:28.959 I/Filament( 3825): FEngine resolved backend: OpenGL
+12-04 18:13:29.277 I/Filament( 3825): [Google (Google Inc. (Google))], [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))], [OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))], [OpenGL ES GLSL ES 3.10]
+12-04 18:13:29.283 I/Filament( 3825): Feature level: 1
+12-04 18:13:29.284 I/Filament( 3825): Active workarounds: 
+12-04 18:13:29.289 I/Filament( 3825): Backend feature level: 1
+12-04 18:13:29.289 I/Filament( 3825): FEngine feature level: 1
+12-04 18:13:29.313 I/CAP0.Renderer( 3825): renderer created opaque=true
+12-04 18:13:36.928 I/CAP0.Renderer( 3825): swapchain created flags=0 opaque=true
+12-04 18:13:36.940 I/CAP0.Renderer( 3825): post-processing -> false
+12-04 18:13:37.254 I/CAP0.Renderer( 3825): avatar loaded: 51 nodes
+12-04 18:13:37.303 I/CAP0.Renderer( 3825): applySpec #1: 24 entities in scene, 6 equipped
+12-04 18:13:37.494 I/CAP0.Renderer( 3825): applySpec #2: 24 entities in scene, 6 equipped
+12-04 18:13:37.872 I/CAP0.Renderer( 3825): applySpec #3: 24 entities in scene, 6 equipped
+12-04 18:13:38.258 I/CAP0.Renderer( 3825): stats fps=5 q=0 scene=24 size=1080x2400 swap=true ready=true eye=3.60, 1.82, 5.34
+12-04 18:13:41.982 I/CAP0.Diag( 3825): snapshot#3 1080x2400 config=ARGB_8888 visible=0.0% avg=n/a
+12-04 18:13:42.203 I/MediaProvider( 1640): Open with lower FS for /storage/emulated/0/Pictures/CAP0/cap0_snap_3.png. Uid: 10192
+12-04 18:13:42.655 I/CAP0.Diag( 3825): snapshot saved to Pictures/CAP0
+12-04 18:13:43.733 I/CAP0.Renderer( 3825): stats fps=5 q=0 scene=24 size=1080x2400 swap=true ready=true eye=3.60, 1.82, 5.34

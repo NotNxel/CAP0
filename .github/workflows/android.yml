@@ -104,9 +104,11 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
-          profile: pixel_6
+          profile: pixel_3a
+          cores: 4
+          ram-size: 4096M
           disable-animations: false
-          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back emulated -no-snapshot -memory 4096
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back emulated -no-snapshot
           script: bash ci/smoke.sh
 
       - name: Publish screenshots

@@ -81,6 +81,7 @@ fun Cap0Root(vm: AppViewModel) {
     val panelReq by vm.panelRequest.collectAsStateWithLifecycle()
     var noHaze by remember { mutableStateOf(Diagnostics.isEmulator()) }
     val opaque by controller.opaqueMode.collectAsState()
+    val surfaceMode by controller.surfaceMode.collectAsState()
     val diagScope = androidx.compose.runtime.rememberCoroutineScope()
     val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
     LaunchedEffect(panelReq) {
@@ -88,6 +89,7 @@ fun Cap0Root(vm: AppViewModel) {
             "nohaze" -> { noHaze = true; vm.panelRequest.value = null }
             "nopost" -> { controller.postProcessing = false; vm.panelRequest.value = null }
             "opaque" -> { controller.opaqueMode.value = true; vm.panelRequest.value = null }
+            "surface" -> { controller.surfaceMode.value = true; vm.panelRequest.value = null }
             "snapshot" -> {
                 vm.panelRequest.value = null
                 diagScope.launch {
@@ -122,7 +124,7 @@ fun Cap0Root(vm: AppViewModel) {
             Box(Modifier.fillMaxSize().background(c.canvas)) {
                 Box(Modifier.fillMaxSize().then(if (noHaze) Modifier else Modifier.hazeSource(haze))) {
                     StudioBackdrop()
-                    androidx.compose.runtime.key(opaque) {
+                    androidx.compose.runtime.key(opaque, surfaceMode) {
                         StudioViewport(controller, active = tab == Tab.STUDIO && booted, modifier = Modifier.fillMaxSize(), onDetent = { h.tick() })
                     }
                 }
@@ -134,7 +136,7 @@ fun Cap0Root(vm: AppViewModel) {
                     when (t) {
                         Tab.STUDIO -> StudioHud(
                             vm, controller,
-                            onSaveFit = { snapshot = controller.snapshot(); showSave = true },
+                            onSaveFit = { diagScope.launch { snapshot = controller.snapshot(); showSave = true } },
                             onLaundry = { showLaundry = true },
                         )
                         Tab.SCANNER -> ScannerScreen(vm, scannerVm, active = tab == Tab.SCANNER)

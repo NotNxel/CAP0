@@ -43,6 +43,8 @@ class StudioController {
     val qualityTier = MutableStateFlow(3)
     /** diagnostics: render into an opaque swapchain (studio backdrop drawn by Filament instead of Compose) */
     val opaqueMode = MutableStateFlow(false)
+    /** render into a SurfaceView (opaque, lowest latency) instead of a TextureView */
+    val surfaceMode = MutableStateFlow(false)
     @Volatile var postProcessing: Boolean = true
     @Volatile var clearColor: FloatArray = floatArrayOf(0.027f, 0.027f, 0.031f, 1f)
     var renderer: StudioRenderer? = null
@@ -91,7 +93,7 @@ class StudioController {
 
     fun hasActivePulse(now: Long): Boolean = pulses.values.any { (now - it) / 1e9f in 0f..PULSE_SEC }
 
-    fun snapshot(): Bitmap? = renderer?.snapshot()
+    suspend fun snapshot(): Bitmap? = renderer?.snapshot()
 
     companion object {
         private const val PULSE_SEC = 0.5f

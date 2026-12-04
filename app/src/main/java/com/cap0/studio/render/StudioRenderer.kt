@@ -4,7 +4,11 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
 import android.view.Choreographer
+import android.os.Handler
+import android.os.Looper
+import android.view.PixelCopy
 import android.view.Surface
+import android.view.SurfaceView
 import android.view.TextureView
 import com.cap0.studio.data.db.GarmentEntity
 import com.cap0.studio.data.model.BodyProfile
@@ -68,10 +72,12 @@ data class SceneSpec(
  */
 class StudioRenderer(
     private val context: Context,
-    private val textureView: TextureView,
+    private val target: android.view.View,
     private val controller: StudioController,
     private val showPlatform: Boolean = true,
 ) : Choreographer.FrameCallback {
+    private val textureView: TextureView? = target as? TextureView
+    private val surfaceView: SurfaceView? = target as? SurfaceView
 
     private val engine: Engine = Engine.create()
     private val renderer: Renderer = engine.createRenderer()
@@ -153,8 +159,8 @@ class StudioRenderer(
             override fun onNativeWindowChanged(surface: Surface) {
                 swapChain?.let { engine.destroySwapChain(it) }
                 swapChain = engine.createSwapChain(surface, uiHelper.swapChainFlags)
-                textureView.display?.let { displayHelper.attach(renderer, it) }
-                Log.i(TAG, "swapchain created flags=${uiHelper.swapChainFlags} opaque=${textureView.isOpaque}")
+                target.display?.let { displayHelper.attach(renderer, it) }
+                Log.i(TAG, "swapchain created flags=${uiHelper.swapChainFlags} target=${target.javaClass.simpleName}")
             }
 
             override fun onDetachedFromSurface() {
@@ -173,9 +179,9 @@ class StudioRenderer(
                 updateProjection()
             }
         }
-        val opaque = controller.opaqueMode.value
+        val opaque = controller.opaqueMode.value || surfaceView != null
         uiHelper.isOpaque = opaque
-        uiHelper.attachTo(textureView)
+        if (surfaceView != null) uiHelper.attachTo(surfaceView) else uiHelper.attachTo(textureView!!)
 
         view.setScene(scene)
         view.setCamera(camera)
@@ -316,9 +322,13 @@ class StudioRenderer(
         }
 
         val sc = swapChain
-        if (sc != null && uiHelper.isReadyToRender && renderer.beginFrame(sc, frameTimeNanos)) {
-            renderer.render(view)
-            renderer.endFrame()
+        if (sc != null && uiHelper.isReadyToRender) {
+            if (renderer.beginFrame(sc, frameTimeNanos)) {
+                renderer.render(view)
+                renderer.endFrame()
+                rendered++
+                if (rendered == 1L) Log.i(TAG, "first frame presented")
+            } else skipped++
         }
 
         fpsFrames++
@@ -328,13 +338,13 @@ class StudioRenderer(
             controller.fps.value = fps
             if (++statSeconds % 5 == 1) {
                 val e = cam.eye()
-                Log.i(TAG, "stats fps=$fps q=$quality scene=${inScene.size} size=${width}x$height swap=${swapChain != null} ready=${uiHelper.isReadyToRender} eye=${e.joinToString { "%.2f".format(it) }}")
+                Log.i(TAG, "stats fps=$fps rendered=$rendered skipped=$skipped q=$quality scene=${inScene.size} size=${width}x$height swap=${swapChain != null} ready=${uiHelper.isReadyToRender} eye=${e.joinToString { "%.2f".format(it) }}")
             }
             fpsFrames = 0
             fpsWindow = frameTimeNanos
             // adaptive quality: step down after 3 consecutive slow seconds (never oscillates back up)
-            val target = (textureView.display?.refreshRate ?: 60f).coerceAtMost(120f)
-            if (asset != null && fps < target * 0.72f && quality > 0) {
+            val targetFps = (target.display?.refreshRate ?: 60f).coerceAtMost(120f)
+            if (asset != null && fps < targetFps * 0.72f && quality > 0) {
                 if (++slowSeconds >= 3) {
                     quality--
                     applyQuality(quality)
@@ -489,6 +499,8 @@ class StudioRenderer(
     }
 
     private var specApplications = 0
+    private var rendered = 0L
+    private var skipped = 0L
     private var lastPost = true
     private var statSeconds = 0
 
@@ -580,7 +592,17 @@ class StudioRenderer(
         else -> null
     }
 
-    fun snapshot(): Bitmap? = runCatching { textureView.bitmap }.getOrNull()
+    suspend fun snapshot(): Bitmap? {
+        textureView?.let { return runCatching { it.bitmap }.getOrNull() }
+        val sv = surfaceView ?: return null
+        if (sv.width <= 0 || sv.height <= 0) return null
+        val bmp = Bitmap.createBitmap(sv.width, sv.height, Bitmap.Config.ARGB_8888)
+        return kotlinx.coroutines.suspendCancellableCoroutine { cont ->
+            runCatching {
+                PixelCopy.request(sv, bmp, { result -> cont.resumeWith(Result.success(if (result == PixelCopy.SUCCESS) bmp else null)) }, Handler(Looper.getMainLooper()))
+            }.onFailure { cont.resumeWith(Result.success(null)) }
+        }
+    }
 
     fun destroy() {
         if (destroyed) return

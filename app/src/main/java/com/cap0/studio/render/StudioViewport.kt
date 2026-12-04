@@ -104,8 +104,9 @@ fun StudioViewport(
     Box(modifier.then(gestureModifier)) {
         AndroidView(
             factory = { ctx ->
-                TextureView(ctx).also { tv ->
-                    val r = StudioRenderer(ctx, tv, controller, showPlatform)
+                val view: android.view.View = if (controller.surfaceMode.value) android.view.SurfaceView(ctx) else TextureView(ctx)
+                view.also { v ->
+                    val r = StudioRenderer(ctx, v, controller, showPlatform)
                     controller.renderer = r
                     controller.invalidate()
                     renderer = r

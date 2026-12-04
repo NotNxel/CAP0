@@ -119,6 +119,33 @@ class StudioRenderer(
     var pose: AvatarRig.Pose = AvatarRig.pose(BodyProfile())
         private set
 
+    /** 3 = MSAA4 + SSAO + bloom + soft shadows ... 0 = lite (emulator / struggling GPU). */
+    private var quality = 3
+    private var slowSeconds = 0
+
+    private fun isEmulator(): Boolean {
+        val f = android.os.Build.FINGERPRINT.lowercase()
+        val h = android.os.Build.HARDWARE.lowercase()
+        return f.contains("generic") || f.contains("emulator") || f.contains("sdk_gphone") || h.contains("ranchu") || h.contains("goldfish")
+    }
+
+    private fun applyQuality(q: Int) {
+        view.setMultiSampleAntiAliasingOptions(View.MultiSampleAntiAliasingOptions().apply { enabled = q >= 2; sampleCount = 4 })
+        view.setAntiAliasing(if (q >= 2) View.AntiAliasing.NONE else View.AntiAliasing.FXAA)
+        view.setAmbientOcclusionOptions(View.AmbientOcclusionOptions().apply {
+            enabled = q >= 3; radius = 0.18f; intensity = 0.85f; power = 1.2f
+            quality = View.QualityLevel.MEDIUM; upsampling = View.QualityLevel.MEDIUM
+        })
+        view.setBloomOptions(View.BloomOptions().apply { enabled = q >= 2; strength = 0.035f; threshold = true })
+        view.setShadowType(if (q >= 2) View.ShadowType.DPCF else View.ShadowType.PCF)
+        view.setDynamicResolutionOptions(View.DynamicResolutionOptions().apply {
+            enabled = q <= 1
+            minScale = if (q == 0) 0.5f else 0.7f
+            maxScale = 1.0f
+        })
+        controller.qualityTier.value = q
+    }
+
     init {
         uiHelper.renderCallback = object : UiHelper.RendererCallback {
             override fun onNativeWindowChanged(surface: Surface) {
@@ -153,16 +180,10 @@ class StudioRenderer(
             clear = true
             clearColor = floatArrayOf(0f, 0f, 0f, 0f)
         })
-        view.setMultiSampleAntiAliasingOptions(View.MultiSampleAntiAliasingOptions().apply { enabled = true; sampleCount = 4 })
-        view.setAntiAliasing(View.AntiAliasing.NONE)
-        view.setAmbientOcclusionOptions(View.AmbientOcclusionOptions().apply {
-            enabled = true; radius = 0.18f; intensity = 0.85f; power = 1.2f
-            quality = View.QualityLevel.MEDIUM; upsampling = View.QualityLevel.MEDIUM
-        })
-        view.setBloomOptions(View.BloomOptions().apply { enabled = true; strength = 0.035f; threshold = true })
         view.setRenderQuality(View.RenderQuality().apply { hdrColorBuffer = View.QualityLevel.HIGH })
-        view.setShadowType(View.ShadowType.DPCF)
         view.setSoftShadowOptions(View.SoftShadowOptions().apply { penumbraScale = 2.2f; penumbraRatioScale = 1.4f })
+        quality = if (isEmulator()) 0 else 3
+        applyQuality(quality)
         colorGrading = ColorGrading.Builder().toneMapper(ToneMapper.PBRNeutralToneMapper()).build(engine)
         view.setColorGrading(colorGrading)
         camera.setExposure(16f, 1f / 125f, 100f)
@@ -293,9 +314,20 @@ class StudioRenderer(
         fpsFrames++
         if (fpsWindow == 0L) fpsWindow = frameTimeNanos
         if (frameTimeNanos - fpsWindow >= 1_000_000_000L) {
-            controller.fps.value = (fpsFrames * 1e9 / (frameTimeNanos - fpsWindow)).toInt()
+            val fps = (fpsFrames * 1e9 / (frameTimeNanos - fpsWindow)).toInt()
+            controller.fps.value = fps
             fpsFrames = 0
             fpsWindow = frameTimeNanos
+            // adaptive quality: step down after 3 consecutive slow seconds (never oscillates back up)
+            val target = (textureView.display?.refreshRate ?: 60f).coerceAtMost(120f)
+            if (asset != null && fps < target * 0.72f && quality > 0) {
+                if (++slowSeconds >= 3) {
+                    quality--
+                    applyQuality(quality)
+                    slowSeconds = 0
+                    Log.i(TAG, "adaptive quality -> $quality at ${fps}fps")
+                }
+            } else slowSeconds = 0
         }
         if (frameTimeNanos - lastTelemetry > 60_000_000L) {
             lastTelemetry = frameTimeNanos

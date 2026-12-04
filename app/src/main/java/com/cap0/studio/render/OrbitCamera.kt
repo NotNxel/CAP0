@@ -83,7 +83,7 @@ class OrbitCamera {
 
     fun zoom(factor: Float) {
         animDur = 0
-        current = current.copy(distance = (current.distance / factor).coerceIn(0.7f, 6.5f * bodyScale))
+        current = current.copy(distance = (current.distance / factor).coerceIn(0.8f, 10f * bodyScale))
     }
 
     fun flyTo(target: Pose, nowNanos: Long, durationMs: Long = 720) {
@@ -98,15 +98,15 @@ class OrbitCamera {
         if (p != CameraPreset.ACCESSORY) focus = FocusTarget.BODY else focus = focusTarget
         val s = bodyScale
         val target = when (p) {
-            CameraPreset.FRONT -> Pose(0f, 5f, 4.15f * s, 0f, 0.93f * s, 0f)
-            CameraPreset.BACK -> Pose(180f, 5f, 4.15f * s, 0f, 0.93f * s, 0f)
-            CameraPreset.HERO -> Pose(34f, 9f, 3.75f * s, 0f, 0.93f * s, 0f)
+            CameraPreset.FRONT -> Pose(0f, 5f, 6.9f * s, 0f, 0.92f * s, 0f)
+            CameraPreset.BACK -> Pose(180f, 5f, 6.9f * s, 0f, 0.92f * s, 0f)
+            CameraPreset.HERO -> Pose(34f, 8f, 6.5f * s, 0f, 0.92f * s, 0f)
             CameraPreset.ACCESSORY -> when (focusTarget) {
-                FocusTarget.HEAD -> pose?.headCenter.let { c -> Pose(24f, 6f, 1.25f * s, 0f, c?.y ?: (1.64f * s), 0.02f) }
-                FocusTarget.WRIST -> pose?.leftWrist.let { c -> Pose(68f, 4f, 1.05f * s, c?.x ?: 0.32f, c?.y ?: (0.96f * s), c?.z ?: 0f) }
-                FocusTarget.WAIST -> Pose(22f, 4f, 1.6f * s, 0f, pose?.waist?.y ?: (1.02f * s), 0f)
-                FocusTarget.FEET -> Pose(32f, 16f, 1.35f * s, 0f, 0.12f * s, 0.05f)
-                FocusTarget.BODY -> Pose(34f, 9f, 3.75f * s, 0f, 0.93f * s, 0f)
+                FocusTarget.HEAD -> pose?.headCenter.let { c -> Pose(24f, 6f, 1.9f * s, 0f, c?.y ?: (1.64f * s), 0.02f) }
+                FocusTarget.WRIST -> pose?.leftWrist.let { c -> Pose(68f, 4f, 1.6f * s, c?.x ?: 0.32f, c?.y ?: (0.96f * s), c?.z ?: 0f) }
+                FocusTarget.WAIST -> Pose(22f, 4f, 2.4f * s, 0f, pose?.waist?.y ?: (1.02f * s), 0f)
+                FocusTarget.FEET -> Pose(32f, 16f, 2.0f * s, 0f, 0.12f * s, 0.05f)
+                FocusTarget.BODY -> Pose(34f, 8f, 6.5f * s, 0f, 0.92f * s, 0f)
             }
         }
         flyTo(if (azOverride != null) target.copy(azimuth = azOverride) else target, nowNanos)
@@ -118,7 +118,7 @@ class OrbitCamera {
     }
 
     companion object {
-        val HOME = Pose(34f, 9f, 3.75f, 0f, 0.93f, 0f)
+        val HOME = Pose(34f, 8f, 6.5f, 0f, 0.92f, 0f)
         private fun wrap(a: Float): Float {
             var x = a % 360f
             if (x > 180f) x -= 360f

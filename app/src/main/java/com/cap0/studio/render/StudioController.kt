@@ -30,7 +30,7 @@ class StudioController {
     @Volatile
     var themeDark: Float = 1f
 
-    var shiftY: Float = -0.06f
+    var shiftY: Float = 0.19f
         set(v) {
             field = v
             shiftDirty = true
@@ -40,6 +40,7 @@ class StudioController {
     val fps = MutableStateFlow(0)
     val telemetry = MutableStateFlow(CameraTelemetry(34f, 9f, 3.75f))
     val loaded = MutableStateFlow(false)
+    val qualityTier = MutableStateFlow(3)
     var renderer: StudioRenderer? = null
 
     private val commands = ConcurrentLinkedQueue<(Long, AvatarRig.Pose) -> Unit>()

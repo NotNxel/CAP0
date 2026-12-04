@@ -12,8 +12,8 @@ adb shell getprop ro.build.version.release
 adb install -r -g "$APK" > "$OUT/install.txt" 2>&1 || { echo "INSTALL FAILED" >> "$OUT/install.txt"; }
 adb logcat -c
 
-shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
-go() { adb shell am start -W -n "$ACT" "$@" > /dev/null 2>&1; }
+shot() { timeout 40 adb exec-out screencap -p > "$OUT/$1.png"; }
+go() { timeout 45 adb shell am start -n "$ACT" "$@" > /dev/null 2>&1; }
 
 go --ei cap0.tab 0
 sleep 25

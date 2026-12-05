@@ -1,3 +1,3 @@
-total 892
--rwxrwx--- 1 u0_a182 media_rw 906375 2026-12-04 18:31 cap0_snap_1.png
-/sdcard/Pictures/CAP0/cap0_snap_1.png: 1 file pulled, 0 skipped. 14.9 MB/s (906375 bytes in 0.058s)
+total 16
+-rwxrwx--- 1 u0_a178 media_rw 9441 2026-12-05 04:21 cap0_snap_1.png
+/sdcard/Pictures/CAP0/cap0_snap_1.png: 1 file pulled, 0 skipped. 0.8 MB/s (9441 bytes in 0.011s)

@@ -1,5 +1,13 @@
 package com.cap0.studio.data
 
+import kotlinx.coroutines.flow.first
+
+import com.cap0.studio.data.model.Slot
+
+import com.cap0.studio.data.model.FitType
+
+import com.cap0.studio.data.model.Category
+
 import androidx.room.withTransaction
 import com.cap0.studio.data.db.Cap0Database
 import com.cap0.studio.data.db.GarmentEntity
@@ -25,6 +33,15 @@ class WardrobeRepository(
             SeedData.seed(db)
         }
         if (!s.seeded) settings.setSeeded(true)
+        if (!s.seededV011) {
+            // v0.1.1: every closet gets the new crewnecks, and the mannequin starts in the ash one
+            val crew = db.garments().all().firstOrNull { it.category == Category.CREWNECK && it.isOwned }?.id ?: SeedData.seedCrewnecks(db)
+            val base = s.equipped.ifEmpty {
+                outfits.first().minByOrNull { it.createdAt }?.slots?.associate { it.slot to it.garmentId } ?: emptyMap()
+            }
+            settings.setEquipped(base - Slot.OUTER + (Slot.TOP to crew), s.fit.copy(fitType = FitType.OVERSIZED, tucked = false))
+            settings.setSeededV011(true)
+        }
     }
 
     suspend fun resetDemo() {

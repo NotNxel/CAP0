@@ -133,7 +133,7 @@ object StyleEngine {
         val forms = listOfNotNull(outer, top, bottom, foot).map { it.category.formality }
         var f = 1f - abs(forms.average().toFloat() - occ.formality) * 1.6f
         if (occ.active && (foot.category == Category.BOOTS || top.category == Category.SHIRT)) f -= 0.35f
-        if (top.category == Category.HOODIE && occ.formality > 0.6f) f -= 0.3f
+        if ((top.category == Category.HOODIE || top.category == Category.CREWNECK) && occ.formality > 0.6f) f -= if (top.category == Category.HOODIE) 0.3f else 0.2f
         if (top.pattern == com.cap0.studio.data.model.FabricPattern.GRAPHIC && occ.formality > 0.6f) f -= 0.25f
         val w = weatherFit(top, bottom, foot, outer, temp, occ.rain)
         val p = proportion(top, bottom, outer)

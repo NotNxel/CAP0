@@ -1,5 +1,7 @@
 package com.cap0.studio.ui
 
+import com.cap0.studio.data.model.StyleId
+
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -121,7 +123,10 @@ class AppViewModel(val c: AppContainer) : ViewModel() {
         intent ?: return
         val t = intent.getIntExtra("cap0.tab", -1)
         if (t in Tab.entries.indices) tab.value = Tab.entries[t]
-        intent.getStringExtra("cap0.theme")?.let { v -> viewModelScope.launch { c.settings.setDark(v != "light") } }
+        intent.getStringExtra("cap0.theme")?.let { v ->
+            val style = when (v.lowercase()) { "light" -> StyleId.ATELIER; "dark" -> StyleId.MONO; else -> StyleId.parse(v) }
+            viewModelScope.launch { c.settings.setStyle(style) }
+        }
         intent.getStringExtra("cap0.open")?.let { panelRequest.value = it }
         if (intent.action == Intent.ACTION_SEND) {
             val stream = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
@@ -135,7 +140,10 @@ class AppViewModel(val c: AppContainer) : ViewModel() {
         }
     }
 
-    fun toggleTheme() = viewModelScope.launch { c.settings.setDark(!settings.value.darkTheme) }
+    fun setStyle(style: StyleId) = viewModelScope.launch { c.settings.setStyle(style) }
+
+    /** Ask the renderer for a quick celebratory turntable spin (used after equips). */
+    val spinEvents = kotlinx.coroutines.flow.MutableSharedFlow<Float>(extraBufferCapacity = 4)
 
     fun show(m: UiMessage) {
         message.value?.let { old -> if (old.id != m.id) old.onTimeout?.invoke() }
@@ -158,8 +166,10 @@ class AppViewModel(val c: AppContainer) : ViewModel() {
     fun equip(g: GarmentEntity, toggle: Boolean = true) {
         val slot = g.category.slot
         val cur = equippedIds.value
-        equippedIds.value = if (toggle && cur[slot] == g.id) cur - slot else cur + (slot to g.id)
+        val removing = toggle && cur[slot] == g.id
+        equippedIds.value = if (removing) cur - slot else cur + (slot to g.id)
         equipEvents.tryEmit(slot)
+        if (!removing) spinEvents.tryEmit(if (slot.isAccessory) 90f else 220f)
         if (g.inWash && cur[slot] != g.id) show(UiMessage("${g.name.uppercase()} IS IN THE WASH // PREVIEW ONLY", tone = Tone.WASH))
     }
 

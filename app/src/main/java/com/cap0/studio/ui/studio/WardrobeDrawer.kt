@@ -1,5 +1,7 @@
 package com.cap0.studio.ui.studio
 
+import androidx.compose.ui.graphics.graphicsLayer
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
@@ -76,7 +78,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-private const val PEEK_DP = 146
+private const val PEEK_DP = 122
 
 fun inr(v: Int?): String = if (v == null) "₹—" else "₹" + "%,d".format(v)
 
@@ -138,28 +140,7 @@ fun WardrobeDrawer(
                 Box(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 6.dp), contentAlignment = Alignment.Center) {
                     Box(Modifier.width(38.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(c.muted.copy(alpha = 0.5f)).tactile { settle(if (expanded) 2000f else -2000f) })
                 }
-                val cart = equipped.values.filter { it.isWishlist }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("LAYER STACK", color = c.text, style = Cap0.type.label)
-                    Spacer(Modifier.width(8.dp))
-                    MonoText("${equipped.size} EQUIPPED", color = c.muted)
-                    Spacer(Modifier.weight(1f))
-                    if (cart.isNotEmpty()) {
-                        GlyphIcon(Glyph.CART, c.accent, size = 14.dp)
-                        Spacer(Modifier.width(4.dp))
-                        MonoText("CART ${inr(cart.sumOf { it.priceInr ?: 0 })}", color = c.text)
-                    }
-                }
-                Spacer(Modifier.height(8.dp))
                 LayerStack(equipped, onUnequip = { vm.unequip(it) }, onSlot = { onSlotFilter(it); settle(-2000f) })
-                Spacer(Modifier.height(8.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    HardwareButton("SAVE THIS FIT", glyph = Glyph.BOOKMARK, modifier = Modifier.weight(1f), height = 40.dp, onClick = onSaveFit)
-                    Spacer(Modifier.width(8.dp))
-                    HardwareButton(if (expanded) "CLOSE" else "WARDROBE", glyph = if (expanded) Glyph.CHEVRON_DOWN else Glyph.HANGER, primary = false, height = 40.dp) {
-                        settle(if (expanded) 2000f else -2000f)
-                    }
-                }
                 Spacer(Modifier.height(10.dp))
             }
 
@@ -216,41 +197,35 @@ fun WardrobeDrawer(
 @Composable
 private fun LayerStack(equipped: Map<Slot, GarmentEntity>, onUnequip: (Slot) -> Unit, onSlot: (Slot) -> Unit) {
     val c = Cap0.colors
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         val order = listOf(Slot.OUTER, Slot.TOP, Slot.BOTTOM, Slot.FOOTWEAR, Slot.HEAD, Slot.EYES, Slot.NECK, Slot.WRIST, Slot.WAIST)
-        order.forEach { slot ->
+        order.forEachIndexed { i, slot ->
             val g = equipped[slot]
-            if (g == null && slot.isAccessory) return@forEach
-            Row(
-                Modifier.height(44.dp).clip(RoundedCornerShape(14.dp))
+            if (g == null && slot.isAccessory) return@forEachIndexed
+            val shape = RoundedCornerShape(c.corner)
+            val appear = remember { androidx.compose.animation.core.Animatable(0f) }
+            LaunchedEffect(Unit) { kotlinx.coroutines.delay(60L * i); appear.animateTo(1f, com.cap0.studio.ui.theme.Motion.bouncy) }
+            Column(
+                Modifier.width(74.dp).height(84.dp)
+                    .graphicsLayer { val k = appear.value; alpha = k.coerceIn(0f, 1f); scaleX = 0.7f + 0.3f * k; scaleY = 0.7f + 0.3f * k }
+                    .clip(shape)
                     .background(if (g != null) c.glassStrong else Color.Transparent)
-                    .border(1.dp, if (g != null) c.glassBorder else c.muted.copy(alpha = 0.3f), RoundedCornerShape(14.dp))
+                    .border(1.dp, if (g != null) c.glassBorder else c.muted.copy(alpha = 0.3f), shape)
                     .tactile(onLongClick = { if (g != null) onUnequip(slot) }) { onSlot(slot) }
-                    .padding(start = 4.dp, end = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                    .padding(6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
             ) {
-                if (g != null) {
-                    GarmentThumb(g, Modifier.size(36.dp), showStatus = false)
-                    Spacer(Modifier.width(4.dp))
-                } else {
-                    Box(Modifier.padding(start = 6.dp, end = 6.dp).size(10.dp).clip(CircleShape).border(1.dp, c.muted, CircleShape))
-                }
-                Column {
-                    MonoText(slot.label, color = c.muted)
-                    if (g != null) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(g.name.take(16), color = c.text, style = Cap0.type.caption, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Spacer(Modifier.width(4.dp))
-                            when {
-                                g.isWishlist -> Badge("WISHLIST ${inr(g.priceInr)}", c.accent)
-                                g.inWash -> Badge("IN WASH", c.wash)
-                                else -> Badge("OWNED", c.muted)
-                            }
-                        }
-                    } else {
-                        Text("EMPTY", color = c.muted, style = Cap0.type.caption)
+                Box {
+                    if (g != null) GarmentThumb(g, Modifier.size(46.dp), showStatus = false)
+                    else Box(Modifier.size(46.dp), contentAlignment = Alignment.Center) { GlyphIcon(Glyph.PLUS, c.muted, size = 18.dp) }
+                    if (g != null && (g.isWishlist || g.inWash)) {
+                        Box(Modifier.align(Alignment.TopEnd).size(8.dp).clip(CircleShape).background(if (g.inWash) c.wash else c.accent))
                     }
                 }
+                Spacer(Modifier.height(5.dp))
+                Text(g?.name ?: slot.label.lowercase().replaceFirstChar { it.uppercase() }, color = if (g != null) c.text else c.muted,
+                    style = Cap0.type.caption, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }

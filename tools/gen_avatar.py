@@ -28,7 +28,7 @@ TAU = math.tau
 # --------------------------------------------------------------------------------------
 # rig (rest pose)
 # --------------------------------------------------------------------------------------
-ARM_ANGLE = math.radians(16.0)
+ARM_ANGLE = math.radians(15.0)
 LEG_ANGLE = math.radians(2.6)
 FOOT_YAW = math.radians(7.0)
 LEG_LEN = 0.82
@@ -37,8 +37,8 @@ PIVOTS = {
     "pelvis": (0.0, 0.90, 0.0),
     "torso": (0.0, 1.05, 0.0),
     "head": (0.0, 1.495, 0.0),
-    "armL": (0.186, 1.432, 0.0),
-    "armR": (-0.186, 1.432, 0.0),
+    "armL": (0.152, 1.408, 0.0),
+    "armR": (-0.152, 1.408, 0.0),
     "legL": (0.092, 0.90, 0.0),
     "legR": (-0.092, 0.90, 0.0),
 }
@@ -90,10 +90,11 @@ BODY_KEYS = [
     (1.200, 0.160, 0.112, 0.009),
     (1.280, 0.170, 0.118, 0.013),
     (1.360, 0.176, 0.114, 0.009),
-    (1.415, 0.179, 0.101, 0.002),
-    (1.445, 0.160, 0.090, 0.000),
-    (1.470, 0.112, 0.071, 0.000),
-    (1.488, 0.072, 0.059, 0.000),
+    (1.400, 0.172, 0.108, 0.004),
+    (1.430, 0.156, 0.098, 0.001),
+    (1.455, 0.128, 0.084, 0.000),
+    (1.475, 0.095, 0.068, 0.000),
+    (1.489, 0.068, 0.058, 0.000),
     (1.497, 0.054, 0.050, 0.000),
 ]
 
@@ -146,17 +147,17 @@ ARM_KEYS = [  # local y (along -y), rx, rz, cz
     (0.000, 0.058, 0.062, 0.0),
     (-0.080, 0.053, 0.058, 0.002),
     (-0.150, 0.049, 0.053, 0.004),
-    (-0.255, 0.039, 0.042, 0.000),
-    (-0.300, 0.041, 0.045, 0.002),
-    (-0.380, 0.039, 0.043, 0.002),
-    (-0.500, 0.030, 0.036, 0.000),
-    (-0.540, 0.026, 0.032, 0.000),
-    (-0.565, 0.019, 0.041, 0.004),
-    (-0.620, 0.021, 0.047, 0.006),
-    (-0.680, 0.018, 0.043, 0.006),
-    (-0.715, 0.013, 0.031, 0.004),
-    (-0.732, 0.007, 0.017, 0.002),
-    (-0.738, 0.000, 0.000, 0.002),
+    (-0.255, 0.042, 0.046, 0.000),
+    (-0.300, 0.044, 0.048, 0.002),
+    (-0.380, 0.041, 0.045, 0.002),
+    (-0.490, 0.032, 0.038, 0.000),
+    (-0.530, 0.028, 0.033, 0.000),
+    (-0.552, 0.019, 0.037, 0.003),
+    (-0.600, 0.020, 0.042, 0.005),
+    (-0.650, 0.017, 0.039, 0.005),
+    (-0.684, 0.012, 0.028, 0.004),
+    (-0.699, 0.006, 0.015, 0.002),
+    (-0.704, 0.000, 0.000, 0.002),
 ]
 
 LEG_KEYS = [  # local y, rx, rz, cz
@@ -455,7 +456,7 @@ def mirror_x(v, i):
 # --------------------------------------------------------------------------------------
 MESHES = []
 
-SKIN = {"name": "skin", "color": [0.80, 0.64, 0.52, 1], "rough": 0.52, "metal": 0.0, "tex": False, "double": False}
+SKIN = {"name": "skin", "color": [0.91, 0.90, 0.88, 1], "rough": 0.40, "metal": 0.0, "tex": False, "double": False}
 
 
 def fabric(double=True, rough=0.86):
@@ -519,7 +520,7 @@ add("body_head", "head", v, i, mat=SKIN)
 
 # arms (local)
 for side, part in (("L", "armL"), ("R", "armR")):
-    v, i = limb(ARM_KEYS, 0.050, -0.738, n_seg=32, step=0.010)
+    v, i = limb(ARM_KEYS, 0.050, ARM_KEYS[-1][0], n_seg=32, step=0.008)
     if side == "R":
         v, i = mirror_x(v, i)
     add("body_arm" + side, part, v, i, mat=SKIN)
@@ -649,11 +650,11 @@ def sleeve(keys, y_top, y_bot, off, flare=0.0, cuff=None):
 
 
 for side, part in (("L", "armL"), ("R", "armR")):
-    v, i = sleeve(ARM_KEYS, 0.064, -0.195, 0.013, flare=0.010)
+    v, i = sleeve(ARM_KEYS, 0.054, -0.195, 0.014, flare=0.010)
     if side == "R":
         v, i = mirror_x(v, i)
     add("top_sleeve_short" + side, part, v, i, "top", fabric())
-    v, i = sleeve(ARM_KEYS, 0.062, -0.528, 0.011, flare=0.004, cuff=(-0.49, -0.528, 0.004))
+    v, i = sleeve(ARM_KEYS, 0.052, -0.522, 0.012, flare=0.004, cuff=(-0.48, -0.522, 0.004))
     if side == "R":
         v, i = mirror_x(v, i)
     add("top_sleeve_long" + side, part, v, i, "top", fabric())
@@ -668,6 +669,78 @@ for k in range(0, 41):
     hood_pts.append((x, y, z))
 v, i = tube(hood_pts, 0.034, n_seg=16)
 add("top_hood", "torso", to_local("torso", v), i, "top", fabric())
+
+# ---- crewneck pullover: oversized + regular (no hood) --------------------------------
+def smoothstep(a, b, x):
+    t = np.clip((x - a) / (b - a), 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+CREW_OVER = [  # world y, rx, rz, cz
+    (0.830, 0.226, 0.156, 0.000), (0.852, 0.244, 0.168, 0.000), (0.882, 0.266, 0.183, 0.000),
+    (0.960, 0.276, 0.191, 0.000), (1.100, 0.276, 0.192, 0.006), (1.250, 0.272, 0.190, 0.012),
+    (1.355, 0.262, 0.176, 0.006), (1.415, 0.236, 0.150, 0.000), (1.455, 0.180, 0.116, -0.004),
+    (1.485, 0.112, 0.090, 0.000), (1.500, 0.084, 0.074, 0.000),
+]
+CREW_REG = [
+    (0.830, 0.199, 0.139, 0.000), (0.852, 0.203, 0.142, 0.000), (0.882, 0.207, 0.145, 0.000),
+    (0.960, 0.198, 0.138, 0.000), (1.100, 0.192, 0.136, 0.006), (1.250, 0.203, 0.148, 0.014),
+    (1.355, 0.206, 0.140, 0.008), (1.415, 0.196, 0.126, 0.000), (1.455, 0.158, 0.104, -0.004),
+    (1.485, 0.104, 0.086, 0.000), (1.500, 0.084, 0.074, 0.000),
+]
+HEM_OVER = [(0.772, 0.229, 0.158, 0.0), (0.812, 0.234, 0.162, 0.0), (0.862, 0.244, 0.169, 0.0)]
+HEM_REG = [(0.772, 0.201, 0.140, 0.0), (0.812, 0.204, 0.142, 0.0), (0.862, 0.208, 0.145, 0.0)]
+
+
+def drape(v, amount):
+    """soft vertical folds below the chest, blousing over the hem band, pull at the armpits"""
+    th = np.arctan2(v[:, 2], v[:, 0])
+    y = v[:, 1]
+    w = smoothstep(1.28, 0.95, y) * smoothstep(0.82, 0.90, y)
+    folds = np.sin(th * 5 + 1.1) * 0.55 + np.sin(th * 9 + 0.4) * 0.3 + np.sin(th * 13 + y * 7) * 0.15
+    blouse = np.exp(-((y - 0.885) / 0.035) ** 2) * np.sin(th * 11 + 0.7) * 0.6
+    armpit = np.exp(-((y - 1.33) / 0.05) ** 2) * np.abs(np.cos(th)) ** 6 * -0.5
+    d = amount * (folds * w * 0.03 + blouse * 0.025 + armpit * 0.04)
+    v = v.copy()
+    v[:, 0] *= 1 + d
+    v[:, 2] *= 1 + d
+    return v
+
+
+for tag, keys, hem, amount in (("over", CREW_OVER, HEM_OVER, 1.0), ("reg", CREW_REG, HEM_REG, 0.45)):
+    v, i = column(lambda ys, k=keys: pchip(k, ys), 0.830, 1.500, n_seg=72, step=0.008)
+    add("top_crew_torso_" + tag, "torso", to_local("torso", drape(v, amount)), i, "top", fabric())
+    v, i = column(lambda ys, k=hem: pchip(k, ys), 0.772, 0.862, n_seg=72, step=0.010)
+    add("top_crew_hem_" + tag, "torso", to_local("torso", v), i, "top", fabric())
+
+collar_pts = [(0.083 * math.sin(a), 1.497 - 0.006 * max(0.0, math.cos(a)), 0.074 * math.cos(a) - 0.002)
+              for a in np.linspace(0, TAU, 56, endpoint=False)]
+v, i = tube(collar_pts, 0.0125, n_seg=12, closed=True)
+add("top_crew_collar", "torso", to_local("torso", v), i, "top", fabric())
+
+
+def crew_sleeve(over):
+    if over:
+        v, i = sleeve(ARM_KEYS, 0.040, -0.522, 0.030, flare=0.0, cuff=(-0.462, -0.522, -0.019))
+    else:
+        v, i = sleeve(ARM_KEYS, 0.044, -0.522, 0.014, flare=0.003, cuff=(-0.468, -0.522, -0.003))
+    y = v[:, 1]
+    th = np.arctan2(v[:, 2], v[:, 0])
+    w = smoothstep(-0.22, -0.42, y) * smoothstep(-0.522, -0.462, y)
+    amp = 0.10 if over else 0.04
+    d = amp * w * (0.5 * np.sin(y * 95) + 0.5 * np.sin(th * 3 + y * 18))
+    v = v.copy()
+    v[:, 0] *= 1 + d
+    v[:, 2] *= 1 + d
+    return v, i
+
+
+for tag, over in (("over", True), ("reg", False)):
+    for side, part in (("L", "armL"), ("R", "armR")):
+        v, i = crew_sleeve(over)
+        if side == "R":
+            v, i = mirror_x(v, i)
+        add("top_crew_sleeve_%s%s" % (tag, side), part, v, i, "top", fabric())
 
 # ---- OUTER group --------------------------------------------------------------------
 def outer_fn(ys):
@@ -689,7 +762,7 @@ v, i = column(outer_fn, 0.835, 1.540, n_seg=56, t0=gap, t1=TAU - gap, closed=Fal
 add("outer_torso_open", "torso", to_local("torso", v), i, "outer", fabric(rough=0.74))
 
 for side, part in (("L", "armL"), ("R", "armR")):
-    v, i = sleeve(ARM_KEYS, 0.058, -0.540, 0.022, flare=0.006, cuff=(-0.50, -0.540, 0.003))
+    v, i = sleeve(ARM_KEYS, 0.050, -0.530, 0.022, flare=0.006, cuff=(-0.49, -0.530, 0.003))
     if side == "R":
         v, i = mirror_x(v, i)
     add("outer_sleeve" + side, part, v, i, "outer", fabric(rough=0.74))
@@ -1054,7 +1127,7 @@ for m in MESHES:
 
 bounds = {}
 BOUND_SOURCES = {
-    "top": ("top_torso_untucked", "top_sleeve_long"),
+    "top": ("top_torso_untucked", "top_sleeve_long", "top_crew_torso_over", "top_crew_sleeve_over"),
     "outer": ("outer_torso_closed", "outer_sleeve"),
     "bottom": ("bottom_pelvis", "bottom_leg_full"),
 }
@@ -1252,5 +1325,6 @@ open(sys.argv[2], "w").write("\n".join(lines) + "\n")
 print("bounds", json.dumps({k: [round(x, 3) for x in v] for k, v in bounds.items()}))
 
 # preview data for tools/preview_avatar.py
-np.savez_compressed("/tmp/cap0_avatar_preview.npz", **{
-    m.name: np.concatenate([part_world(m, m.pos)[m.idx].reshape(-1, 3)], 0) for m in MESHES})
+_prev = {m.name: np.concatenate([part_world(m, m.pos)[m.idx].reshape(-1, 3)], 0) for m in MESHES}
+_prev.update({m.name + "__n": part_world_dir(m, m.nrm)[m.idx].reshape(-1, 3) for m in MESHES})
+np.savez_compressed("/tmp/cap0_avatar_preview.npz", **_prev)

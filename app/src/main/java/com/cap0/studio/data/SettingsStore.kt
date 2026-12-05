@@ -11,6 +11,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.cap0.studio.BuildConfig
 import com.cap0.studio.data.model.BodyProfile
 import com.cap0.studio.data.model.FitState
+import com.cap0.studio.data.model.StyleId
 import com.cap0.studio.data.model.Slot
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -22,7 +23,7 @@ import kotlinx.serialization.json.Json
 private val Context.cap0Prefs by preferencesDataStore(name = "cap0_settings")
 
 data class Settings(
-    val darkTheme: Boolean = true,
+    val style: StyleId = StyleId.MONO,
     val body: BodyProfile = BodyProfile(),
     val geminiKey: String = "",
     val geminiModel: String = DEFAULT_MODEL,
@@ -30,9 +31,11 @@ data class Settings(
     val equipped: Map<Slot, Long> = emptyMap(),
     val fit: FitState = FitState(),
     val seeded: Boolean = false,
+    val seededV011: Boolean = false,
     val loaded: Boolean = false,
 ) {
     val effectiveGeminiKey: String get() = geminiKey.ifBlank { BuildConfig.GEMINI_API_KEY }
+    val darkTheme: Boolean get() = style.isDark
 
     companion object {
         const val DEFAULT_MODEL = "gemini-2.5-flash"
@@ -41,7 +44,7 @@ data class Settings(
 
 class SettingsStore(private val context: Context) {
     private object K {
-        val dark = booleanPreferencesKey("dark")
+        val style = stringPreferencesKey("style")
         val height = floatPreferencesKey("body_height")
         val build = floatPreferencesKey("body_build")
         val shoulders = floatPreferencesKey("body_shoulders")
@@ -52,6 +55,7 @@ class SettingsStore(private val context: Context) {
         val equipped = stringPreferencesKey("equipped")
         val fit = stringPreferencesKey("fit")
         val seeded = booleanPreferencesKey("seeded")
+        val seededV011 = booleanPreferencesKey("seeded_v011")
     }
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -60,12 +64,13 @@ class SettingsStore(private val context: Context) {
     val settings: Flow<Settings> = context.cap0Prefs.data.map { p -> read(p) }
 
     private fun read(p: Preferences) = Settings(
-        darkTheme = p[K.dark] ?: true,
+        style = StyleId.parse(p[K.style]),
         body = BodyProfile(
             heightCm = p[K.height] ?: 178f,
             build = p[K.build] ?: 0.5f,
             shoulders = p[K.shoulders] ?: 0.5f,
-            skinTone = p[K.skin] ?: 2,
+            // v0.1.1: installs from before the theme system start on the theme's mannequin finish
+            skinTone = if (p[K.style] == null) -1 else p[K.skin] ?: -1,
         ),
         geminiKey = p[K.key] ?: "",
         geminiModel = p[K.model] ?: Settings.DEFAULT_MODEL,
@@ -73,12 +78,13 @@ class SettingsStore(private val context: Context) {
         equipped = p[K.equipped]?.let { runCatching { json.decodeFromString(equippedSer, it) }.getOrNull() } ?: emptyMap(),
         fit = p[K.fit]?.let { runCatching { json.decodeFromString(FitState.serializer(), it) }.getOrNull() } ?: FitState(),
         seeded = p[K.seeded] ?: false,
+        seededV011 = p[K.seededV011] ?: false,
         loaded = true,
     )
 
     suspend fun current(): Settings = settings.first()
 
-    suspend fun setDark(v: Boolean) = context.cap0Prefs.edit { it[K.dark] = v }
+    suspend fun setStyle(v: StyleId) = context.cap0Prefs.edit { it[K.style] = v.name }
     suspend fun setBody(b: BodyProfile) = context.cap0Prefs.edit {
         it[K.height] = b.heightCm; it[K.build] = b.build; it[K.shoulders] = b.shoulders; it[K.skin] = b.skinTone
     }
@@ -91,4 +97,5 @@ class SettingsStore(private val context: Context) {
         it[K.fit] = json.encodeToString(FitState.serializer(), fit)
     }
     suspend fun setSeeded(v: Boolean) = context.cap0Prefs.edit { it[K.seeded] = v }
+    suspend fun setSeededV011(v: Boolean) = context.cap0Prefs.edit { it[K.seededV011] = v }
 }

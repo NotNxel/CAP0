@@ -34,8 +34,8 @@ android {
         applicationId = "com.cap0.studio"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
 
         ndk {
             // arm64 for phones, x86_64 for the CI emulator smoke test.

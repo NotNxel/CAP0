@@ -392,7 +392,7 @@ private suspend fun shareOutfit(context: Context, r: ResolvedOutfit) {
             cv.drawRect(x, 1240f, x + 70f, 1290f, Paint().apply { color = ColorMath.parse(p.garment?.primaryHex ?: p.ref.hexSnapshot) })
             x += 82f
         }
-        val orange = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFF3B1D.toInt(); strokeWidth = 6f }
+        val orange = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFE9E6E1.toInt(); strokeWidth = 6f }
         cv.drawText("CAP0", 900f, 1290f, title.apply { textSize = 44f })
         cv.drawLine(968f, 1290f, 1024f, 1250f, orange)
         java.io.FileOutputStream(out).use { bmp.compress(Bitmap.CompressFormat.PNG, 95, it) }

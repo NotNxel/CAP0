@@ -27,8 +27,8 @@ import dev.chrisbanes.haze.hazeEffect
 val LocalHazeState = staticCompositionLocalOf<HazeState?> { null }
 
 /**
- * Frosted HUD glass: backdrop blur (RenderEffect via Haze on Android 12+), tinted at 78% (dark) /
- * 82% (light), a 1dp specular top edge and a hairline border.
+ * Theme panel surface. Liquid Glass: real backdrop blur (Haze, Android 12+) with a specular top
+ * edge. Mono Gallery / Atelier: solid matte panels with a hairline border.
  */
 @Composable
 fun Modifier.glass(
@@ -41,7 +41,7 @@ fun Modifier.glass(
     val haze = LocalHazeState.current
     val tint = if (strong) colors.glassStrong else colors.glass
     val base = if (elevation > 0.dp) this.shadow(elevation, shape, ambientColor = colors.shadow, spotColor = colors.shadow) else this
-    val blurred = if (haze != null) {
+    val blurred = if (haze != null && colors.blur) {
         base.clip(shape).hazeEffect(
             state = haze,
             style = HazeStyle(
@@ -55,8 +55,9 @@ fun Modifier.glass(
     } else {
         base.clip(shape).background(tint)
     }
-    return blurred
-        .border(1.dp, colors.glassBorder, shape)
+    val bordered = blurred.border(1.dp, colors.glassBorder, shape)
+    if (!colors.blur) return bordered
+    return bordered
         .drawWithContent {
             drawContent()
             // specular top edge

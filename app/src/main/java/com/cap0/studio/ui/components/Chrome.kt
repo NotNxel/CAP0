@@ -1,6 +1,18 @@
 package com.cap0.studio.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.font.FontWeight
+import com.cap0.studio.data.model.StyleId
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -56,7 +68,7 @@ import com.cap0.studio.ui.brand.WordmarkGeometry
 import com.cap0.studio.ui.theme.Cap0
 import kotlinx.coroutines.delay
 
-/** The CAP0 stencil wordmark (vectorised from the brand artwork) with its International Orange slash. */
+/** The CAP0 stencil wordmark (vectorised from the brand artwork); the slash takes the theme accent. */
 @Composable
 fun Wordmark(modifier: Modifier = Modifier, height: Dp = 18.dp, color: Color = Cap0.colors.text, slash: Float = 1f) {
     val c = Cap0.colors
@@ -85,64 +97,130 @@ fun PulsingDot(color: Color, modifier: Modifier = Modifier, dotSize: Dp = 7.dp) 
     }
 }
 
-/** Studio cyclorama behind the transparent Filament view. */
+/** Studio cyclorama behind the transparent Filament view: a slow-breathing spotlight per theme. */
 @Composable
 fun StudioBackdrop(modifier: Modifier = Modifier) {
     val c = Cap0.colors
+    val t = rememberInfiniteTransition(label = "backdrop")
+    val breathe by t.animateFloat(0.94f, 1.06f, infiniteRepeatable(tween(5200), RepeatMode.Reverse), label = "breathe")
     Canvas(modifier.fillMaxSize()) {
         drawRect(c.canvas)
+        val glowAlpha = when (c.style) { StyleId.GLASS -> 0.85f; StyleId.ATELIER -> 0.8f; StyleId.MONO -> 0.9f }
         drawRect(
             Brush.radialGradient(
-                listOf(c.canvasGlow, c.canvasGlow.copy(alpha = 0.55f), c.canvas.copy(alpha = 0f)),
-                center = Offset(size.width / 2, size.height * 0.40f),
-                radius = size.maxDimension * 0.62f,
+                listOf(c.canvasGlow.copy(alpha = glowAlpha), c.canvasGlow.copy(alpha = glowAlpha * 0.35f), c.canvas.copy(alpha = 0f)),
+                center = Offset(size.width / 2, size.height * 0.42f),
+                radius = size.minDimension * 0.78f * breathe,
             ),
         )
-        // architectural floor line + faint grid
-        val horizon = size.height * 0.70f
-        val grid = c.text.copy(alpha = if (c.isDark) 0.035f else 0.05f)
-        var x = 0f
-        val step = size.width / 12f
-        while (x <= size.width) { drawLine(grid, Offset(x, 0f), Offset(x, horizon), 1f); x += step }
-        drawRect(Brush.verticalGradient(listOf(Color.Transparent, c.canvas.copy(alpha = 0.85f)), startY = horizon, endY = size.height), topLeft = Offset(0f, horizon))
+        val horizon = size.height * 0.74f
+        drawRect(Brush.verticalGradient(listOf(Color.Transparent, c.canvas.copy(alpha = 0.9f)), startY = horizon, endY = size.height), topLeft = Offset(0f, horizon))
     }
 }
 
+private fun Tab.glyph() = when (this) {
+    Tab.STUDIO -> Glyph.STUDIO
+    Tab.SCANNER -> Glyph.SCAN
+    Tab.WISHLIST -> Glyph.CART
+    Tab.OUTSMART -> Glyph.SPARK
+    Tab.VAULT -> Glyph.VAULT
+}
+
+private fun Tab.title() = when (this) {
+    Tab.STUDIO -> "Studio"
+    Tab.SCANNER -> "Scan"
+    Tab.WISHLIST -> "Wishlist"
+    Tab.OUTSMART -> "Stylist"
+    Tab.VAULT -> "Vault"
+}
+
+/** Bottom navigation, drawn in the active theme's language. */
 @Composable
 fun Dock(selected: Tab, washCount: Int, modifier: Modifier = Modifier, onSelect: (Tab) -> Unit) {
     val c = Cap0.colors
+    val shape = when (c.style) {
+        StyleId.ATELIER -> RoundedCornerShape(22.dp)
+        else -> RoundedCornerShape(32.dp)
+    }
+    val surface = when (c.style) {
+        StyleId.GLASS -> Modifier.glass(shape, strong = false, elevation = 0.dp)
+        StyleId.MONO -> Modifier.clip(shape).background(Color(0xFF141415)).border(1.dp, c.glassBorder, shape)
+        StyleId.ATELIER -> Modifier.shadow(18.dp, shape, ambientColor = c.shadow, spotColor = c.shadow).clip(shape).background(c.glassStrong)
+    }
     Row(
         modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp)
             .navigationBarsPadding()
-            .padding(bottom = 8.dp)
-            .height(62.dp)
-            .glass(RoundedCornerShape(22.dp), strong = true, elevation = 0.dp),
+            .padding(start = 14.dp, end = 14.dp, bottom = 10.dp)
+            .height(64.dp)
+            .then(surface)
+            .padding(horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Tab.entries.forEach { tab ->
             val active = tab == selected
-            val fg by animateColorAsState(if (active) c.text else c.muted, label = "dockfg")
-            val bar = remember { Animatable(if (active) 1f else 0f) }
-            LaunchedEffect(active) { bar.animateTo(if (active) 1f else 0f, com.cap0.studio.ui.theme.Motion.springFloat) }
-            Column(
-                Modifier.weight(1f).fillMaxSize().tactile { onSelect(tab) },
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Box {
-                    Text(tab.code, color = if (active) c.accent else c.muted, style = Cap0.type.monoSmall)
-                    if (tab == Tab.VAULT && washCount > 0) {
-                        Box(Modifier.align(Alignment.TopEnd).padding(start = 18.dp).size(6.dp).clip(RoundedCornerShape(50)).background(c.wash))
-                    }
+            val w by animateFloatAsState(if (active && c.style == StyleId.MONO) 1.9f else 1f, com.cap0.studio.ui.theme.Motion.snappy, label = "dockw")
+            Box(Modifier.weight(w).fillMaxHeight().tactile { onSelect(tab) }, contentAlignment = Alignment.Center) {
+                when (c.style) {
+                    StyleId.MONO -> MonoDockItem(tab, active)
+                    StyleId.GLASS -> GlassDockItem(tab, active)
+                    StyleId.ATELIER -> AtelierDockItem(tab, active)
                 }
-                Spacer(Modifier.height(2.dp))
-                Text(tab.label, color = fg, style = Cap0.type.label.copy(fontSize = 10.5.sp), maxLines = 1)
-                Spacer(Modifier.height(5.dp))
-                Box(Modifier.width(18.dp * bar.value).height(2.dp).clip(RoundedCornerShape(2.dp)).background(c.accent))
+                if (tab == Tab.VAULT && washCount > 0) {
+                    Box(Modifier.align(Alignment.TopCenter).padding(top = 12.dp, start = 22.dp).size(6.dp).clip(CircleShape).background(c.wash))
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun MonoDockItem(tab: Tab, active: Boolean) {
+    val c = Cap0.colors
+    val bg by animateColorAsState(if (active) c.accent else Color.Transparent, label = "mdbg")
+    val fg by animateColorAsState(if (active) c.accentInk else c.muted, label = "mdfg")
+    Row(
+        Modifier.height(44.dp).clip(RoundedCornerShape(22.dp)).background(bg).padding(horizontal = if (active) 14.dp else 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        GlyphIcon(tab.glyph(), fg, size = 20.dp)
+        AnimatedVisibility(active, enter = expandHorizontally() + fadeIn(), exit = shrinkHorizontally() + fadeOut()) {
+            Text(tab.title(), color = fg, style = Cap0.type.bodyStrong.copy(fontSize = 13.sp), maxLines = 1, modifier = Modifier.padding(start = 8.dp))
+        }
+    }
+}
+
+@Composable
+private fun GlassDockItem(tab: Tab, active: Boolean) {
+    val c = Cap0.colors
+    val fg by animateColorAsState(if (active) c.accent else c.muted, label = "gdfg")
+    val pill by animateFloatAsState(if (active) 1f else 0f, com.cap0.studio.ui.theme.Motion.bouncy, label = "gdpill")
+    val glow = rememberInfiniteTransition(label = "glow")
+    val g by glow.animateFloat(0.10f, 0.26f, infiniteRepeatable(tween(1300), RepeatMode.Reverse), label = "g")
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.width(42.dp).height(28.dp), contentAlignment = Alignment.Center) {
+            Box(
+                Modifier.fillMaxSize()
+                    .graphicsLayer { scaleX = 0.6f + 0.4f * pill; scaleY = 0.6f + 0.4f * pill; alpha = pill }
+                    .clip(RoundedCornerShape(14.dp)).background(c.accent.copy(alpha = g)),
+            )
+            GlyphIcon(tab.glyph(), fg, size = 20.dp)
+        }
+        AnimatedVisibility(active, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+            Text(tab.title(), color = fg, style = Cap0.type.label.copy(fontSize = 10.sp), maxLines = 1, modifier = Modifier.padding(top = 2.dp))
+        }
+    }
+}
+
+@Composable
+private fun AtelierDockItem(tab: Tab, active: Boolean) {
+    val c = Cap0.colors
+    val fg by animateColorAsState(if (active) c.text else c.muted, label = "adfg")
+    val dot by animateFloatAsState(if (active) 1f else 0f, com.cap0.studio.ui.theme.Motion.bouncy, label = "addot")
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(6.dp * dot).clip(CircleShape).background(c.accent))
+        if (dot > 0.05f) Spacer(Modifier.width(5.dp * dot))
+        Text(tab.title(), color = fg, style = Cap0.type.label.copy(fontSize = 13.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal), maxLines = 1)
     }
 }
 
@@ -199,7 +277,7 @@ fun BootOverlay(visible: Boolean, status: String) {
                     Text(status, color = c.muted, style = Cap0.type.monoSmall)
                 }
             }
-            Text("DIGITAL TWIN WARDROBE // v0.1.0", color = c.faint, style = Cap0.type.monoSmall,
+            Text("DIGITAL TWIN WARDROBE // v${com.cap0.studio.BuildConfig.VERSION_NAME}", color = c.muted, style = Cap0.type.monoSmall,
                 modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 28.dp))
         }
     }

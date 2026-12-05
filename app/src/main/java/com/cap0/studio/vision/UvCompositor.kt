@@ -207,7 +207,7 @@ object ProceduralFabric {
         }
         val cx = s / 2f
         when (g.category) {
-            Category.TEE, Category.KNIT, Category.HOODIE -> {
+            Category.TEE, Category.KNIT, Category.HOODIE, Category.CREWNECK -> {
                 // rib neckline + hem
                 val rib = paint(ColorMath.shade(p, -0.12f), 255)
                 c.drawRect(cx - 60f, 0f, cx + 60f, 9f, rib)

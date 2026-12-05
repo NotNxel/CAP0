@@ -82,12 +82,10 @@ fun OutsmartScreen(app: AppViewModel, vm: OutsmartViewModel) {
     val garments by app.garments.collectAsStateWithLifecycle()
     val external by app.outsmartPrompt.collectAsStateWithLifecycle()
     val panelReq by app.panelRequest.collectAsStateWithLifecycle()
-    var showSettings by remember { mutableStateOf(false) }
 
     LaunchedEffect(external) { external?.let { vm.prompt.value = it; vm.generate(it); app.outsmartPrompt.value = null } }
     LaunchedEffect(panelReq) {
         if (panelReq == "generate") { vm.generate("Late-night dinner, 18°C"); app.panelRequest.value = null }
-        if (panelReq == "settings") { showSettings = true; app.panelRequest.value = null }
     }
     val clean = garments.count { it.isOwned && it.isWearable }
     val excluded = garments.count { it.isOwned && (it.inWash) }
@@ -105,7 +103,7 @@ fun OutsmartScreen(app: AppViewModel, vm: OutsmartViewModel) {
                     Spacer(Modifier.width(6.dp))
                     Text("OUTSMART", color = c.text, style = Cap0.type.display)
                     Spacer(Modifier.weight(1f))
-                    GlyphButton(Glyph.SETTINGS, size = 40.dp) { showSettings = true }
+                    GlyphButton(Glyph.SETTINGS, size = 40.dp) { app.panelRequest.value = "settings" }
                 }
                 Spacer(Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -150,7 +148,6 @@ fun OutsmartScreen(app: AppViewModel, vm: OutsmartViewModel) {
             }
         }
     }
-    if (showSettings) SettingsSheet(app, vm) { showSettings = false }
 }
 
 @Composable
@@ -228,52 +225,3 @@ fun CritiqueCard(s: OutfitSuggestion, onLoad: () -> Unit, onSave: () -> Unit) {
         }
     }
 }
-
-@Composable
-fun SettingsSheet(app: AppViewModel, vm: OutsmartViewModel, onDismiss: () -> Unit) {
-    val c = Cap0.colors
-    val settings by app.settings.collectAsStateWithLifecycle()
-    var key by remember { mutableStateOf(settings.geminiKey) }
-    var model by remember { mutableStateOf(settings.geminiModel) }
-    val storage = remember { app.c.images.storageBytes() }
-    Cap0Sheet(onDismiss) {
-        Text("SETTINGS", color = c.text, style = Cap0.type.title)
-        Spacer(Modifier.height(14.dp))
-        MonoText("GEMINI API KEY // AI STUDIO", color = c.accent)
-        Spacer(Modifier.height(6.dp))
-        Cap0TextField(key, { key = it.trim() }, if (BuildConfig.GEMINI_API_KEY.isNotBlank()) "USING BUILD KEY — PASTE TO OVERRIDE" else "AIza…", mono = true, password = true, leading = Glyph.BOLT)
-        Spacer(Modifier.height(8.dp))
-        Cap0TextField(model, { model = it.trim() }, "MODEL (gemini-2.5-flash)", mono = true)
-        Spacer(Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HardwareButton("SAVE KEY", glyph = Glyph.CHECK, modifier = Modifier.weight(1f)) {
-                app.launch { app.c.settings.setGemini(key, model) }
-                onDismiss()
-            }
-            HardwareButton("TEST", glyph = Glyph.BOLT, primary = false, enabled = key.isNotBlank() || BuildConfig.GEMINI_API_KEY.isNotBlank()) {
-                vm.testKey(key.ifBlank { BuildConfig.GEMINI_API_KEY }, model)
-            }
-        }
-        Spacer(Modifier.height(6.dp))
-        MonoText("KEY STAYS ON THIS DEVICE (DATASTORE). WITHOUT A KEY, OUTSMART RUNS THE OFFLINE ENGINE.", color = c.muted, maxLines = 3)
-        Spacer(Modifier.height(18.dp))
-        MonoText("STUDIO", color = c.accent)
-        Spacer(Modifier.height(6.dp))
-        SegmentedToggle(listOf("OBSIDIAN STUDIO", "ALABASTER ATELIER"), if (settings.darkTheme) 0 else 1, height = 36.dp) {
-            if ((it == 0) != settings.darkTheme) app.toggleTheme()
-        }
-        Spacer(Modifier.height(8.dp))
-        SegmentedToggle(listOf("HAPTICS ON", "HAPTICS OFF"), if (settings.haptics) 0 else 1, height = 36.dp) {
-            app.launch { app.c.settings.setHaptics(it == 0) }
-        }
-        Spacer(Modifier.height(18.dp))
-        MonoText("DATA", color = c.accent)
-        Spacer(Modifier.height(6.dp))
-        MonoText("LOCAL PNG STORAGE // ${storage / 1024} KB", color = c.text)
-        Spacer(Modifier.height(8.dp))
-        Pill("RESET DEMO CLOSET", glyph = Glyph.RESTORE, tone = PillTone.OUTLINE) { app.resetDemo(); onDismiss() }
-        Spacer(Modifier.height(18.dp))
-        MonoText("CAP0 v${BuildConfig.VERSION_NAME} // FILAMENT PBR · ML KIT · GEMINI", color = c.muted)
-    }
-}
-

@@ -128,7 +128,7 @@ fun Pill(
         when (effTone) {
             PillTone.GLASS, PillTone.OUTLINE -> c.text
             PillTone.SOLID -> c.pillInk
-            PillTone.ACCENT -> Color.White
+            PillTone.ACCENT -> c.accentInk
             PillTone.WASH -> c.wash
             PillTone.HIGHLIGHT -> c.highlightInk
         }, Motion.springSpec(), label = "pillFg",
@@ -175,10 +175,10 @@ fun SegmentedToggle(options: List<String>, selected: Int, modifier: Modifier = M
     BoxWithConstraints(modifier.height(height).glass(RoundedCornerShape(50)).padding(3.dp)) {
         val segW = maxWidth / options.size
         val x by androidx.compose.animation.core.animateDpAsState(segW * selected, spring(dampingRatio = Motion.DAMPING, stiffness = Motion.STIFFNESS), label = "seg")
-        Box(Modifier.offset(x = x).width(segW).fillMaxHeight().clip(RoundedCornerShape(50)).background(c.pill))
+        Box(Modifier.offset(x = x).width(segW).fillMaxHeight().clip(RoundedCornerShape(50)).background(c.accent))
         Row(Modifier.fillMaxWidth().fillMaxHeight()) {
             options.forEachIndexed { i, label ->
-                val fg by animateColorAsState(if (i == selected) c.pillInk else c.muted, Motion.springSpec(), label = "segfg")
+                val fg by animateColorAsState(if (i == selected) c.accentInk else c.muted, Motion.springSpec(), label = "segfg")
                 Box(
                     Modifier.width(segW).fillMaxHeight().clip(RoundedCornerShape(50))
                         .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
@@ -202,11 +202,12 @@ fun HardwareButton(
     onClick: () -> Unit,
 ) {
     val c = Cap0.colors
-    val shape = RoundedCornerShape(16.dp)
-    val bg = if (primary) c.accent else c.pill
-    val fg = if (primary) Color.White else c.pillInk
+    val shape = RoundedCornerShape(c.corner * 0.85f)
+    val bg = if (primary) c.accent else c.faint.copy(alpha = 0.45f)
+    val fg = if (primary) c.accentInk else c.text
     Row(
         modifier.height(height).clip(shape).background(if (enabled) bg else c.faint)
+            .then(if (primary) Modifier else Modifier.border(1.dp, c.glassBorder, shape))
             .tactile(enabled = enabled, onClick = onClick).padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,

@@ -14,7 +14,29 @@ import com.cap0.studio.data.model.Silhouette
 object SeedData {
     private const val DAY = 24L * 60 * 60 * 1000
 
+    /** v0.1.1: crewneck pullovers (oversized, no hood). Returns the id of the ash crew. */
+    suspend fun seedCrewnecks(db: Cap0Database): Long {
+        val now = System.currentTimeMillis()
+        fun crew(name: String, brand: String, hex: String, pattern: FabricPattern, wears: Int, lastDays: Int) = GarmentEntity(
+            name = name, brand = brand, category = Category.CREWNECK, source = ItemSource.OWNED, status = GarmentStatus.READY,
+            primaryHex = hex, pattern = pattern, silhouette = Silhouette.RELAXED, wearCount = wears, wearsSinceLastWash = 1,
+            lastWornAt = now - lastDays * DAY, createdAt = now - 40 * DAY, isSample = true,
+        )
+        val ash = db.garments().insert(crew("Ash Oversized Crewneck", "CAP0 Essentials", "#8F8D89", FabricPattern.MELANGE, 9, 3))
+        db.garments().insert(crew("Washed Olive Crewneck", "Snitch", "#5D6A4C", FabricPattern.SOLID, 4, 12))
+        db.garments().insert(crew("Bone Brushed Crewneck", "Uniqlo U", "#E7E1D4", FabricPattern.SOLID, 2, 20))
+        db.garments().insert(
+            GarmentEntity(
+                name = "Men Lilac Oversized Sweatshirt", brand = "H&M", category = Category.CREWNECK, source = ItemSource.WISHLIST,
+                primaryHex = "#8B86B8", pattern = FabricPattern.SOLID, priceInr = 1499, productUrl = "https://www.myntra.com/sweatshirts",
+                store = "MYNTRA", silhouette = Silhouette.RELAXED, createdAt = now - 2 * DAY, isSample = true,
+            ),
+        )
+        return ash
+    }
+
     suspend fun seed(db: Cap0Database) {
+        seedCrewnecks(db)
         val now = System.currentTimeMillis()
         fun owned(
             name: String, brand: String, cat: Category, hex: String, pattern: FabricPattern = FabricPattern.SOLID,

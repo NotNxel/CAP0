@@ -40,6 +40,7 @@ enum class Category(
     SHIRT("SHIRT", Slot.TOP, CategoryGroup.TOPS, 2, 0.70f, 0.30f, true),
     KNIT("KNIT", Slot.TOP, CategoryGroup.TOPS, 3, 0.60f, 0.65f, true),
     HOODIE("HOODIE", Slot.TOP, CategoryGroup.TOPS, 3, 0.15f, 0.60f, true),
+    CREWNECK("CREWNECK", Slot.TOP, CategoryGroup.TOPS, 3, 0.25f, 0.55f, true),
     JACKET("JACKET", Slot.OUTER, CategoryGroup.OUTERWEAR, 8, 0.50f, 0.70f, true),
     OVERSHIRT("OVERSHIRT", Slot.OUTER, CategoryGroup.OUTERWEAR, 4, 0.45f, 0.45f, true),
     COAT("COAT", Slot.OUTER, CategoryGroup.OUTERWEAR, 10, 0.80f, 0.90f, true),
@@ -68,6 +69,17 @@ enum class Category(
 }
 
 enum class ItemSource { OWNED, WISHLIST }
+
+/** App-wide visual style, switchable in Settings. */
+enum class StyleId(val label: String, val tagline: String, val isDark: Boolean) {
+    MONO("MONO GALLERY", "Black, white and grey. Nothing else.", true),
+    GLASS("LIQUID GLASS", "Frosted panels with a lilac glow.", true),
+    ATELIER("ATELIER", "Warm bone, serif type, walnut finish.", false);
+
+    companion object {
+        fun parse(v: String?) = entries.firstOrNull { it.name.equals(v, ignoreCase = true) } ?: MONO
+    }
+}
 
 enum class GarmentStatus { READY, IN_WASH, RETIRED }
 
@@ -102,7 +114,8 @@ data class BodyProfile(
     val heightCm: Float = 178f,
     val build: Float = 0.5f,
     val shoulders: Float = 0.5f,
-    val skinTone: Int = 2,
+    /** index into [skinTones]; -1 = follow the active theme's mannequin finish */
+    val skinTone: Int = -1,
 ) {
     companion object {
         /** Mannequin finishes rather than "realistic" skin: an atelier palette. */

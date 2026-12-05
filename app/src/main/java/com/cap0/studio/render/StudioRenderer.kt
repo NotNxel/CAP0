@@ -117,7 +117,7 @@ class StudioRenderer(
     private var lastFrame = 0L
     private var fpsFrames = 0
     private var fpsWindow = 0L
-    private var lastTheme = -1f
+    private var lastLook: RenderLook? = null
     private var appliedVersion = -1L
     private var lastTelemetry = 0L
     private var width = 1
@@ -273,6 +273,8 @@ class StudioRenderer(
                 }
             }
             appliedVersion = -1
+            lastLook = null // platform + finish colours need the freshly loaded materials
+            if (!controller.introPlayed) { controller.introPlayed = true; controller.intro() }
             controller.loaded.value = true
             Log.i(TAG, "avatar loaded: ${nodes.size} nodes")
         }
@@ -308,8 +310,8 @@ class StudioRenderer(
             updateProjection()
         }
 
-        val theme = controller.themeDark
-        if (theme != lastTheme) applyTheme(theme)
+        val look = controller.look
+        if (look !== lastLook) applyTheme(look)
         if (controller.postProcessing != lastPost) {
             lastPost = controller.postProcessing
             view.setPostProcessingEnabled(lastPost)
@@ -370,25 +372,21 @@ class StudioRenderer(
         }
     }
 
-    private fun applyTheme(t: Float) {
-        lastTheme = t
+    private fun applyTheme(look: RenderLook) {
+        lastLook = look
         val lm = engine.lightManager
         val si = lm.getInstance(sun)
-        lm.setIntensity(si, lerp(64_000f, 50_000f, t))
-        lm.setColor(si, 1.0f, lerp(0.985f, 0.96f, t), lerp(0.96f, 0.92f, t))
+        lm.setIntensity(si, look.sunIntensity)
+        lm.setColor(si, look.sunRgb[0], look.sunRgb[1], look.sunRgb[2])
         val ri = lm.getInstance(rim)
-        lm.setIntensity(ri, lerp(40_000f, 120_000f, t))
-        lm.setColor(ri, 1.0f, lerp(0.92f, 0.74f, t), lerp(0.88f, 0.62f, t))
-        ibl.setIntensity(lerp(34_000f, 21_000f, t))
-        platformColors(t)
-    }
-
-    private fun platformColors(t: Float) {
-        val base = ColorMath.mix(0xFFE6E5E1.toInt(), 0xFF141418.toInt(), t)
-        val ticks = ColorMath.mix(0xFF6A6A73.toInt(), 0xFF8A8A93.toInt(), t)
-        setFactor("platform_base", base)
-        setFactor("platform_ticks", ticks)
-        setFactor("platform_tick_zero", 0xFFFF3B1D.toInt())
+        lm.setIntensity(ri, look.rimIntensity)
+        lm.setColor(ri, look.rimRgb[0], look.rimRgb[1], look.rimRgb[2])
+        ibl.setIntensity(look.iblIntensity)
+        setFactor("platform_base", look.platformBase)
+        setFactor("platform_ticks", look.platformTicks)
+        setFactor("platform_tick_zero", look.accent)
+        // re-apply the scene so a theme-following mannequin picks up the new finish
+        appliedVersion = -1
     }
 
     private fun materialFor(name: String) = nodes[name]?.let { e ->
@@ -420,7 +418,12 @@ class StudioRenderer(
         val outerClosed = outer != null && spec.fit.zipped
         val cat = g.category
         return when (slot) {
-            Slot.TOP -> buildList {
+            Slot.TOP -> if (cat == Category.CREWNECK) buildList {
+                val over = spec.fit.fitType == FitType.OVERSIZED
+                val v = if (over) "over" else "reg"
+                if (!outerClosed) { add("top_crew_torso_$v"); add("top_crew_hem_$v"); add("top_crew_collar") }
+                if (outer == null) { add("top_crew_sleeve_${v}L"); add("top_crew_sleeve_${v}R") }
+            } else buildList {
                 if (!outerClosed) add(if (spec.fit.tucked) "top_torso_tucked" else "top_torso_untucked")
                 if (outer == null) {
                     if (cat == Category.TEE) { add("top_sleeve_shortL"); add("top_sleeve_shortR") }
@@ -470,7 +473,8 @@ class StudioRenderer(
             if (!want && has) { scene.removeEntity(e); inScene -= name }
         }
         // skin
-        val skin = BodyProfile.skinTones.getOrElse(spec.body.skinTone) { BodyProfile.skinTones[2] }.toInt()
+        val skin = if (spec.body.skinTone < 0) controller.look.finish
+        else BodyProfile.skinTones.getOrElse(spec.body.skinTone) { BodyProfile.skinTones[2] }.toInt()
         for (n in listOf("body_pelvis", "body_torso", "body_head", "body_armL", "body_armR", "body_legL", "body_legR", "body_footL", "body_footR")) setFactor(n, skin)
         // garments
         val needed = HashSet<String>()
@@ -590,6 +594,7 @@ class StudioRenderer(
             var sy = 1f
             when {
                 name == "top_torso_tucked" -> sx = minOf(fitScale(spec.fit), 1f)
+                name.startsWith("top_crew_") -> sx = if (spec.fit.fitType == FitType.SLIM) 0.975f else 1f
                 name.startsWith("top_") -> sx = fitScale(spec.fit)
                 name.startsWith("outer_") || name == "acc_bag_strap_outer" -> sx = fitScale(spec.fit) * (if (spec.fit.fitType == FitType.SLIM) 1.01f else 1f)
                 name == "acc_chain" || name == "acc_pendant" || name == "acc_bag_strap_top" -> sx = topScale

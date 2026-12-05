@@ -30,6 +30,10 @@ class StudioController {
     @Volatile
     var themeDark: Float = 1f
 
+    /** lighting, platform and mannequin finish for the active app theme */
+    @Volatile
+    var look: RenderLook = RenderLook.of(com.cap0.studio.data.model.StyleId.MONO)
+
     var shiftY: Float = 0.097f
         set(v) {
             field = v
@@ -75,6 +79,21 @@ class StudioController {
         while (true) {
             val c = commands.poll() ?: break
             c(now, pose)
+        }
+    }
+
+    /** celebratory turntable spin, e.g. after equipping a piece */
+    fun spin(degPerSec: Float) {
+        commands += { _, _ -> camera.fling(degPerSec) }
+    }
+
+    var introPlayed = false
+
+    /** opening shot: the camera swings in from a low, wide angle to the home pose */
+    fun intro() {
+        commands += { now, _ ->
+            camera.snapTo(OrbitCamera.Pose(-28f, 2f, 9.6f, 0f, 0.86f, 0f))
+            camera.flyTo(OrbitCamera.HOME, now, 1500)
         }
     }
 

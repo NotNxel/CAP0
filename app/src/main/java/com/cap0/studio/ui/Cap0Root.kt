@@ -1,5 +1,7 @@
 package com.cap0.studio.ui
 
+import com.cap0.studio.render.RenderLook
+
 import android.app.Activity
 import android.graphics.Bitmap
 import androidx.compose.animation.AnimatedContent
@@ -73,6 +75,7 @@ fun Cap0Root(vm: AppViewModel) {
     val outsmartVm: OutsmartViewModel = viewModel(factory = viewModelFactory { initializer { OutsmartViewModel(container, vm) } })
 
     var showSave by remember { mutableStateOf(false) }
+    var showSettings by remember { mutableStateOf(false) }
     var showLaundry by remember { mutableStateOf(false) }
     var snapshot by remember { mutableStateOf<Bitmap?>(null) }
     var bootTimeout by remember { mutableStateOf(false) }
@@ -86,6 +89,7 @@ fun Cap0Root(vm: AppViewModel) {
     val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
     LaunchedEffect(panelReq) {
         when (panelReq) {
+            "settings" -> { showSettings = true; vm.panelRequest.value = null }
             "nohaze" -> { noHaze = true; vm.panelRequest.value = null }
             "nopost" -> { controller.postProcessing = false; vm.panelRequest.value = null }
             "opaque" -> { controller.opaqueMode.value = true; vm.panelRequest.value = null }
@@ -104,12 +108,13 @@ fun Cap0Root(vm: AppViewModel) {
     LaunchedEffect(auto) { controller.setAutoRotate(auto) }
     LaunchedEffect(Unit) { vm.equipEvents.collect { controller.pulse(it) } }
     LaunchedEffect(Unit) { vm.cameraEvents.collect { controller.preset(it.preset, it.focus, it.azimuth) } }
+    LaunchedEffect(Unit) { vm.spinEvents.collect { controller.spin(it) } }
 
-    Cap0Theme(dark = settings.darkTheme, hapticsEnabled = settings.haptics) {
+    Cap0Theme(style = settings.style, hapticsEnabled = settings.haptics) {
         val c = Cap0.colors
         val h = Cap0.haptics
         val themeT = themeProgress(settings.darkTheme)
-        SideEffect { controller.themeDark = themeT }
+        SideEffect { controller.themeDark = themeT; controller.look = RenderLook.of(settings.style) }
         val view = LocalView.current
         SideEffect {
             (view.context as? Activity)?.window?.let { w ->
@@ -162,5 +167,6 @@ fun Cap0Root(vm: AppViewModel) {
         }
         if (showSave) SaveFitSheet(vm, snapshot, controller.camera.current.azimuth) { showSave = false }
         if (showLaundry) LaundrySheet(vm) { showLaundry = false }
+        if (showSettings) SettingsSheet(vm, outsmartVm) { showSettings = false }
     }
 }

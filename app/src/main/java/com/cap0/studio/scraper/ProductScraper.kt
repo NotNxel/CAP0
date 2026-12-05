@@ -320,7 +320,8 @@ class ProductScraper(private val http: OkHttpClient) {
                 has("overshirt", "shacket") -> Category.OVERSHIRT
                 has("jacket", "bomber", "blazer", "gilet", "windcheater") -> Category.JACKET
                 has("coat", "trench", "parka", "overcoat") -> Category.COAT
-                has("sweater", "sweatshirt", "pullover", "cardigan", "knit", "jumper") -> Category.KNIT
+                has("sweatshirt", "crewneck", "crew neck", "pullover") -> Category.CREWNECK
+                has("sweater", "cardigan", "knit", "jumper") -> Category.KNIT
                 has("shorts") -> Category.SHORTS
                 has("cargo") -> Category.CARGOS
                 has("jeans", "denim") -> Category.JEANS

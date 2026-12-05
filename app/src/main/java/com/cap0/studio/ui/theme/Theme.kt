@@ -14,6 +14,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -21,13 +22,17 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cap0.studio.R
+import com.cap0.studio.data.model.StyleId
 
 // ---------------------------------------------------------------------------------------------
-// Color engine: "Obsidian Studio" (dark) / "Alabaster Atelier" (light)
+// Color engine: three switchable looks — Mono Gallery, Liquid Glass, Atelier
 // ---------------------------------------------------------------------------------------------
 @Immutable
 data class Cap0Colors(
@@ -41,6 +46,7 @@ data class Cap0Colors(
     val muted: Color,
     val faint: Color,
     val accent: Color,
+    val accentInk: Color,
     val highlight: Color,
     val highlightInk: Color,
     val wash: Color,
@@ -50,59 +56,116 @@ data class Cap0Colors(
     val danger: Color,
     val shadow: Color,
     val isDark: Boolean,
+    val style: StyleId = StyleId.MONO,
+    /** real backdrop blur behind panels (Liquid Glass only) */
+    val blur: Boolean = false,
+    /** base corner radius of the look */
+    val corner: Dp = 18.dp,
 )
 
-val OrangeIntl = Color(0xFFFF3B1D)
-val Volt = Color(0xFFE2FF00)
-
-val ObsidianStudio = Cap0Colors(
-    canvas = Color(0xFF070708),
-    canvasGlow = Color(0xFF15151A),
-    glass = Color(0xFF121216).copy(alpha = 0.78f),
-    glassStrong = Color(0xFF16161B).copy(alpha = 0.94f),
+val MonoGallery = Cap0Colors(
+    canvas = Color(0xFF0A0A0B),
+    canvasGlow = Color(0xFF1D1D20),
+    glass = Color(0xFF141415).copy(alpha = 0.94f),
+    glassStrong = Color(0xFF161617).copy(alpha = 0.98f),
     glassBorder = Color.White.copy(alpha = 0.08f),
-    specular = Color.White.copy(alpha = 0.14f),
-    text = Color(0xFFF4F4F6),
-    muted = Color(0xFF8A8A93),
-    faint = Color(0xFF3A3A42),
-    accent = OrangeIntl,
-    highlight = Volt,
-    highlightInk = Color(0xFF0C0C0E),
-    wash = Color(0xFF00D4FF),
-    pill = Color(0xFFF4F4F6),
-    pillInk = Color(0xFF0C0C0E),
-    success = Color(0xFF3DDC97),
-    danger = Color(0xFFFF4D4D),
+    specular = Color.Transparent,
+    text = Color(0xFFF2F1EE),
+    muted = Color(0xFF8A8985),
+    faint = Color(0xFF2C2C2E),
+    accent = Color(0xFFF2F1EE),
+    accentInk = Color(0xFF0A0A0B),
+    highlight = Color(0xFFF2F1EE),
+    highlightInk = Color(0xFF0A0A0B),
+    wash = Color(0xFFA9C1D9),
+    pill = Color(0xFFF2F1EE),
+    pillInk = Color(0xFF0A0A0B),
+    success = Color(0xFF8AD9AE),
+    danger = Color(0xFFFF7070),
     shadow = Color.Black.copy(alpha = 0.5f),
     isDark = true,
+    style = StyleId.MONO,
+    blur = false,
+    corner = 18.dp,
 )
 
-val AlabasterAtelier = Cap0Colors(
-    canvas = Color(0xFFF3F3F1),
+val LiquidGlass = Cap0Colors(
+    canvas = Color(0xFF0B0D14),
+    canvasGlow = Color(0xFF2A2652),
+    glass = Color(0xFF1A1D2B).copy(alpha = 0.55f),
+    glassStrong = Color(0xFF171A26).copy(alpha = 0.86f),
+    glassBorder = Color.White.copy(alpha = 0.13f),
+    specular = Color.White.copy(alpha = 0.18f),
+    text = Color(0xFFEEF0F7),
+    muted = Color(0xFF9097AB),
+    faint = Color(0xFF2E3245),
+    accent = Color(0xFFB9B4FF),
+    accentInk = Color(0xFF0B0D14),
+    highlight = Color(0xFFB9B4FF),
+    highlightInk = Color(0xFF0B0D14),
+    wash = Color(0xFF8FD3FF),
+    pill = Color(0xFFEEF0F7),
+    pillInk = Color(0xFF0B0D14),
+    success = Color(0xFF7BE0B5),
+    danger = Color(0xFFFF7A8A),
+    shadow = Color.Black.copy(alpha = 0.55f),
+    isDark = true,
+    style = StyleId.GLASS,
+    blur = true,
+    corner = 24.dp,
+)
+
+val Atelier = Cap0Colors(
+    canvas = Color(0xFFECE7DF),
     canvasGlow = Color(0xFFFFFFFF),
-    glass = Color.White.copy(alpha = 0.82f),
-    glassStrong = Color.White.copy(alpha = 0.95f),
-    glassBorder = Color(0xFF0C0C0E).copy(alpha = 0.10f),
-    specular = Color.White.copy(alpha = 0.9f),
-    text = Color(0xFF0C0C0E),
-    muted = Color(0xFF64646E),
-    faint = Color(0xFFD6D6D2),
-    accent = OrangeIntl,
-    highlight = Color(0xFF0C0C0E),
-    highlightInk = Color(0xFFF4F4F6),
-    wash = Color(0xFF0077B6),
-    pill = Color(0xFF0C0C0E),
-    pillInk = Color(0xFFF4F4F6),
-    success = Color(0xFF0E9F6E),
-    danger = Color(0xFFD92D20),
-    shadow = Color(0xFF0C0C0E).copy(alpha = 0.10f),
+    glass = Color(0xFFF8F5EF).copy(alpha = 0.95f),
+    glassStrong = Color(0xFFF8F5EF).copy(alpha = 0.99f),
+    glassBorder = Color(0xFF1A1916).copy(alpha = 0.09f),
+    specular = Color.Transparent,
+    text = Color(0xFF1A1916),
+    muted = Color(0xFF6B655C),
+    faint = Color(0xFFD9D2C6),
+    accent = Color(0xFF3F4F36),
+    accentInk = Color(0xFFF8F5EF),
+    highlight = Color(0xFF1A1916),
+    highlightInk = Color(0xFFF8F5EF),
+    wash = Color(0xFF3D6A8A),
+    pill = Color(0xFF1A1916),
+    pillInk = Color(0xFFF8F5EF),
+    success = Color(0xFF3F7A52),
+    danger = Color(0xFFB3261E),
+    shadow = Color(0xFF3C3223).copy(alpha = 0.14f),
     isDark = false,
+    style = StyleId.ATELIER,
+    blur = false,
+    corner = 14.dp,
 )
 
+fun paletteFor(style: StyleId) = when (style) {
+    StyleId.MONO -> MonoGallery
+    StyleId.GLASS -> LiquidGlass
+    StyleId.ATELIER -> Atelier
+}
+
 // ---------------------------------------------------------------------------------------------
-// Typography: Syne (display), Plus Jakarta Sans (UI), JetBrains Mono (telemetry)
+// Typography per look
 // ---------------------------------------------------------------------------------------------
-val Syne = FontFamily(Font(R.font.syne_bold, FontWeight.Bold), Font(R.font.syne_extrabold, FontWeight.ExtraBold))
+val InterTight = FontFamily(
+    Font(R.font.intertight_regular, FontWeight.Normal),
+    Font(R.font.intertight_medium, FontWeight.Medium),
+    Font(R.font.intertight_semibold, FontWeight.SemiBold),
+    Font(R.font.intertight_extrabold, FontWeight.ExtraBold),
+)
+val SpaceGrotesk = FontFamily(
+    Font(R.font.spacegrotesk_regular, FontWeight.Normal),
+    Font(R.font.spacegrotesk_medium, FontWeight.Medium),
+    Font(R.font.spacegrotesk_semibold, FontWeight.SemiBold),
+    Font(R.font.spacegrotesk_bold, FontWeight.Bold),
+)
+val InstrumentSerif = FontFamily(
+    Font(R.font.instrumentserif_regular, FontWeight.Normal),
+    Font(R.font.instrumentserif_italic, FontWeight.Normal, FontStyle.Italic),
+)
 val Jakarta = FontFamily(
     Font(R.font.jakarta_regular, FontWeight.Normal),
     Font(R.font.jakarta_medium, FontWeight.Medium),
@@ -117,18 +180,59 @@ val JetMono = FontFamily(
 
 @Immutable
 data class Cap0Type(
-    val hero: TextStyle = TextStyle(fontFamily = Syne, fontWeight = FontWeight.ExtraBold, fontSize = 34.sp, letterSpacing = (-1.5).sp, lineHeight = 34.sp),
-    val display: TextStyle = TextStyle(fontFamily = Syne, fontWeight = FontWeight.ExtraBold, fontSize = 26.sp, letterSpacing = (-1.2).sp, lineHeight = 28.sp),
-    val title: TextStyle = TextStyle(fontFamily = Syne, fontWeight = FontWeight.Bold, fontSize = 19.sp, letterSpacing = (-0.6).sp, lineHeight = 22.sp),
-    val body: TextStyle = TextStyle(fontFamily = Jakarta, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp),
-    val bodyStrong: TextStyle = TextStyle(fontFamily = Jakarta, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 19.sp),
-    val label: TextStyle = TextStyle(fontFamily = Jakarta, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, letterSpacing = 0.4.sp),
-    val caption: TextStyle = TextStyle(fontFamily = Jakarta, fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 15.sp),
-    val mono: TextStyle = TextStyle(fontFamily = JetMono, fontWeight = FontWeight.Medium, fontSize = 12.sp, letterSpacing = 0.2.sp),
-    val monoSmall: TextStyle = TextStyle(fontFamily = JetMono, fontWeight = FontWeight.Medium, fontSize = 10.sp, letterSpacing = 0.6.sp),
-    val monoLarge: TextStyle = TextStyle(fontFamily = JetMono, fontWeight = FontWeight.Bold, fontSize = 22.sp, letterSpacing = (-0.5).sp),
-    val monoHuge: TextStyle = TextStyle(fontFamily = JetMono, fontWeight = FontWeight.Bold, fontSize = 40.sp, letterSpacing = (-1.5).sp),
+    val hero: TextStyle,
+    val display: TextStyle,
+    val title: TextStyle,
+    val body: TextStyle,
+    val bodyStrong: TextStyle,
+    val label: TextStyle,
+    val caption: TextStyle,
+    val mono: TextStyle,
+    val monoSmall: TextStyle,
+    val monoLarge: TextStyle,
+    val monoHuge: TextStyle,
+    /** big italic/serif-capable headline used by screen titles */
+    val headline: TextStyle,
 )
+
+private fun sansType(display: FontFamily, ui: FontFamily, mono: FontFamily, heavy: FontWeight) = Cap0Type(
+    hero = TextStyle(fontFamily = display, fontWeight = heavy, fontSize = 32.sp, letterSpacing = (-1.0).sp, lineHeight = 34.sp),
+    display = TextStyle(fontFamily = display, fontWeight = heavy, fontSize = 25.sp, letterSpacing = (-0.7).sp, lineHeight = 28.sp),
+    title = TextStyle(fontFamily = display, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, letterSpacing = (-0.3).sp, lineHeight = 22.sp),
+    body = TextStyle(fontFamily = ui, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp),
+    bodyStrong = TextStyle(fontFamily = ui, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 19.sp),
+    label = TextStyle(fontFamily = ui, fontWeight = FontWeight.Medium, fontSize = 12.sp, letterSpacing = 0.2.sp),
+    caption = TextStyle(fontFamily = ui, fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 15.sp),
+    mono = TextStyle(fontFamily = mono, fontWeight = FontWeight.Medium, fontSize = 12.sp, letterSpacing = 0.4.sp),
+    monoSmall = TextStyle(fontFamily = mono, fontWeight = FontWeight.Medium, fontSize = 10.sp, letterSpacing = 1.0.sp),
+    monoLarge = TextStyle(fontFamily = mono, fontWeight = FontWeight.Bold, fontSize = 22.sp, letterSpacing = (-0.5).sp),
+    monoHuge = TextStyle(fontFamily = mono, fontWeight = FontWeight.Bold, fontSize = 40.sp, letterSpacing = (-1.5).sp),
+    headline = TextStyle(fontFamily = display, fontWeight = heavy, fontSize = 30.sp, letterSpacing = (-0.9).sp, lineHeight = 32.sp),
+)
+
+private val AtelierType = Cap0Type(
+    hero = TextStyle(fontFamily = InstrumentSerif, fontWeight = FontWeight.Normal, fontSize = 40.sp, letterSpacing = (-0.4).sp, lineHeight = 40.sp),
+    display = TextStyle(fontFamily = InstrumentSerif, fontWeight = FontWeight.Normal, fontSize = 32.sp, letterSpacing = (-0.3).sp, lineHeight = 33.sp),
+    title = TextStyle(fontFamily = InstrumentSerif, fontWeight = FontWeight.Normal, fontSize = 23.sp, letterSpacing = (-0.1).sp, lineHeight = 26.sp),
+    body = TextStyle(fontFamily = Jakarta, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp),
+    bodyStrong = TextStyle(fontFamily = Jakarta, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 19.sp),
+    label = TextStyle(fontFamily = Jakarta, fontWeight = FontWeight.Medium, fontSize = 12.sp, letterSpacing = 0.1.sp),
+    caption = TextStyle(fontFamily = Jakarta, fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 15.sp),
+    mono = TextStyle(fontFamily = Jakarta, fontWeight = FontWeight.Medium, fontSize = 12.sp, letterSpacing = 0.2.sp),
+    monoSmall = TextStyle(fontFamily = Jakarta, fontWeight = FontWeight.Medium, fontSize = 11.sp, letterSpacing = 0.3.sp),
+    monoLarge = TextStyle(fontFamily = InstrumentSerif, fontWeight = FontWeight.Normal, fontSize = 26.sp, letterSpacing = (-0.2).sp),
+    monoHuge = TextStyle(fontFamily = InstrumentSerif, fontWeight = FontWeight.Normal, fontSize = 46.sp, letterSpacing = (-0.6).sp),
+    headline = TextStyle(fontFamily = InstrumentSerif, fontStyle = FontStyle.Italic, fontWeight = FontWeight.Normal, fontSize = 40.sp, letterSpacing = (-0.3).sp, lineHeight = 40.sp),
+)
+
+private val MonoType = sansType(InterTight, InterTight, JetMono, FontWeight.SemiBold)
+private val GlassType = sansType(SpaceGrotesk, SpaceGrotesk, JetMono, FontWeight.SemiBold)
+
+fun typeFor(style: StyleId) = when (style) {
+    StyleId.MONO -> MonoType
+    StyleId.GLASS -> GlassType
+    StyleId.ATELIER -> AtelierType
+}
 
 // ---------------------------------------------------------------------------------------------
 // Motion
@@ -140,7 +244,8 @@ object Motion {
     val springOffset: FiniteAnimationSpec<IntOffset> = spring(dampingRatio = DAMPING, stiffness = STIFFNESS)
     val springFloat = spring<Float>(dampingRatio = DAMPING, stiffness = STIFFNESS)
     val bouncy = spring<Float>(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow)
-    const val THEME_MS = 400
+    val snappy = spring<Float>(dampingRatio = 0.62f, stiffness = 520f)
+    const val THEME_MS = 520
 }
 
 @Stable
@@ -149,8 +254,8 @@ class Haptics(private val enabled: Boolean, private val perform: (HapticFeedback
     fun confirm() { if (enabled) perform(HapticFeedbackType.LongPress) }
 }
 
-val LocalCap0Colors = staticCompositionLocalOf { ObsidianStudio }
-val LocalCap0Type = staticCompositionLocalOf { Cap0Type() }
+val LocalCap0Colors = staticCompositionLocalOf { MonoGallery }
+val LocalCap0Type = staticCompositionLocalOf { MonoType }
 val LocalHaptics = staticCompositionLocalOf { Haptics(false) {} }
 
 object Cap0 {
@@ -166,29 +271,30 @@ private fun animated(c: Color): Color {
 }
 
 @Composable
-fun Cap0Theme(dark: Boolean, hapticsEnabled: Boolean = true, content: @Composable () -> Unit) {
-    val t = if (dark) ObsidianStudio else AlabasterAtelier
+fun Cap0Theme(style: StyleId, hapticsEnabled: Boolean = true, content: @Composable () -> Unit) {
+    val t = paletteFor(style)
     val colors = Cap0Colors(
         canvas = animated(t.canvas), canvasGlow = animated(t.canvasGlow), glass = animated(t.glass),
         glassStrong = animated(t.glassStrong), glassBorder = animated(t.glassBorder), specular = animated(t.specular),
-        text = animated(t.text), muted = animated(t.muted), faint = animated(t.faint), accent = t.accent,
-        highlight = animated(t.highlight), highlightInk = animated(t.highlightInk), wash = animated(t.wash),
-        pill = animated(t.pill), pillInk = animated(t.pillInk), success = animated(t.success), danger = animated(t.danger),
-        shadow = animated(t.shadow), isDark = dark,
+        text = animated(t.text), muted = animated(t.muted), faint = animated(t.faint), accent = animated(t.accent),
+        accentInk = animated(t.accentInk), highlight = animated(t.highlight), highlightInk = animated(t.highlightInk),
+        wash = animated(t.wash), pill = animated(t.pill), pillInk = animated(t.pillInk), success = animated(t.success),
+        danger = animated(t.danger), shadow = animated(t.shadow), isDark = t.isDark, style = style, blur = t.blur, corner = t.corner,
     )
+    val type = remember(style) { typeFor(style) }
     val hapticFeedback = LocalHapticFeedback.current
     val haptics = Haptics(hapticsEnabled) { hapticFeedback.performHapticFeedback(it) }
-    val scheme = if (dark) darkColorScheme(
-        primary = OrangeIntl, background = colors.canvas, surface = colors.glassStrong, onSurface = colors.text, onBackground = colors.text,
+    val scheme = if (t.isDark) darkColorScheme(
+        primary = colors.accent, background = colors.canvas, surface = colors.glassStrong, onSurface = colors.text, onBackground = colors.text,
         surfaceContainerLow = colors.glassStrong,
     ) else lightColorScheme(
-        primary = OrangeIntl, background = colors.canvas, surface = colors.glassStrong, onSurface = colors.text, onBackground = colors.text,
+        primary = colors.accent, background = colors.canvas, surface = colors.glassStrong, onSurface = colors.text, onBackground = colors.text,
         surfaceContainerLow = colors.glassStrong,
     )
     MaterialTheme(colorScheme = scheme) {
         CompositionLocalProvider(
             LocalCap0Colors provides colors,
-            LocalCap0Type provides Cap0Type(),
+            LocalCap0Type provides type,
             LocalHaptics provides haptics,
         ) { content() }
     }

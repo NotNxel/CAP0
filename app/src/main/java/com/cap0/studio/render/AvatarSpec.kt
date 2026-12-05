@@ -24,7 +24,7 @@ object AvatarSpec {
         "eyewear" to floatArrayOf(-0.09316f, 0.09316f, 1.63281f, 1.67917f, -0.00124f, 0.11525f),
         "headwear" to floatArrayOf(-0.09597f, 0.09597f, 1.64300f, 1.77900f, -0.10959f, 0.17596f),
         "neckwear" to floatArrayOf(-0.15159f, 0.15153f, 1.35600f, 1.48220f, -0.09006f, 0.14219f),
-        "outer" to floatArrayOf(-0.39316f, 0.39316f, 0.83500f, 1.50751f, -0.16692f, 0.16996f),
+        "outer" to floatArrayOf(-0.38934f, 0.38934f, 0.83500f, 1.49700f, -0.16692f, 0.16996f),
         "shoe" to floatArrayOf(-0.06300f, 0.06300f, -0.08100f, 0.15000f, -0.09000f, 0.23600f),
         "top" to floatArrayOf(-0.37603f, 0.37603f, 0.86800f, 1.49700f, -0.14292f, 0.14400f),
         "waistwear" to floatArrayOf(-0.16295f, 0.16295f, 1.03400f, 1.06800f, -0.12060f, 0.12906f),

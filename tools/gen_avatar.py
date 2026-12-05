@@ -689,7 +689,7 @@ v, i = column(outer_fn, 0.835, 1.540, n_seg=56, t0=gap, t1=TAU - gap, closed=Fal
 add("outer_torso_open", "torso", to_local("torso", v), i, "outer", fabric(rough=0.74))
 
 for side, part in (("L", "armL"), ("R", "armR")):
-    v, i = sleeve(ARM_KEYS, 0.074, -0.540, 0.026, flare=0.006, cuff=(-0.50, -0.540, 0.003))
+    v, i = sleeve(ARM_KEYS, 0.058, -0.540, 0.022, flare=0.006, cuff=(-0.50, -0.540, 0.003))
     if side == "R":
         v, i = mirror_x(v, i)
     add("outer_sleeve" + side, part, v, i, "outer", fabric(rough=0.74))

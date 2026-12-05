@@ -120,7 +120,7 @@ fun Cap0Root(vm: AppViewModel) {
             }
         }
         val haze = rememberHazeState()
-        CompositionLocalProvider(LocalHazeState provides haze) {
+        CompositionLocalProvider(LocalHazeState provides (if (noHaze) null else haze)) {
             Box(Modifier.fillMaxSize().background(c.canvas)) {
                 Box(Modifier.fillMaxSize().then(if (noHaze) Modifier else Modifier.hazeSource(haze))) {
                     StudioBackdrop()

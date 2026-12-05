@@ -44,7 +44,13 @@ fun Modifier.glass(
     val blurred = if (haze != null) {
         base.clip(shape).hazeEffect(
             state = haze,
-            style = HazeStyle(backgroundColor = colors.canvas, tint = HazeTint(tint), blurRadius = blur, noiseFactor = 0.06f),
+            style = HazeStyle(
+                backgroundColor = colors.canvas,
+                tint = HazeTint(tint),
+                blurRadius = blur,
+                noiseFactor = 0.06f,
+                fallbackTint = HazeTint(colors.glassStrong),
+            ),
         )
     } else {
         base.clip(shape).background(tint)

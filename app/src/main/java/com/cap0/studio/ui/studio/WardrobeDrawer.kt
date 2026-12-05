@@ -127,7 +127,7 @@ fun WardrobeDrawer(
                 .fillMaxWidth()
                 .height(with(density) { (fullPx - offset.value).toDp() })
                 .padding(horizontal = 8.dp)
-                .glass(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp, bottomStart = 8.dp, bottomEnd = 8.dp), strong = false),
+                .glass(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp, bottomStart = 8.dp, bottomEnd = 8.dp), strong = expanded),
         ) {
             // ------------------------------------------------ handle + layer stack (drag region)
             Column(

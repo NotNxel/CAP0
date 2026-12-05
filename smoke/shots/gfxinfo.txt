@@ -1,29 +1,29 @@
 Applications Graphics Acceleration Info:
-Uptime: 202659 Realtime: 202659
+Uptime: 251550 Realtime: 251550
 
-** Graphics info for pid 4087 [com.cap0.studio] **
+** Graphics info for pid 4158 [com.cap0.studio] **
 
-Stats since: 46890039561ns
-Total frames rendered: 174
-Janky frames: 171 (98.28%)
-Janky frames (legacy): 170 (97.70%)
-50th percentile: 500ms
-90th percentile: 4950ms
-95th percentile: 4950ms
+Stats since: 53505782475ns
+Total frames rendered: 466
+Janky frames: 465 (99.79%)
+Janky frames (legacy): 466 (100.00%)
+50th percentile: 400ms
+90th percentile: 2650ms
+95th percentile: 4400ms
 99th percentile: 4950ms
-Number Missed Vsync: 150
-Number High input latency: 3
-Number Slow UI thread: 150
-Number Slow bitmap uploads: 9
-Number Slow issue draw commands: 171
-Number Frame deadline missed: 171
-Number Frame deadline missed (legacy): 170
-HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=1 69ms=0 73ms=2 77ms=0 81ms=0 85ms=0 89ms=0 93ms=1 97ms=0 101ms=0 105ms=1 109ms=0 113ms=0 117ms=0 121ms=0 125ms=1 129ms=0 133ms=0 150ms=5 200ms=6 250ms=12 300ms=17 350ms=13 400ms=9 450ms=11 500ms=13 550ms=10 600ms=8 650ms=5 700ms=7 750ms=0 800ms=0 850ms=5 900ms=4 950ms=1 1000ms=1 1050ms=0 1100ms=0 1150ms=0 1200ms=1 1250ms=2 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=1 1600ms=0 1650ms=0 1700ms=0 1750ms=1 1800ms=1 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=1 2100ms=1 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=1 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=1 2950ms=0 3000ms=0 3050ms=0 3100ms=1 3150ms=0 3200ms=1 3250ms=2 3300ms=2 3350ms=1 3400ms=2 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=1 3750ms=0 3800ms=0 3850ms=1 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=1 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=19
+Number Missed Vsync: 452
+Number High input latency: 1
+Number Slow UI thread: 376
+Number Slow bitmap uploads: 43
+Number Slow issue draw commands: 465
+Number Frame deadline missed: 465
+Number Frame deadline missed (legacy): 466
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=6 200ms=30 250ms=67 300ms=60 350ms=56 400ms=53 450ms=36 500ms=22 550ms=14 600ms=12 650ms=8 700ms=9 750ms=4 800ms=3 850ms=0 900ms=1 950ms=1 1000ms=1 1050ms=2 1100ms=4 1150ms=0 1200ms=1 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=1 1600ms=0 1650ms=0 1700ms=0 1750ms=1 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=2 2050ms=1 2100ms=1 2150ms=3 2200ms=0 2250ms=2 2300ms=4 2350ms=0 2400ms=2 2450ms=0 2500ms=5 2550ms=3 2600ms=2 2650ms=3 2700ms=1 2750ms=2 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=1 3050ms=1 3100ms=0 3150ms=1 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=1 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=1 3750ms=0 3800ms=1 3850ms=0 3900ms=1 3950ms=0 4000ms=1 4050ms=0 4100ms=0 4150ms=2 4200ms=3 4250ms=3 4300ms=1 4350ms=2 4400ms=3 4450ms=1 4500ms=1 4550ms=0 4600ms=0 4650ms=0 4700ms=1 4750ms=1 4800ms=1 4850ms=0 4900ms=1 4950ms=15
 50th gpu percentile: 4950ms
 90th gpu percentile: 4950ms
 95th gpu percentile: 4950ms
 99th gpu percentile: 4950ms
-GPU HISTOGRAM: 1ms=1 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=1 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=172
+GPU HISTOGRAM: 1ms=0 2ms=0 3ms=0 4ms=0 5ms=1 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=2 25ms=0 4950ms=463
 
 Pipeline=Skia (OpenGL)
 Memory policy:
@@ -33,35 +33,35 @@ Memory policy:
   GPU Context timeout: 10
 Contexts: 1 (stopped = 0)
 CPU Caches:
-  Glyph Cache: 666.99 KB (1 entry)
-  Glyph Count: 75 
+  Glyph Cache: 1014.66 KB (1 entry)
+  Glyph Count: 144 
 Total CPU memory usage:
-  683000 bytes, 666.99 KB (0.00 bytes is purgeable)
+  1039013 bytes, 1014.66 KB (0.00 bytes is purgeable)
 GPU Caches:
   SW Path Mask:
-    Texture: 406.71 KB (1 entry)
+    Texture: 339.94 KB (1 entry)
   Other:
-    Other: 40.20 KB (1 entry)
-    Buffer Object: 52.44 KB (9 entries)
-    StencilAttachment: 7.79 MB (7 entries)
+    Other: 36.00 KB (1 entry)
+    Buffer Object: 2.94 KB (6 entries)
+    StencilAttachment: 8.20 MB (9 entries)
   Image:
-    Texture: 7.90 KB (2 entries)
+    Texture: 15.75 KB (3 entries)
   Scratch:
-    RenderTarget: 39.77 MB (12 entries)
-    Texture: 24.49 MB (64 entries)
-    Buffer Object: 334.00 KB (9 entries)
+    RenderTarget: 13.88 MB (12 entries)
+    Buffer Object: 238.00 KB (7 entries)
+    Texture: 3.09 MB (8 entries)
 Layer Info:
     GlLayer size 1080x2220
   Layers Total         9365.62 KB (numLayers = 1)
 Total GPU memory usage:
-  76411472 bytes, 72.87 MB (62.97 MB is purgeable)
+  27042336 bytes, 25.79 MB (15.98 MB is purgeable)
 
 Profile data in ms:
 
-	com.cap0.studio/com.cap0.studio.MainActivity/android.view.ViewRootImpl@b1ad783 (visibility=0)
+	com.cap0.studio/com.cap0.studio.MainActivity/android.view.ViewRootImpl@b150927 (visibility=0)
 View hierarchy:
 
-  com.cap0.studio/com.cap0.studio.MainActivity/android.view.ViewRootImpl@b1ad783
+  com.cap0.studio/com.cap0.studio.MainActivity/android.view.ViewRootImpl@b150927
   9 views, 14.52 kB of render nodes
 
 

@@ -32,10 +32,10 @@ data class RenderLook(
             rimIntensity = 135_000f, rimRgb = floatArrayOf(0.73f, 0.71f, 1f), iblIntensity = 21_000f,
         )
         private val ATELIER = RenderLook(
-            StyleId.ATELIER, finish = 0xFFB08A66.toInt(), previewTop = 0xFFD8CEBD.toInt(), accent = 0xFF3F4F36.toInt(),
+            StyleId.ATELIER, finish = 0xFFA48B74.toInt(), previewTop = 0xFFD8CEBD.toInt(), accent = 0xFF3F4F36.toInt(),
             platformBase = 0xFFE4DDD1.toInt(), platformTicks = 0xFFB5AB9B.toInt(),
-            sunIntensity = 66_000f, sunRgb = floatArrayOf(1f, 0.97f, 0.92f),
-            rimIntensity = 42_000f, rimRgb = floatArrayOf(1f, 0.95f, 0.88f), iblIntensity = 34_000f,
+            sunIntensity = 64_000f, sunRgb = floatArrayOf(1f, 0.985f, 0.965f),
+            rimIntensity = 42_000f, rimRgb = floatArrayOf(1f, 0.97f, 0.94f), iblIntensity = 34_000f,
         )
 
         fun of(style: StyleId) = when (style) {

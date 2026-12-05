@@ -103,7 +103,7 @@ fun OutsmartScreen(app: AppViewModel, vm: OutsmartViewModel) {
                     Spacer(Modifier.width(6.dp))
                     Text("OUTSMART", color = c.text, style = Cap0.type.display)
                     Spacer(Modifier.weight(1f))
-                    GlyphButton(Glyph.SETTINGS, size = 40.dp) { app.panelRequest.value = "settings" }
+                    GlyphButton(Glyph.SETTINGS, size = 40.dp) { app.settingsOpen.value = true }
                 }
                 Spacer(Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {

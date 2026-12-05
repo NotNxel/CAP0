@@ -74,30 +74,28 @@ sleep 3
 shot 08b_laundry
 
 go --ei cap0.tab 0 --es cap0.open settings
-sleep 4
+sleep 9
 shot 09_settings
-alive && adb shell input keyevent 4; sleep 2
 
 go --ei cap0.tab 0 --es cap0.theme glass
-sleep 7
+sleep 10
 shot 10_studio_glass
 
 go --ei cap0.tab 2 --es cap0.theme glass
-sleep 3
+sleep 6
 shot 10b_wishlist_glass
 
 go --ei cap0.tab 0 --es cap0.theme atelier
-sleep 7
+sleep 10
 shot 11_studio_atelier
 
 go --ei cap0.tab 4 --es cap0.theme atelier
-sleep 3
+sleep 6
 shot 11b_vault_atelier
 
 go --ei cap0.tab 0 --es cap0.theme atelier --es cap0.open settings
-sleep 4
+sleep 9
 shot 11c_settings_atelier
-alive && adb shell input keyevent 4; sleep 2
 
 go --ei cap0.tab 0 --es cap0.theme mono --es cap0.open hero
 sleep 6

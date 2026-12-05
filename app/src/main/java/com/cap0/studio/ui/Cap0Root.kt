@@ -75,7 +75,7 @@ fun Cap0Root(vm: AppViewModel) {
     val outsmartVm: OutsmartViewModel = viewModel(factory = viewModelFactory { initializer { OutsmartViewModel(container, vm) } })
 
     var showSave by remember { mutableStateOf(false) }
-    var showSettings by remember { mutableStateOf(false) }
+    val showSettings by vm.settingsOpen.collectAsStateWithLifecycle()
     var showLaundry by remember { mutableStateOf(false) }
     var snapshot by remember { mutableStateOf<Bitmap?>(null) }
     var bootTimeout by remember { mutableStateOf(false) }
@@ -89,7 +89,6 @@ fun Cap0Root(vm: AppViewModel) {
     val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
     LaunchedEffect(panelReq) {
         when (panelReq) {
-            "settings" -> { showSettings = true; vm.panelRequest.value = null }
             "nohaze" -> { noHaze = true; vm.panelRequest.value = null }
             "nopost" -> { controller.postProcessing = false; vm.panelRequest.value = null }
             "opaque" -> { controller.opaqueMode.value = true; vm.panelRequest.value = null }
@@ -167,6 +166,6 @@ fun Cap0Root(vm: AppViewModel) {
         }
         if (showSave) SaveFitSheet(vm, snapshot, controller.camera.current.azimuth) { showSave = false }
         if (showLaundry) LaundrySheet(vm) { showLaundry = false }
-        if (showSettings) SettingsSheet(vm, outsmartVm) { showSettings = false }
+        if (showSettings) SettingsSheet(vm, outsmartVm) { vm.settingsOpen.value = false }
     }
 }

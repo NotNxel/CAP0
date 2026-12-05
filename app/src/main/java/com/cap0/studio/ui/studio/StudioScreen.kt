@@ -137,7 +137,7 @@ fun StudioHud(vm: AppViewModel, controller: StudioController, onSaveFit: () -> U
                     else locationLauncher.launch(android.Manifest.permission.ACCESS_COARSE_LOCATION)
                 }
                 Spacer(Modifier.width(8.dp))
-                GlyphButton(Glyph.SETTINGS, size = 40.dp) { vm.panelRequest.value = "settings" }
+                GlyphButton(Glyph.SETTINGS, size = 40.dp) { vm.settingsOpen.value = true }
             }
             Spacer(Modifier.height(18.dp))
             Column(Modifier.rise(p, 1, lift).padding(end = 64.dp)) {

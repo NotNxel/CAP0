@@ -31,7 +31,9 @@ Alternatively add a `GEMINI_API_KEY` repository secret and it is baked into CI b
 Kotlin 2.3 · Jetpack Compose (custom design system on Material 3) · Google Filament 1.71 + gltfio (PBR, IBL, soft shadows, SSAO, MSAA) ·
 CameraX · ML Kit Subject Segmentation · Palette · OkHttp + Jsoup · Room · DataStore · Coroutines/StateFlow · Gemini Android SDK · Haze (backdrop blur) · Coil.
 
-Fonts: Syne, Plus Jakarta Sans, JetBrains Mono (SIL OFL, see `licenses/`).
+Themes (Settings → Theme): **Mono Gallery** (black / white / grey), **Liquid Glass** (frosted panels, lilac accent) and **Atelier** (warm bone, serif type, walnut mannequin). Each theme restyles the UI, the dock, the 3D lighting and the mannequin finish.
+
+Fonts: Inter Tight, Space Grotesk, Instrument Serif, Plus Jakarta Sans, JetBrains Mono (SIL OFL, see `licenses/`).
 
 ## Project layout
 

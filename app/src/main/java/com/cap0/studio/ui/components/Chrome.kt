@@ -102,7 +102,10 @@ fun PulsingDot(color: Color, modifier: Modifier = Modifier, dotSize: Dp = 7.dp) 
 fun StudioBackdrop(modifier: Modifier = Modifier) {
     val c = Cap0.colors
     val t = rememberInfiniteTransition(label = "backdrop")
-    val breathe by t.animateFloat(0.94f, 1.06f, infiniteRepeatable(tween(5200), RepeatMode.Reverse), label = "breathe")
+    val still = androidx.compose.runtime.remember { com.cap0.studio.ui.Diagnostics.isEmulator() }
+    val breatheAnim by t.animateFloat(0.94f, 1.06f, infiniteRepeatable(tween(5200), RepeatMode.Reverse), label = "breathe")
+    // software-rendered emulators can't keep up with a full-screen redraw every frame
+    val breathe = if (still) 1f else breatheAnim
     Canvas(modifier.fillMaxSize()) {
         drawRect(c.canvas)
         val glowAlpha = when (c.style) { StyleId.GLASS -> 0.85f; StyleId.ATELIER -> 0.8f; StyleId.MONO -> 0.9f }
@@ -196,7 +199,8 @@ private fun GlassDockItem(tab: Tab, active: Boolean) {
     val fg by animateColorAsState(if (active) c.accent else c.muted, label = "gdfg")
     val pill by animateFloatAsState(if (active) 1f else 0f, com.cap0.studio.ui.theme.Motion.bouncy, label = "gdpill")
     val glow = rememberInfiniteTransition(label = "glow")
-    val g by glow.animateFloat(0.10f, 0.26f, infiniteRepeatable(tween(1300), RepeatMode.Reverse), label = "g")
+    val gAnim by glow.animateFloat(0.10f, 0.26f, infiniteRepeatable(tween(1300), RepeatMode.Reverse), label = "g")
+    val g = if (remember { com.cap0.studio.ui.Diagnostics.isEmulator() }) 0.2f else gAnim
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.width(42.dp).height(28.dp), contentAlignment = Alignment.Center) {
             Box(

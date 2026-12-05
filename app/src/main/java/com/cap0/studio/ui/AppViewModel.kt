@@ -119,15 +119,21 @@ class AppViewModel(val c: AppContainer) : ViewModel() {
     // ---------------------------------------------------------------- navigation / intents
     fun setTab(t: Tab) { tab.value = t }
 
+    /** the app-wide Settings sheet */
+    val settingsOpen = MutableStateFlow(false)
+
     fun handleIntent(intent: Intent?) {
         intent ?: return
+        if (intent.hasExtra("cap0.tab") || intent.hasExtra("cap0.theme") || intent.hasExtra("cap0.open")) {
+            settingsOpen.value = intent.getStringExtra("cap0.open") == "settings"
+        }
         val t = intent.getIntExtra("cap0.tab", -1)
         if (t in Tab.entries.indices) tab.value = Tab.entries[t]
         intent.getStringExtra("cap0.theme")?.let { v ->
             val style = when (v.lowercase()) { "light" -> StyleId.ATELIER; "dark" -> StyleId.MONO; else -> StyleId.parse(v) }
             viewModelScope.launch { c.settings.setStyle(style) }
         }
-        intent.getStringExtra("cap0.open")?.let { panelRequest.value = it }
+        intent.getStringExtra("cap0.open")?.takeIf { it != "settings" }?.let { panelRequest.value = it }
         if (intent.action == Intent.ACTION_SEND) {
             val stream = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
             val text = intent.getStringExtra(Intent.EXTRA_TEXT)

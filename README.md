@@ -51,3 +51,9 @@ tools/
 
 The release keystore in `keystore/` exists so sideloaded updates keep installing over each other; replace it via the
 `CAP0_KEYSTORE_*` environment variables if you ever publish publicly.
+
+## Shipping a new version
+
+1. Bump `versionCode` and `versionName` in `app/build.gradle.kts` and push to `main` (CI builds + runs the emulator smoke test).
+2. On GitHub: **Releases → Draft a new release**, create tag `vX.Y.Z`, then **Publish**.
+   The workflow builds the signed APK and attaches it to that release automatically (about 5 minutes).

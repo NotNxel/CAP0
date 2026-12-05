@@ -3,7 +3,10 @@ name: CAP0 Android Build
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+  # Publishing a release on GitHub (Releases -> Draft a new release -> tag vX.Y.Z)
+  # builds the signed APK and attaches it to that release.
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -67,21 +70,22 @@ jobs:
           bash ci/publish-logs.sh build "${{ job.status }}" build-tail.log errors.txt
 
       - name: GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
           name: CAP0 ${{ github.ref_name }}
           files: dist/*.apk
+          append_body: true
           body: |
             **CAP0 ${{ github.ref_name }}** — 3D digital twin wardrobe.
 
-            Install: download `CAP0-${{ github.ref_name }}.apk` below on your phone, open it and allow "Install unknown apps" for your browser/files app.
+            Install: download the `.apk` under *Assets* on your phone, open it and allow "Install unknown apps" for your browser/files app.
             Updates install over the previous version (same signing key), so your closet data is kept.
 
   smoke:
     name: Emulator smoke test
     needs: build
-    if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+    if: ${{ github.event_name != 'release' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

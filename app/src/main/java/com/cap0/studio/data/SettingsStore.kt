@@ -42,6 +42,8 @@ data class Settings(
     }
 }
 
+private val bodyCodec = kotlinx.serialization.json.Json { ignoreUnknownKeys = true; encodeDefaults = true }
+
 class SettingsStore(private val context: Context) {
     private object K {
         val style = stringPreferencesKey("style")
@@ -49,6 +51,7 @@ class SettingsStore(private val context: Context) {
         val build = floatPreferencesKey("body_build")
         val shoulders = floatPreferencesKey("body_shoulders")
         val skin = intPreferencesKey("body_skin")
+        val bodyJson = stringPreferencesKey("body_json")
         val key = stringPreferencesKey("gemini_key")
         val model = stringPreferencesKey("gemini_model")
         val haptics = booleanPreferencesKey("haptics")
@@ -65,13 +68,15 @@ class SettingsStore(private val context: Context) {
 
     private fun read(p: Preferences) = Settings(
         style = StyleId.parse(p[K.style]),
-        body = BodyProfile(
-            heightCm = p[K.height] ?: 178f,
-            build = p[K.build] ?: 0.5f,
-            shoulders = p[K.shoulders] ?: 0.5f,
-            // v0.1.1: installs from before the theme system start on the theme's mannequin finish
-            skinTone = if (p[K.style] == null) -1 else p[K.skin] ?: -1,
-        ),
+        body = p[K.bodyJson]?.let { runCatching { bodyCodec.decodeFromString(BodyProfile.serializer(), it) }.getOrNull() }
+            ?: BodyProfile(
+                heightCm = p[K.height] ?: 178f,
+                build = p[K.build] ?: 0.5f,
+                shoulders = p[K.shoulders] ?: 0.5f,
+                // pre-0.2 installs that picked a finish keep the mannequin look; everyone else gets a real avatar
+                skinTone = p[K.skin] ?: -1,
+                mannequin = p[K.style] != null && (p[K.skin] ?: -1) >= 0,
+            ),
         geminiKey = p[K.key] ?: "",
         geminiModel = p[K.model] ?: Settings.DEFAULT_MODEL,
         haptics = p[K.haptics] ?: true,
@@ -86,6 +91,7 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setStyle(v: StyleId) = context.cap0Prefs.edit { it[K.style] = v.name }
     suspend fun setBody(b: BodyProfile) = context.cap0Prefs.edit {
+        it[K.bodyJson] = bodyCodec.encodeToString(BodyProfile.serializer(), b)
         it[K.height] = b.heightCm; it[K.build] = b.build; it[K.shoulders] = b.shoulders; it[K.skin] = b.skinTone
     }
     suspend fun setGemini(key: String, model: String) = context.cap0Prefs.edit {

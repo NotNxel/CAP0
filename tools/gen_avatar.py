@@ -510,13 +510,23 @@ def torso_fn(ys):
 v, i = column(torso_fn, 1.010, 1.497, n_seg=56, cap_bot=True, cap_top=True)
 add("body_torso", "torso", to_local("torso", v), i, mat=SKIN)
 
-# head + neck (head local space)
-hsec = sample(HEAD_KEYS, -0.030, 0.2755, 0.007)
-v, i = loft_y(hsec, 44, 2.0)
-i = orient_radial(v, i.reshape(-1, 3))
-v, i = weld_poles(v, i)
-i = orient_radial(v, i)
-add("body_head", "head", v, i, mat=SKIN)
+# head + neck, eyes, ears, hairstyles, beards, moustaches (tools/avatar_head.py, head local space)
+import avatar_head as AH
+
+HEAD_MATS = {
+    "face": {"name": "face", "color": [1, 1, 1, 1], "rough": 0.50, "metal": 0.0, "tex": True, "double": False},
+    "eye_sclera": {"name": "sclera", "color": [0.93, 0.91, 0.88, 1], "rough": 0.16, "metal": 0.0, "tex": False, "double": False},
+    "eye_iris": {"name": "iris", "color": [1, 1, 1, 1], "rough": 0.10, "metal": 0.0, "tex": True, "double": False},
+    "eye_pupil": {"name": "pupil", "color": [0.015, 0.015, 0.015, 1], "rough": 0.08, "metal": 0.0, "tex": False, "double": False},
+    "hair": {"name": "hair", "color": [0.16, 0.12, 0.09, 1], "rough": 0.62, "metal": 0.0, "tex": True, "double": True},
+    "beard": {"name": "beard", "color": [0.16, 0.12, 0.09, 1], "rough": 0.70, "metal": 0.0, "tex": True, "double": True},
+}
+_head_grid, _head_parts = AH.build_all()
+for _p in _head_parts:
+    _m = add(_p.name, "head", _p.pos, _p.idx, None, HEAD_MATS[_p.material])
+    _m.uv_given = _p.uv
+    _m.nrm_given = _p.nrm
+    _m.morphs = _p.morphs
 
 # arms (local)
 for side, part in (("L", "armL"), ("R", "armR")):
@@ -902,7 +912,7 @@ v, i = merge((v, i), (v2, i2))
 add("acc_beanie", "head", v, i, "headwear", fabric(rough=0.95))
 
 # sunglasses: lenses on a cylinder in front of the eyes
-EYE_Y = 0.163
+EYE_Y = 0.1695
 GL_R = 0.104
 
 
@@ -1123,7 +1133,7 @@ def part_world_dir(m, d):
 
 
 for m in MESHES:
-    m.nrm = smooth_normals(m.pos, m.idx)
+    m.nrm = m.nrm_given if getattr(m, "nrm_given", None) is not None else smooth_normals(m.pos, m.idx)
 
 bounds = {}
 BOUND_SOURCES = {
@@ -1155,6 +1165,9 @@ def unweld(m):
 
 
 for m in MESHES:
+    if getattr(m, "uv_given", None) is not None:
+        m.uv = m.uv_given
+        continue
     if m.group is None:
         # simple planar uv so textured materials still have TEXCOORD_0
         w = m.pos
@@ -1275,9 +1288,14 @@ for m in MESHES:
     a_nrm = accessor(nrm, 5126, "VEC3", 34962)
     a_uv = accessor(uv, 5126, "VEC2", 34962)
     a_ind = accessor(ind, 5125 if ind.dtype == np.uint32 else 5123, "SCALAR", 34963)
-    gltf["meshes"].append({"name": m.name, "primitives": [{
-        "attributes": {"POSITION": a_pos, "NORMAL": a_nrm, "TEXCOORD_0": a_uv},
-        "indices": a_ind, "material": len(gltf["materials"]) - 1, "mode": 4}]})
+    prim = {"attributes": {"POSITION": a_pos, "NORMAL": a_nrm, "TEXCOORD_0": a_uv},
+            "indices": a_ind, "material": len(gltf["materials"]) - 1, "mode": 4}
+    mesh = {"name": m.name, "primitives": [prim]}
+    if getattr(m, "morphs", None) is not None:
+        prim["targets"] = [{"POSITION": accessor(d.astype(np.float32), 5126, "VEC3", 34962, True)} for d in m.morphs]
+        mesh["weights"] = [0.0] * len(m.morphs)
+        mesh["extras"] = {"targetNames": list(AH.MORPHS)}
+    gltf["meshes"].append(mesh)
     gltf["nodes"].append({"name": m.name, "mesh": len(gltf["meshes"]) - 1})
     gltf["scenes"][0]["nodes"].append(len(gltf["nodes"]) - 1)
 
@@ -1315,6 +1333,13 @@ lines.append("    val UV_BOUNDS: Map<String, FloatArray> = mapOf(")
 for g, b in sorted(bounds.items()):
     lines.append("        \"%s\" to floatArrayOf(%s)," % (g, ", ".join("%.5ff" % x for x in b)))
 lines.append("    )")
+lines.append("    /** face-shape morph targets on head-attached meshes, in glTF target order */")
+lines.append("    val MORPHS = listOf(%s)" % ", ".join('"%s"' % k for k in AH.MORPHS))
+lines.append("    val HAIR_STYLES = listOf(%s)" % ", ".join('"%s"' % k for k in AH.HAIR_STYLES))
+lines.append("    val BEARD_STYLES = listOf(%s)" % ", ".join('"%s"' % k for k in AH.BEARD_STYLES))
+lines.append("    val MOUSTACHE_STYLES = listOf(%s)" % ", ".join('"%s"' % k for k in AH.MOUSTACHE_STYLES))
+lines.append("    /** nodes that carry the morph targets */")
+lines.append("    val MORPH_NODES: Set<String> = setOf(%s)" % ", ".join('"%s"' % m.name for m in MESHES if getattr(m, "morphs", None) is not None))
 lines.append("    /** node name -> body part it is skinned to */")
 lines.append("    val NODE_PART: Map<String, String> = mapOf(")
 for m in MESHES:

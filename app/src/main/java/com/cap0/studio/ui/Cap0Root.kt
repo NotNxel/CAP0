@@ -76,6 +76,7 @@ fun Cap0Root(vm: AppViewModel) {
 
     var showSave by remember { mutableStateOf(false) }
     val showSettings by vm.settingsOpen.collectAsStateWithLifecycle()
+    val editingAvatar by vm.avatarEditor.collectAsStateWithLifecycle()
     var showLaundry by remember { mutableStateOf(false) }
     var snapshot by remember { mutableStateOf<Bitmap?>(null) }
     var bootTimeout by remember { mutableStateOf(false) }
@@ -138,7 +139,7 @@ fun Cap0Root(vm: AppViewModel) {
                     label = "tabs",
                 ) { t ->
                     when (t) {
-                        Tab.STUDIO -> StudioHud(
+                        Tab.STUDIO -> if (editingAvatar == null) StudioHud(
                             vm, controller,
                             onSaveFit = { diagScope.launch { snapshot = controller.snapshot(); showSave = true } },
                             onLaundry = { showLaundry = true },
@@ -152,7 +153,7 @@ fun Cap0Root(vm: AppViewModel) {
                 Column(Modifier.align(Alignment.BottomCenter)) {
                     MessageHost(message, onDismiss = { id, action -> vm.dismissMessage(id, action) })
                     Spacer(Modifier.height(6.dp))
-                    Dock(tab, washCount) { vm.setTab(it) }
+                    if (editingAvatar == null) Dock(tab, washCount) { vm.setTab(it) }
                 }
                 BootOverlay(
                     visible = !((booted && loaded) || bootTimeout),
@@ -167,5 +168,14 @@ fun Cap0Root(vm: AppViewModel) {
         if (showSave) SaveFitSheet(vm, snapshot, controller.camera.current.azimuth) { showSave = false }
         if (showLaundry) LaundrySheet(vm) { showLaundry = false }
         if (showSettings) SettingsSheet(vm, outsmartVm) { vm.settingsOpen.value = false }
+        val avatarTab = editingAvatar
+        androidx.compose.animation.AnimatedVisibility(
+            visible = avatarTab != null,
+            enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.slideInVertically { it / 3 },
+            exit = androidx.compose.animation.fadeOut() + androidx.compose.animation.slideOutVertically { it / 3 },
+        ) {
+            val t = remember(avatarTab) { runCatching { com.cap0.studio.ui.studio.AvatarTab.valueOf(avatarTab ?: "FACE") }.getOrDefault(com.cap0.studio.ui.studio.AvatarTab.FACE) }
+            com.cap0.studio.ui.studio.AvatarEditor(vm, t) { vm.avatarEditor.value = null }
+        }
     }
 }

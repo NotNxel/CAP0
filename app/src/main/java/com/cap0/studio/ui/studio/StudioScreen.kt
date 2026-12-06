@@ -105,7 +105,7 @@ fun StudioHud(vm: AppViewModel, controller: StudioController, onSaveFit: () -> U
 
     LaunchedEffect(panelReq) {
         when (panelReq) {
-            "body" -> { panel = RailPanel.BODY; vm.panelRequest.value = null }
+            "body" -> { vm.avatarEditor.value = "BODY"; vm.panelRequest.value = null }
             "fit" -> { panel = RailPanel.FIT; vm.panelRequest.value = null }
             "sockets" -> { panel = RailPanel.SOCKETS; vm.panelRequest.value = null }
             "wardrobe" -> { panel = null; drawerExpandRequest++; vm.panelRequest.value = null }
@@ -169,7 +169,7 @@ fun StudioHud(vm: AppViewModel, controller: StudioController, onSaveFit: () -> U
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            ToolButton(Glyph.BODY, panel == RailPanel.BODY) { panel = if (panel == RailPanel.BODY) null else RailPanel.BODY }
+            ToolButton(Glyph.BODY, false) { panel = null; vm.avatarEditor.value = "FACE" }
             ToolButton(Glyph.LAYERS, panel == RailPanel.FIT) { panel = if (panel == RailPanel.FIT) null else RailPanel.FIT }
             ToolButton(Glyph.SOCKET, panel == RailPanel.SOCKETS) { panel = if (panel == RailPanel.SOCKETS) null else RailPanel.SOCKETS }
             ToolButton(Glyph.ROTATE, auto) { vm.autoRotate.value = !auto }

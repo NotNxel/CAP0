@@ -122,10 +122,17 @@ class AppViewModel(val c: AppContainer) : ViewModel() {
     /** the app-wide Settings sheet */
     val settingsOpen = MutableStateFlow(false)
 
+    /** open avatar editor tab (BODY, SKIN, FACE, EYES, HAIR, BEARD) or null when closed */
+    val avatarEditor = MutableStateFlow<String?>(null)
+
+    fun toast(text: String) = show(UiMessage(text.uppercase()))
+
     fun handleIntent(intent: Intent?) {
         intent ?: return
         if (intent.hasExtra("cap0.tab") || intent.hasExtra("cap0.theme") || intent.hasExtra("cap0.open")) {
             settingsOpen.value = intent.getStringExtra("cap0.open") == "settings"
+            val open = intent.getStringExtra("cap0.open")
+            avatarEditor.value = if (open != null && open.startsWith("avatar")) open.substringAfter(':', "FACE").uppercase() else null
         }
         val t = intent.getIntExtra("cap0.tab", -1)
         if (t in Tab.entries.indices) tab.value = Tab.entries[t]
@@ -133,7 +140,7 @@ class AppViewModel(val c: AppContainer) : ViewModel() {
             val style = when (v.lowercase()) { "light" -> StyleId.ATELIER; "dark" -> StyleId.MONO; else -> StyleId.parse(v) }
             viewModelScope.launch { c.settings.setStyle(style) }
         }
-        intent.getStringExtra("cap0.open")?.takeIf { it != "settings" }?.let { panelRequest.value = it }
+        intent.getStringExtra("cap0.open")?.takeIf { it != "settings" && !it.startsWith("avatar") }?.let { panelRequest.value = it }
         if (intent.action == Intent.ACTION_SEND) {
             val stream = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
             val text = intent.getStringExtra(Intent.EXTRA_TEXT)

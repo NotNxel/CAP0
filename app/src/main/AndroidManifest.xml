@@ -57,6 +57,6 @@
 
         <meta-data
             android:name="com.google.mlkit.vision.DEPENDENCIES"
-            android:value="subject_segment" />
+            android:value="subject_segment,face" />
     </application>
 </manifest>

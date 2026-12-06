@@ -21,7 +21,7 @@ object AvatarSpec {
     val UV_BOUNDS: Map<String, FloatArray> = mapOf(
         "bag" to floatArrayOf(-0.24449f, 0.17333f, 0.91000f, 1.47520f, -0.15944f, 0.18493f),
         "bottom" to floatArrayOf(-0.19542f, 0.19542f, 0.09306f, 1.07800f, -0.13289f, 0.11710f),
-        "eyewear" to floatArrayOf(-0.09316f, 0.09316f, 1.63281f, 1.67917f, -0.00124f, 0.11525f),
+        "eyewear" to floatArrayOf(-0.09316f, 0.09316f, 1.63931f, 1.68567f, -0.00124f, 0.11525f),
         "headwear" to floatArrayOf(-0.09597f, 0.09597f, 1.64300f, 1.77900f, -0.10959f, 0.17596f),
         "neckwear" to floatArrayOf(-0.13534f, 0.13528f, 1.35600f, 1.48218f, -0.09002f, 0.14427f),
         "outer" to floatArrayOf(-0.34585f, 0.34585f, 0.83500f, 1.49700f, -0.16692f, 0.16996f),
@@ -30,11 +30,50 @@ object AvatarSpec {
         "waistwear" to floatArrayOf(-0.16295f, 0.16295f, 1.03400f, 1.06800f, -0.12060f, 0.12906f),
         "wristwear" to floatArrayOf(-0.31871f, 0.32693f, 0.91537f, 0.97232f, -0.04779f, 0.04785f),
     )
+    /** face-shape morph targets on head-attached meshes, in glTF target order */
+    val MORPHS = listOf("jaw", "chin", "faceLength", "cheeks", "noseWidth", "noseSize", "lips", "eyeSize", "earSize")
+    val HAIR_STYLES = listOf("bald", "buzz", "crop", "fringe", "quiff", "side_part", "slick_back", "curly", "afro", "straight_medium", "wavy_medium", "curly_medium", "long", "man_bun")
+    val BEARD_STYLES = listOf("none", "light_stubble", "stubble", "goatee", "chin_strap", "short_beard", "circle_beard", "full_beard")
+    val MOUSTACHE_STYLES = listOf("none", "light", "pencil", "chevron", "horseshoe", "handlebar", "walrus")
+    /** nodes that carry the morph targets */
+    val MORPH_NODES: Set<String> = setOf("body_head", "face_eye_scleraL", "face_eye_irisL", "face_eye_pupilL", "face_eye_scleraR", "face_eye_irisR", "face_eye_pupilR", "face_earL", "face_earR", "beard_goatee", "beard_chin_strap", "beard_short_beard", "beard_circle_beard", "beard_full_beard", "moustache_light", "moustache_pencil", "moustache_chevron", "moustache_horseshoe", "moustache_handlebar", "moustache_walrus")
     /** node name -> body part it is skinned to */
     val NODE_PART: Map<String, String> = mapOf(
         "body_pelvis" to "pelvis",
         "body_torso" to "torso",
         "body_head" to "head",
+        "face_eye_scleraL" to "head",
+        "face_eye_irisL" to "head",
+        "face_eye_pupilL" to "head",
+        "face_eye_scleraR" to "head",
+        "face_eye_irisR" to "head",
+        "face_eye_pupilR" to "head",
+        "face_earL" to "head",
+        "face_earR" to "head",
+        "hair_buzz" to "head",
+        "hair_crop" to "head",
+        "hair_fringe" to "head",
+        "hair_quiff" to "head",
+        "hair_side_part" to "head",
+        "hair_slick_back" to "head",
+        "hair_curly" to "head",
+        "hair_afro" to "head",
+        "hair_straight_medium" to "head",
+        "hair_wavy_medium" to "head",
+        "hair_curly_medium" to "head",
+        "hair_long" to "head",
+        "hair_man_bun" to "head",
+        "beard_goatee" to "head",
+        "beard_chin_strap" to "head",
+        "beard_short_beard" to "head",
+        "beard_circle_beard" to "head",
+        "beard_full_beard" to "head",
+        "moustache_light" to "head",
+        "moustache_pencil" to "head",
+        "moustache_chevron" to "head",
+        "moustache_horseshoe" to "head",
+        "moustache_handlebar" to "head",
+        "moustache_walrus" to "head",
         "body_armL" to "armL",
         "body_armR" to "armR",
         "body_legL" to "legL",

@@ -106,6 +106,17 @@ class StudioRenderer(
     private val colorGrading: ColorGrading
 
     private val sampler = TextureSampler(TextureSampler.MinFilter.LINEAR_MIPMAP_LINEAR, TextureSampler.MagFilter.LINEAR, TextureSampler.WrapMode.CLAMP_TO_EDGE)
+    private val repeatSampler = TextureSampler(TextureSampler.MinFilter.LINEAR_MIPMAP_LINEAR, TextureSampler.MagFilter.LINEAR, TextureSampler.WrapMode.REPEAT)
+
+    // avatar head textures (face albedo, iris, hair strands), composed off the render thread
+    private var faceTex: Texture? = null
+    private var faceKey: FaceTexture.Params? = null
+    private var faceWanted: FaceTexture.Params? = null
+    private var irisTex: Texture? = null
+    private var irisKey: Int? = null
+    private var irisWanted: Int? = null
+    private val strandTex = HashMap<Boolean, Texture>()
+    private var headJob: kotlinx.coroutines.Job? = null
         .apply { setAnisotropy(8f) }
     private val textures = HashMap<String, Texture>()
     private val pendingTextures = HashMap<String, Job>()
@@ -459,6 +470,19 @@ class StudioRenderer(
         specApplications++
         val visible = HashSet<String>()
         visible += listOf("body_pelvis", "body_torso", "body_head", "body_armL", "body_armR", "body_legL", "body_legR")
+        visible += listOf("face_earL", "face_earR", "face_eye_scleraL", "face_eye_scleraR", "face_eye_irisL", "face_eye_irisR", "face_eye_pupilL", "face_eye_pupilR")
+        val hatOn = spec.equipped[Slot.HEAD] != null
+        val b = spec.body
+        if (!b.mannequin) {
+            val hair = when {
+                b.hairStyle == "bald" || b.hairStyle !in AvatarSpec.HAIR_STYLES -> null
+                hatOn -> "hair_buzz"
+                else -> "hair_" + b.hairStyle
+            }
+            hair?.let { visible += it }
+            if (b.beardStyle in AvatarSpec.BEARD_STYLES && b.beardStyle !in listOf("none", "light_stubble", "stubble")) visible += "beard_" + b.beardStyle
+            if (b.moustacheStyle in AvatarSpec.MOUSTACHE_STYLES && b.moustacheStyle != "none") visible += "moustache_" + b.moustacheStyle
+        }
         if (spec.equipped[Slot.FOOTWEAR] == null) { visible += "body_footL"; visible += "body_footR" }
         if (showPlatform) visible += listOf("platform_base", "platform_ticks", "platform_tick_zero")
         val owners = HashMap<String, Pair<Slot, GarmentEntity>>()
@@ -472,10 +496,11 @@ class StudioRenderer(
             if (want && !has) { scene.addEntity(e); inScene += name }
             if (!want && has) { scene.removeEntity(e); inScene -= name }
         }
-        // skin
-        val skin = if (spec.body.skinTone < 0) controller.look.finish
-        else BodyProfile.skinTones.getOrElse(spec.body.skinTone) { BodyProfile.skinTones[2] }.toInt()
-        for (n in listOf("body_pelvis", "body_torso", "body_head", "body_armL", "body_armR", "body_legL", "body_legR", "body_footL", "body_footR")) setFactor(n, skin)
+        // skin, face, eyes, hair
+        val finish = controller.look.finish
+        val skin = if (b.mannequin) finish else b.skinArgb.toInt()
+        for (n in listOf("body_pelvis", "body_torso", "body_armL", "body_armR", "body_legL", "body_legR", "body_footL", "body_footR")) setFactor(n, skin)
+        applyHead(b, finish, hatOn)
         // garments
         val needed = HashSet<String>()
         for ((name, owner) in owners) {
@@ -511,6 +536,88 @@ class StudioRenderer(
         }
         applyTransforms(spec, now)
         if (specApplications <= 3) Log.i(TAG, "applySpec #$specApplications: ${inScene.size} entities in scene, ${spec.equipped.size} equipped")
+    }
+
+    private fun applyHead(b: BodyProfile, finish: Int, hatOn: Boolean) {
+        val fp = FaceTexture.Params.of(b, finish, hatOn)
+        val faceNodes = listOf("body_head", "face_earL", "face_earR")
+        val ft = faceTex
+        if (ft != null && faceKey == fp) faceNodes.forEach { setTexture(it, ft) } else {
+            if (ft == null) faceNodes.forEach { setFactor(it, fp.skin) }
+            else faceNodes.forEach { setTexture(it, ft) }
+            faceWanted = fp
+        }
+        val eye = if (b.mannequin) finish else b.eyeArgb.toInt()
+        val it0 = irisTex
+        if (it0 != null && irisKey == eye) listOf("face_eye_irisL", "face_eye_irisR").forEach { setTexture(it, it0) }
+        else irisWanted = eye
+        setFactor("face_eye_scleraL", if (b.mannequin) finish else 0xFFEDE8E1.toInt())
+        setFactor("face_eye_scleraR", if (b.mannequin) finish else 0xFFEDE8E1.toInt())
+        setFactor("face_eye_pupilL", if (b.mannequin) finish else 0xFF060606.toInt())
+        setFactor("face_eye_pupilR", if (b.mannequin) finish else 0xFF060606.toInt())
+        // hair + facial hair: strand texture tinted by the chosen colour
+        val curly = b.hairStyle in listOf("curly", "afro", "curly_medium")
+        for (name in inScene) {
+            val isHair = name.startsWith("hair_")
+            val isBeard = name.startsWith("beard_") || name.startsWith("moustache_")
+            if (!isHair && !isBeard) continue
+            val tex = strandTex[if (isHair) curly else true]
+            val mi = materialFor(name) ?: continue
+            if (tex != null) mi.setParameter("baseColorMap", tex, repeatSampler)
+            val c = when {
+                isHair -> b.hairArgb.toInt()
+                name == "moustache_light" -> ColorMath.mix(b.skinArgb.toInt(), b.beardColor.toInt(), 0.55f)
+                else -> b.beardColor.toInt()
+            }
+            mi.setParameter("baseColorFactor", Colors.RgbaType.SRGB, ColorMath.r(c) / 255f * 1.15f, ColorMath.g(c) / 255f * 1.15f, ColorMath.b(c) / 255f * 1.15f, 1f)
+        }
+        // face-shape morphs on every head-attached mesh that carries targets
+        val weights = FloatArray(AvatarSpec.MORPHS.size) { k -> b.faceValue(AvatarSpec.MORPHS[k]).coerceIn(-1f, 1f) }
+        val rm = engine.renderableManager
+        for (name in AvatarSpec.MORPH_NODES) {
+            val e = nodes[name] ?: continue
+            if (name !in inScene || !rm.hasComponent(e)) continue
+            val inst = rm.getInstance(e)
+            if (rm.getMorphTargetCount(inst) >= weights.size) rm.setMorphWeights(inst, weights, 0)
+        }
+        requestHeadTextures()
+    }
+
+    private fun requestHeadTextures() {
+        val fw = faceWanted
+        val iw = irisWanted
+        val needStrands = strandTex.isEmpty()
+        if ((fw == null || fw == faceKey) && (iw == null || iw == irisKey) && !needStrands) return
+        if (headJob?.isActive == true) return
+        headJob = scope.launch {
+            val face = fw?.takeIf { it != faceKey }?.let { p -> withContext(Dispatchers.Default) { runCatching { FaceTexture.compose(context, p) }.getOrNull() } }
+            val iris = iw?.takeIf { it != irisKey }?.let { c -> withContext(Dispatchers.Default) { FaceTexture.iris(c, faceWanted?.flat == true) } }
+            val strands = if (needStrands) withContext(Dispatchers.Default) {
+                runCatching { FaceTexture.strands(context, false) to FaceTexture.strands(context, true) }.getOrNull()
+            } else null
+            if (destroyed) return@launch
+            if (face != null && fw != null) {
+                val tex = faceTex?.takeIf { it.getWidth(0) == face.width } ?: newTexture(face.width, face.height).also { faceTex = it }
+                TextureHelper.setBitmap(engine, tex, 0, face)
+                tex.generateMipmaps(engine)
+                faceKey = fw
+            }
+            if (iris != null && iw != null) {
+                val tex = irisTex ?: newTexture(iris.width, iris.height).also { irisTex = it }
+                TextureHelper.setBitmap(engine, tex, 0, iris)
+                tex.generateMipmaps(engine)
+                irisKey = iw
+            }
+            strands?.let { (straight, curly) ->
+                for ((k, bmp) in listOf(false to straight, true to curly)) {
+                    val tex = newTexture(bmp.width, bmp.height)
+                    TextureHelper.setBitmap(engine, tex, 0, bmp)
+                    tex.generateMipmaps(engine)
+                    strandTex[k] = tex
+                }
+            }
+            appliedVersion = -1 // bind on the next frame
+        }
     }
 
     private var specApplications = 0
@@ -642,6 +749,9 @@ class StudioRenderer(
         asset?.let { assetLoader.destroyAsset(it) }
         asset = null
         textures.values.forEach { engine.destroyTexture(it) }
+        faceTex?.let { engine.destroyTexture(it) }
+        irisTex?.let { engine.destroyTexture(it) }
+        strandTex.values.forEach { engine.destroyTexture(it) }
         textures.clear()
         overrideTexture?.let { engine.destroyTexture(it) }
         resourceLoader.destroy()

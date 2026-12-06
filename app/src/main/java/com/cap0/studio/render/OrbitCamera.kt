@@ -107,6 +107,9 @@ class OrbitCamera {
                 FocusTarget.WAIST -> Pose(22f, 4f, 2.4f * s, 0f, pose?.waist?.y ?: (1.02f * s), 0f)
                 FocusTarget.FEET -> Pose(32f, 16f, 2.0f * s, 0f, 0.12f * s, 0.05f)
                 FocusTarget.BODY -> Pose(34f, 8f, 7.3f * s, 0f, 0.92f * s, 0f)
+                // avatar editor: face close-up / whole body, framed for the top half of the screen
+                FocusTarget.PORTRAIT -> pose?.headCenter.let { c -> Pose(16f, 2f, 1.30f * s, 0f, (c?.y ?: (1.66f * s)) - 0.085f * s, 0.02f) }
+                FocusTarget.EDITOR_BODY -> Pose(20f, 5f, 9.6f * s, 0f, 0.42f * s, 0f)
             }
         }
         flyTo(if (azOverride != null) target.copy(azimuth = azOverride) else target, nowNanos)

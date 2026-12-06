@@ -73,6 +73,22 @@ go --ei cap0.tab 4 --es cap0.open laundry
 sleep 3
 shot 08b_laundry
 
+go --ei cap0.tab 0 --es cap0.open avatar:face
+sleep 10
+shot 14_avatar_face
+
+go --ei cap0.tab 0 --es cap0.open avatar:hair
+sleep 7
+shot 14b_avatar_hair
+
+go --ei cap0.tab 0 --es cap0.open avatar:body
+sleep 8
+shot 14c_avatar_body
+
+go --ei cap0.tab 0 --es cap0.open avatar:beard
+sleep 6
+shot 14d_avatar_beard
+
 go --ei cap0.tab 0 --es cap0.open settings
 sleep 9
 shot 09_settings

@@ -1,5 +1,7 @@
 package com.cap0.studio.render
 
+import kotlin.math.pow
+
 import com.cap0.studio.data.model.BodyProfile
 import kotlin.math.PI
 
@@ -22,19 +24,27 @@ object AvatarRig {
 
     fun pose(body: BodyProfile): Pose {
         val s = body.heightCm / 178f
-        val g = 0.87f + 0.26f * body.build
+        // girth from BMI (74 kg at 178 cm is the rest pose); heavier bodies also gain depth at the belly
+        val g = (1f + (body.bmi - 23.36f) * 0.026f).coerceIn(0.80f, 1.45f)
+        val belly = 1f + maxOf(0f, g - 1f) * 0.55f
+        val mus = body.muscle
         val w = 0.92f + 0.16f * body.shoulders
-        val torsoX = g * (0.75f + 0.25f * w)
-        val headK = s * (0.97f + 0.03f * g)
+        val torsoX = g * (0.75f + 0.25f * w) * (0.97f + 0.06f * mus)
+        val torsoZ = g * belly * (0.98f + 0.04f * mus)
+        val headK = s.pow(0.55f) * (0.985f + 0.015f * g) * (0.93f + 0.14f * body.headSize)
+        val armLen = 0.92f + 0.16f * body.armLength
+        val armG = g.pow(0.8f) * (0.86f + 0.28f * body.armSize) * (0.95f + 0.10f * mus)
+        val legG = g.pow(0.85f) * (0.97f + 0.06f * mus)
 
         fun t(p: Float3, xMul: Float = 1f) = Mat4.translation(p.x * s * xMul, p.y * s, p.z * s)
-        val limb = Mat4.scale(g * s, s, g * s)
+        val arm = Mat4.scale(armG * s, s * armLen, armG * s)
+        val limb = Mat4.scale(legG * s, s, legG * s)
 
-        val pelvis = Mat4.mul(t(AvatarSpec.PIVOT_PELVIS), Mat4.scale(g * s, s, g * s))
-        val torso = Mat4.mul(t(AvatarSpec.PIVOT_TORSO), Mat4.scale(torsoX * s, s, g * s))
+        val pelvis = Mat4.mul(t(AvatarSpec.PIVOT_PELVIS), Mat4.scale(g * s, s, g * belly * s))
+        val torso = Mat4.mul(t(AvatarSpec.PIVOT_TORSO), Mat4.scale(torsoX * s, s, torsoZ * s))
         val head = Mat4.mul(t(AvatarSpec.PIVOT_HEAD), Mat4.scale(headK, headK, headK))
-        val armL = Mat4.chain(t(AvatarSpec.PIVOT_ARML, g * w), Mat4.rotZ(rad(AvatarSpec.ARM_ANGLE_DEG)), limb)
-        val armR = Mat4.chain(t(AvatarSpec.PIVOT_ARMR, g * w), Mat4.rotZ(-rad(AvatarSpec.ARM_ANGLE_DEG)), limb)
+        val armL = Mat4.chain(t(AvatarSpec.PIVOT_ARML, torsoX * w / (0.75f + 0.25f * w)), Mat4.rotZ(rad(AvatarSpec.ARM_ANGLE_DEG)), arm)
+        val armR = Mat4.chain(t(AvatarSpec.PIVOT_ARMR, torsoX * w / (0.75f + 0.25f * w)), Mat4.rotZ(-rad(AvatarSpec.ARM_ANGLE_DEG)), arm)
         val legLm = Mat4.chain(t(AvatarSpec.PIVOT_LEGL, g), Mat4.rotZ(rad(AvatarSpec.LEG_ANGLE_DEG)), limb)
         val legRm = Mat4.chain(t(AvatarSpec.PIVOT_LEGR, g), Mat4.rotZ(-rad(AvatarSpec.LEG_ANGLE_DEG)), limb)
         // ankles ride on the scaled legs
@@ -53,10 +63,10 @@ object AvatarRig {
             parts = parts,
             scale = s,
             leftWrist = Mat4.transformPoint(armL, Float3(0f, -0.49f, 0f)),
-            headCenter = Mat4.transformPoint(head, Float3(0f, 0.16f, 0.02f)),
+            headCenter = Mat4.transformPoint(head, Float3(0f, 0.165f, 0.02f)),
             waist = Mat4.transformPoint(pelvis, Float3(0f, 0.12f, 0f)),
             feet = Float3(0f, 0.09f * s, 0.06f),
-            topY = 1.77f * s,
+            topY = Mat4.transformPoint(head, Float3(0f, 0.277f, 0f)).y,
         )
     }
 }

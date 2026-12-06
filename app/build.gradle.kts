@@ -34,8 +34,8 @@ android {
         applicationId = "com.cap0.studio"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = 3
+        versionName = "0.2.0"
 
         ndk {
             // arm64 for phones, x86_64 for the CI emulator smoke test.
@@ -144,6 +144,7 @@ dependencies {
     implementation(libs.camerax.view)
 
     implementation(libs.mlkit.subject.segmentation)
+    implementation(libs.mlkit.face)
     implementation(libs.play.services.base)
 
     implementation(libs.okhttp)

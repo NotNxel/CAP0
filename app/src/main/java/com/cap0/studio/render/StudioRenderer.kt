@@ -106,7 +106,9 @@ class StudioRenderer(
     private val colorGrading: ColorGrading
 
     private val sampler = TextureSampler(TextureSampler.MinFilter.LINEAR_MIPMAP_LINEAR, TextureSampler.MagFilter.LINEAR, TextureSampler.WrapMode.CLAMP_TO_EDGE)
+        .apply { setAnisotropy(8f) }
     private val repeatSampler = TextureSampler(TextureSampler.MinFilter.LINEAR_MIPMAP_LINEAR, TextureSampler.MagFilter.LINEAR, TextureSampler.WrapMode.REPEAT)
+        .apply { setAnisotropy(8f) }
 
     // avatar head textures (face albedo, iris, hair strands), composed off the render thread
     private var faceTex: Texture? = null
@@ -117,7 +119,6 @@ class StudioRenderer(
     private var irisWanted: Int? = null
     private val strandTex = HashMap<Boolean, Texture>()
     private var headJob: kotlinx.coroutines.Job? = null
-        .apply { setAnisotropy(8f) }
     private val textures = HashMap<String, Texture>()
     private val pendingTextures = HashMap<String, Job>()
     private var overrideTexture: Texture? = null

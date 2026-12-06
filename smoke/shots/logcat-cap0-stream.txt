@@ -1,58 +1,81 @@
-12-05 13:45:18.054 I/Filament( 3440): FEngine (64 bits) created at 0x7894ae4d9170 (threading is enabled)
-12-05 13:45:18.054 I/Filament( 3440): FEngine resolved backend: OpenGL
-12-05 13:45:18.130 I/Filament( 3440): [Google (Google Inc. (Google))], [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))], [OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))], [OpenGL ES GLSL ES 3.10]
-12-05 13:45:18.131 I/Filament( 3440): Feature level: 1
-12-05 13:45:18.131 I/Filament( 3440): Active workarounds: 
-12-05 13:45:18.136 I/Filament( 3440): Backend feature level: 1
-12-05 13:45:18.136 I/Filament( 3440): FEngine feature level: 1
-12-05 13:45:18.190 I/CAP0.Renderer( 3440): renderer created opaque=false
-12-05 13:45:18.615 I/CAP0.Renderer( 3440): avatar loaded: 60 nodes
-12-05 13:45:18.784 I/CAP0.Renderer( 3440): swapchain created flags=1 target=TextureView
-12-05 13:45:23.399 I/CAP0.Renderer( 3440): applySpec #1: 25 entities in scene, 5 equipped
-12-05 13:45:23.412 I/CAP0.Renderer( 3440): first frame presented
-12-05 13:45:23.531 I/CAP0.Renderer( 3440): applySpec #2: 25 entities in scene, 5 equipped
-12-05 13:45:24.661 I/CAP0.Renderer( 3440): applySpec #3: 25 entities in scene, 5 equipped
-12-05 13:45:24.663 I/CAP0.Renderer( 3440): stats fps=3 rendered=2 skipped=2 recycles=0 q=0 scene=25 size=1080x2220 swap=true ready=true eye=4.03, 1.93, 6.01
-12-05 13:45:38.982 W/CAP0.Renderer( 3440): frame pacing stalled -> renderer recycled (1)
-12-05 13:45:39.038 I/CAP0.Renderer( 3440): stats fps=0 rendered=3 skipped=24 recycles=1 q=0 scene=25 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
-12-05 13:45:41.733 I/Filament( 3440): FEngine (64 bits) created at 0x7894ae4d9170 (threading is enabled)
-12-05 13:45:41.734 I/Filament( 3440): FEngine resolved backend: OpenGL
-12-05 13:45:41.759 I/Filament( 3440): [Google (Google Inc. (Google))], [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))], [OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))], [OpenGL ES GLSL ES 3.10]
-12-05 13:45:41.765 I/Filament( 3440): Feature level: 1
-12-05 13:45:41.765 I/Filament( 3440): Active workarounds: 
-12-05 13:45:41.769 I/Filament( 3440): Backend feature level: 1
-12-05 13:45:41.769 I/Filament( 3440): FEngine feature level: 1
-12-05 13:45:41.803 I/CAP0.Renderer( 3440): renderer created opaque=false
-12-05 13:45:42.047 I/CAP0.Renderer( 3440): swapchain created flags=1 target=TextureView
-12-05 13:45:42.151 I/CAP0.Renderer( 3440): first frame presented
-12-05 13:45:42.234 I/CAP0.Renderer( 3440): avatar loaded: 60 nodes
-12-05 13:45:42.247 I/CAP0.Renderer( 3440): applySpec #1: 25 entities in scene, 5 equipped
-12-05 13:45:42.699 I/CAP0.Renderer( 3440): applySpec #2: 25 entities in scene, 5 equipped
-12-05 13:45:43.300 I/CAP0.Renderer( 3440): stats fps=6 rendered=2 skipped=5 recycles=0 q=0 scene=25 size=1080x2220 swap=true ready=true eye=3.92, 1.92, 6.14
-12-05 13:45:45.666 I/CAP0.Diag( 3440): snapshot#1 1080x2220 config=ARGB_8888 visible=0.0% avg=n/a
-12-05 13:45:45.798 I/MediaProvider( 1798): Open with lower FS for /storage/emulated/0/Pictures/CAP0/cap0_snap_1.png. Uid: 10192
-12-05 13:45:45.961 I/CAP0.Diag( 3440): snapshot saved to Pictures/CAP0
-12-05 13:45:51.980 W/CAP0.Renderer( 3440): frame pacing stalled -> renderer recycled (1)
-12-05 13:45:56.234 I/CAP0.Renderer( 3440): stats fps=0 rendered=5 skipped=25 recycles=1 q=0 scene=25 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
-12-05 13:45:56.550 E/BLASTSyncEngine(  546): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
-12-05 13:46:08.610 E/BLASTSyncEngine(  546): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
-12-05 13:46:09.532 I/CAP0.Renderer( 3440): stats fps=0 rendered=11 skipped=26 recycles=1 q=0 scene=25 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
-12-05 13:46:17.665 E/BLASTSyncEngine(  546): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
-12-05 13:46:22.505 E/BLASTSyncEngine(  546): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
-12-05 13:46:30.703 E/BLASTSyncEngine(  546): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
-12-05 13:46:35.165 E/BLASTSyncEngine(  546): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
-12-05 13:46:39.603 E/BLASTSyncEngine(  546): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
-12-05 13:46:43.107 E/BLASTSyncEngine(  546): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
-12-05 13:46:51.448 E/BLASTSyncEngine(  546): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
-12-05 13:46:54.332 I/CAP0.Renderer( 3440): stats fps=0 rendered=17 skipped=28 recycles=1 q=0 scene=25 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
-12-05 13:47:04.171 I/CAP0.Renderer( 3440): stats fps=1 rendered=23 skipped=28 recycles=1 q=0 scene=25 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
-12-05 13:47:13.193 I/CAP0.Renderer( 3440): applySpec #3: 25 entities in scene, 5 equipped
-12-05 13:47:14.956 I/CAP0.Renderer( 3440): stats fps=0 rendered=28 skipped=31 recycles=1 q=0 scene=25 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
-12-05 13:47:24.848 E/BLASTSyncEngine(  546): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
-12-05 13:47:29.836 I/CAP0.Renderer( 3440): stats fps=1 rendered=35 skipped=33 recycles=1 q=0 scene=25 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
-12-05 13:47:39.866 I/CAP0.Renderer( 3440): stats fps=0 rendered=41 skipped=33 recycles=1 q=0 scene=25 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
-12-05 13:47:47.800 E/BLASTSyncEngine(  546): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
-12-05 13:47:53.241 I/CAP0.Renderer( 3440): stats fps=0 rendered=47 skipped=35 recycles=1 q=0 scene=25 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
-12-05 13:48:04.390 I/CAP0.Renderer( 3440): stats fps=0 rendered=53 skipped=37 recycles=1 q=0 scene=25 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
-12-05 13:48:15.371 I/CAP0.Renderer( 3440): stats fps=0 rendered=58 skipped=40 recycles=1 q=0 scene=25 size=1080x2220 swap=true ready=true eye=4.85, 1.94, 5.36
-12-05 13:48:19.480 E/BLASTSyncEngine(  546): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:18:46.122 I/Filament( 3845): FEngine (64 bits) created at 0x796467d41540 (threading is enabled)
+12-06 06:18:46.123 I/Filament( 3845): FEngine resolved backend: OpenGL
+12-06 06:18:46.199 I/Filament( 3845): [Google (Google Inc. (Google))], [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))], [OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))], [OpenGL ES GLSL ES 3.10]
+12-06 06:18:46.200 I/Filament( 3845): Feature level: 1
+12-06 06:18:46.200 I/Filament( 3845): Active workarounds: 
+12-06 06:18:46.231 I/Filament( 3845): Backend feature level: 1
+12-06 06:18:46.232 I/Filament( 3845): FEngine feature level: 1
+12-06 06:18:46.310 I/CAP0.Renderer( 3845): renderer created opaque=false
+12-06 06:18:47.085 I/CAP0.Renderer( 3845): avatar loaded: 92 nodes
+12-06 06:18:48.667 I/CAP0.Renderer( 3845): swapchain created flags=1 target=TextureView
+12-06 06:18:48.923 I/CAP0.Renderer( 3845): applySpec #1: 34 entities in scene, 5 equipped
+12-06 06:18:49.030 I/CAP0.Renderer( 3845): first frame presented
+12-06 06:18:50.913 I/CAP0.Renderer( 3845): applySpec #2: 34 entities in scene, 5 equipped
+12-06 06:18:50.913 I/CAP0.Renderer( 3845): stats fps=2 rendered=2 skipped=2 recycles=0 q=0 scene=34 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
+12-06 06:18:52.161 I/CAP0.Renderer( 3845): applySpec #3: 34 entities in scene, 5 equipped
+12-06 06:18:57.311 I/CAP0.Renderer( 3845): stats fps=3 rendered=2 skipped=20 recycles=0 q=0 scene=34 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
+12-06 06:19:15.022 W/CAP0.Renderer( 3845): frame pacing stalled -> renderer recycled (1)
+12-06 06:19:17.593 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:19:19.406 I/Filament( 3845): FEngine (64 bits) created at 0x796467d41540 (threading is enabled)
+12-06 06:19:19.407 I/Filament( 3845): FEngine resolved backend: OpenGL
+12-06 06:19:19.447 I/Filament( 3845): [Google (Google Inc. (Google))], [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))], [OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))], [OpenGL ES GLSL ES 3.10]
+12-06 06:19:19.462 I/Filament( 3845): Feature level: 1
+12-06 06:19:19.462 I/Filament( 3845): Active workarounds: 
+12-06 06:19:19.476 I/Filament( 3845): Backend feature level: 1
+12-06 06:19:19.476 I/Filament( 3845): FEngine feature level: 1
+12-06 06:19:19.506 I/CAP0.Renderer( 3845): renderer created opaque=false
+12-06 06:19:19.767 I/CAP0.Renderer( 3845): swapchain created flags=1 target=TextureView
+12-06 06:19:19.848 I/CAP0.Renderer( 3845): first frame presented
+12-06 06:19:20.222 I/CAP0.Renderer( 3845): avatar loaded: 92 nodes
+12-06 06:19:20.285 I/CAP0.Renderer( 3845): applySpec #1: 34 entities in scene, 5 equipped
+12-06 06:19:20.733 I/CAP0.Renderer( 3845): applySpec #2: 34 entities in scene, 5 equipped
+12-06 06:19:20.967 I/CAP0.Renderer( 3845): stats fps=4 rendered=2 skipped=3 recycles=0 q=0 scene=34 size=1080x2220 swap=true ready=true eye=3.22, 1.86, 6.85
+12-06 06:19:22.234 I/CAP0.Renderer( 3845): applySpec #3: 34 entities in scene, 5 equipped
+12-06 06:19:23.057 I/CAP0.Diag( 3845): snapshot#1 1080x2220 config=ARGB_8888 visible=0.0% avg=n/a
+12-06 06:19:23.129 I/MediaProvider( 1744): Open with lower FS for /storage/emulated/0/Pictures/CAP0/cap0_snap_1.png. Uid: 10192
+12-06 06:19:23.273 I/CAP0.Diag( 3845): snapshot saved to Pictures/CAP0
+12-06 06:19:26.735 I/CAP0.Renderer( 3845): stats fps=1 rendered=2 skipped=18 recycles=0 q=0 scene=34 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
+12-06 06:19:26.756 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:19:33.912 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:19:37.537 W/CAP0.Renderer( 3845): frame pacing stalled -> renderer recycled (1)
+12-06 06:19:38.691 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:19:43.504 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:20:03.183 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:20:06.762 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:20:15.291 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:20:18.323 I/CAP0.Renderer( 3845): stats fps=0 rendered=5 skipped=26 recycles=1 q=0 scene=34 size=1080x2220 swap=true ready=true eye=4.03, 1.90, 6.19
+12-06 06:20:19.698 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:20:23.118 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:20:42.856 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:20:44.742 W/CAP0.Renderer( 3845): frame pacing stalled -> renderer recycled (2)
+12-06 06:21:01.353 I/CAP0.Renderer( 3845): stats fps=1 rendered=11 skipped=91 recycles=3 q=0 scene=34 size=1080x2220 swap=true ready=true eye=0.36, 1.62, 1.27
+12-06 06:21:15.743 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:21:38.052 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:21:58.668 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:22:04.431 I/CAP0.Renderer( 3845): stats fps=1 rendered=20 skipped=189 recycles=7 q=0 scene=34 size=1080x2220 swap=true ready=true eye=0.36, 1.62, 1.27
+12-06 06:22:36.861 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:22:38.056 D/ActivityManager(  549): created ANR temporary file:/data/anr/temp_anr_205850817087179593.txt
+12-06 06:22:47.989 I/CAP0.Renderer( 3845): stats fps=0 rendered=27 skipped=189 recycles=7 q=0 scene=34 size=1080x2220 swap=true ready=true eye=0.36, 1.62, 1.27
+12-06 06:22:56.109 E/ActivityManager(  549): ANR in com.cap0.studio
+12-06 06:22:56.116 D/ActivityManager(  549): Completed ANR of com.cap0.studio in 18078ms, latency 1ms
+12-06 06:23:04.808 I/Filament( 7105): FEngine (64 bits) created at 0x796467d3e7b0 (threading is enabled)
+12-06 06:23:04.810 I/Filament( 7105): FEngine resolved backend: OpenGL
+12-06 06:23:04.963 I/Filament( 7105): [Google (Google Inc. (Google))], [Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))], [OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))], [OpenGL ES GLSL ES 3.10]
+12-06 06:23:04.965 I/Filament( 7105): Feature level: 1
+12-06 06:23:04.965 I/Filament( 7105): Active workarounds: 
+12-06 06:23:04.971 I/Filament( 7105): Backend feature level: 1
+12-06 06:23:04.971 I/Filament( 7105): FEngine feature level: 1
+12-06 06:23:05.013 I/CAP0.Renderer( 7105): renderer created opaque=false
+12-06 06:23:05.307 I/CAP0.Renderer( 7105): swapchain created flags=1 target=TextureView
+12-06 06:23:06.541 I/CAP0.Renderer( 7105): avatar loaded: 92 nodes
+12-06 06:23:07.319 I/CAP0.Renderer( 7105): applySpec #1: 34 entities in scene, 5 equipped
+12-06 06:23:07.344 I/CAP0.Renderer( 7105): first frame presented
+12-06 06:23:08.108 I/CAP0.Renderer( 7105): applySpec #2: 34 entities in scene, 5 equipped
+12-06 06:23:09.897 I/CAP0.Renderer( 7105): stats fps=1 rendered=2 skipped=2 recycles=0 q=0 scene=34 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
+12-06 06:23:10.824 I/CAP0.Renderer( 7105): applySpec #3: 34 entities in scene, 5 equipped
+12-06 06:23:20.295 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:23:21.340 W/CAP0.Renderer( 7105): frame pacing stalled -> renderer recycled (1)
+12-06 06:23:21.383 I/CAP0.Renderer( 7105): stats fps=0 rendered=3 skipped=24 recycles=1 q=0 scene=34 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
+12-06 06:23:37.927 I/CAP0.Renderer( 7105): stats fps=0 rendered=8 skipped=24 recycles=1 q=0 scene=34 size=1080x2220 swap=true ready=true eye=4.04, 1.94, 5.99
+12-06 06:23:43.647 E/BLASTSyncEngine(  549): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 06:23:53.692 I/CAP0.Renderer( 7105): stats fps=0 rendered=13 skipped=27 recycles=1 q=0 scene=34 size=1080x2220 swap=true ready=true eye=4.33, 1.94, 5.79

@@ -1,3 +1,2 @@
-total 16
--rwxrwx--- 1 u0_a171 media_rw 9441 2026-12-05 13:45 cap0_snap_1.png
-/sdcard/Pictures/CAP0/cap0_snap_1.png: 1 file pulled, 0 skipped. 0.4 MB/s (9441 bytes in 0.023s)
+ls: /sdcard/Pictures/CAP0/: No such file or directory
+adb: error: failed to stat remote object '/sdcard/Pictures/CAP0/cap0_snap_1.png': No such file or directory

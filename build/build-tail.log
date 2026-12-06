@@ -7,14 +7,14 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :app:checkReleaseDuplicateClasses
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:generateReleaseBuildConfig FROM-CACHE
+> Task :app:checkReleaseAarMetadata
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libfilament-jni.so, libgltfio-jni.so, libimage_processing_util_jni.so, libsurface_util_jni.so. Run with --info option to learn more.
 
+> Task :app:processReleaseNavigationResources FROM-CACHE
 > Task :app:extractReleaseNativeSymbolTables FROM-CACHE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:checkReleaseAarMetadata
-> Task :app:processReleaseNavigationResources FROM-CACHE
 > Task :app:compileReleaseNavigationResources FROM-CACHE
 > Task :app:generateReleaseResValues FROM-CACHE
 > Task :app:mapReleaseSourceSetPaths
@@ -28,11 +28,18 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:processReleaseManifest FROM-CACHE
 > Task :app:processReleaseManifestForPackage FROM-CACHE
 > Task :app:processReleaseResources FROM-CACHE
+> Task :app:kspReleaseKotlin FROM-CACHE
+> Task :app:compileReleaseKotlin FROM-CACHE
 > Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:compileReleaseJavaWithJavac FROM-CACHE
+> Task :app:dexBuilderRelease FROM-CACHE
 > Task :app:desugarReleaseFileDependencies FROM-CACHE
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeExtDexRelease FROM-CACHE
+> Task :app:mergeDexRelease FROM-CACHE
 > Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
+> Task :app:compileReleaseArtProfile FROM-CACHE
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
@@ -40,36 +47,22 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:compressReleaseAssets FROM-CACHE
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:extractProguardFiles
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:lintVitalAnalyzeRelease FROM-CACHE
+> Task :app:processReleaseJavaRes
 > Task :app:optimizeReleaseResources FROM-CACHE
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:kspReleaseKotlin
-> Task :app:compileReleaseKotlin
-w: file:///home/runner/work/CAP0/CAP0/app/src/main/java/com/cap0/studio/MainActivity.kt:29:60 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/CAP0/CAP0/app/src/main/java/com/cap0/studio/render/StudioEnvironment.kt:47:64 Redundant call of conversion method.
-w: file:///home/runner/work/CAP0/CAP0/app/src/main/java/com/cap0/studio/render/StudioRenderer.kt:84:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/CAP0/CAP0/app/src/main/java/com/cap0/studio/render/StudioRenderer.kt:600:33 Condition is always 'true'.
-w: file:///home/runner/work/CAP0/CAP0/app/src/main/java/com/cap0/studio/render/StudioRenderer.kt:606:33 Condition is always 'true'.
-w: file:///home/runner/work/CAP0/CAP0/app/src/main/java/com/cap0/studio/scraper/ProductScraper.kt:126:43 Elvis operator (?:) always returns the left operand of non-nullable type 'String'.
-
-> Task :app:compileReleaseJavaWithJavac FROM-CACHE
-> Task :app:dexBuilderRelease
-> Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
-> Task :app:generateReleaseLintVitalReportModel
-> Task :app:processReleaseJavaRes
 > Task :app:mergeReleaseJavaResource
-> Task :app:mergeDexRelease
-> Task :app:compileReleaseArtProfile
-> Task :app:lintVitalAnalyzeRelease
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796538602531.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796570530316.json
 
-BUILD SUCCESSFUL in 1m 50s
-53 actionable tasks: 32 executed, 21 from cache
+BUILD SUCCESSFUL in 22s
+53 actionable tasks: 26 executed, 27 from cache

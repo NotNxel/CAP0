@@ -124,7 +124,7 @@ data class BodyProfile(
     val headSize: Float = 0.5f,
     /** true = smooth theme-finish mannequin; false = your skin, eyes and hair */
     val mannequin: Boolean = false,
-    val skinArgb: Long = 0xFFC69874,
+    val skinArgb: Long = 0xFFC29A82,
     val eyeArgb: Long = 0xFF5A3A22,
     val hairArgb: Long = 0xFF2B2019,
     /** 0 = same as hair */

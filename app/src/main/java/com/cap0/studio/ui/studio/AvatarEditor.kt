@@ -94,7 +94,7 @@ fun AvatarEditor(vm: AppViewModel, initial: AvatarTab, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val body by vm.body.collectAsStateWithLifecycle()
-    var tab by remember { mutableStateOf(initial) }
+    var tab by remember(initial) { mutableStateOf(initial) }
     var matching by remember { mutableStateOf(false) }
     val wasRotating = remember { vm.autoRotate.value }
 

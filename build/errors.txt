@@ -1,7 +1,0 @@
-e: file:///home/runner/work/CAP0/CAP0/app/src/main/java/com/cap0/studio/render/StudioRenderer.kt:120:18 Unresolved reference 'setAnisotropy'.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796537308003.json
-
---
-* What went wrong:
-Execution failed for task ':app:compileReleaseKotlin'.
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
